@@ -1,6 +1,9 @@
 name: Build GKI kernel (BakaSU) for TB323FU
 
 on:
+  push:
+    branches:
+      - gki-tb323fu
   workflow_dispatch:
     inputs:
       kernel_tag:
