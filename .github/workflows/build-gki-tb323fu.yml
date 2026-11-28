@@ -1,0 +1,107 @@
+name: Build GKI kernel (BakaSU) for TB323FU
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_tag:
+        description: Android Common Kernel tag to build
+        required: false
+        default: android16-6.12.30_r00
+      release_string:
+        description: UTS release string to embed (must match stock kernel for vendor module vermagic)
+        required: false
+        default: 6.12.30-android16-5-g1750f757fabe-ab13938768-4k
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache \
+                      /usr/local/share/boost /usr/share/swift /opt/microsoft /usr/local/.ghcup \
+                      /opt/google/chrome /usr/local/share/powershell /usr/lib/jvm
+          sudo apt-get clean
+          df -h /
+
+      - name: Checkout BakaSU driver
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison flex libssl-dev libelf-dev lz4 zstd cpio rsync dwarves \
+            make gcc git curl ca-certificates
+          pahole --version
+
+      - name: Download AOSP clang r536225
+        run: |
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/clang.tar.gz" \
+            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz"
+          mkdir -p "$GITHUB_WORKSPACE/toolchain/clang"
+          tar -xzf "$RUNNER_TEMP/clang.tar.gz" -C "$GITHUB_WORKSPACE/toolchain/clang"
+          rm -f "$RUNNER_TEMP/clang.tar.gz"
+          "$GITHUB_WORKSPACE/toolchain/clang/bin/clang" --version
+          df -h /
+
+      - name: Clone Android Common Kernel
+        run: |
+          git clone --depth 1 --branch "${{ inputs.kernel_tag }}" \
+            https://android.googlesource.com/kernel/common "$GITHUB_WORKSPACE/kernel-common"
+          rm -rf "$GITHUB_WORKSPACE/kernel-common/.git"
+          head -5 "$GITHUB_WORKSPACE/kernel-common/Makefile"
+          df -h /
+
+      - name: Integrate BakaSU driver and configure
+        run: |
+          set -eux
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          ln -sfn "$GITHUB_WORKSPACE/kernel" drivers/kernelsu
+          printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> drivers/Makefile
+          printf '\nsource "drivers/kernelsu/Kconfig"\n' >> drivers/Kconfig
+          cat >> arch/arm64/configs/gki_defconfig <<'EOF'
+          CONFIG_KSU=y
+          CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
+          CONFIG_KSU_TRACEPOINT_HOOK=y
+          EOF
+          printf '#!/bin/sh\necho "%s"\n' "${{ inputs.release_string }}" > scripts/setlocalversion
+          chmod +x scripts/setlocalversion
+          tail -n 4 drivers/Makefile
+          tail -n 3 drivers/Kconfig
+          tail -n 5 arch/arm64/configs/gki_defconfig
+          cat scripts/setlocalversion
+
+      - name: Configure kernel
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/clang/bin:$PATH"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          make -C "$GITHUB_WORKSPACE/kernel-common" O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 gki_defconfig
+          grep -E 'CONFIG_KSU|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_LTO_CLANG|CONFIG_MODVERSIONS|CONFIG_PREEMPT=|CONFIG_ARM64_4K' \
+            "$GITHUB_WORKSPACE/out/.config" || true
+
+      - name: Build Image
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/clang/bin:$PATH"
+          make -C "$GITHUB_WORKSPACE/kernel-common" O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" Image
+          ls -l "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image"
+          cat "$GITHUB_WORKSPACE/out/include/config/kernel.release"
+          strings "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image" | grep -m1 'Linux version'
+          df -h /
+
+      - name: Upload kernel Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: Image-tb323fu
+          path: |
+            out/arch/arm64/boot/Image
+            out/System.map
+            out/.config
+            out/include/config/kernel.release
+          if-no-files-found: error
