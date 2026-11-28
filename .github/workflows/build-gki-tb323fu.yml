@@ -5,18 +5,17 @@ on:
     branches:
       - gki-tb323fu
   workflow_dispatch:
-    inputs:
-      kernel_tag:
-        description: Android Common Kernel tag to build
-        required: false
-        default: android16-6.12.30_r00
-      release_string:
-        description: UTS release string to embed (must match stock kernel for vendor module vermagic)
-        required: false
-        default: 6.12.30-android16-5-g1750f757fabe-ab13938768-4k
 
 permissions:
   contents: read
+
+env:
+  # Android Common Kernel tag matching the stock TB323FU kernel (6.12.30)
+  KERNEL_TAG: android16-6.12.30_r00
+  # Stock kernel release string, embedded so vendor module vermagic matches
+  RELEASE_STRING: 6.12.30-android16-5-g1750f757fabe-ab13938768-4k
+  CLANG_DIR: clang-r536225
+  CLANG_ARCHIVE: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz
 
 jobs:
   build:
@@ -46,17 +45,16 @@ jobs:
 
       - name: Download AOSP clang r536225
         run: |
-          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/clang.tar.gz" \
-            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz"
-          mkdir -p "$GITHUB_WORKSPACE/toolchain/clang"
-          tar -xzf "$RUNNER_TEMP/clang.tar.gz" -C "$GITHUB_WORKSPACE/toolchain/clang"
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/clang.tar.gz" "$CLANG_ARCHIVE"
+          mkdir -p "$GITHUB_WORKSPACE/toolchain"
+          tar -xzf "$RUNNER_TEMP/clang.tar.gz" -C "$GITHUB_WORKSPACE/toolchain"
           rm -f "$RUNNER_TEMP/clang.tar.gz"
-          "$GITHUB_WORKSPACE/toolchain/clang/bin/clang" --version
+          "$GITHUB_WORKSPACE/toolchain/bin/clang" --version
           df -h /
 
       - name: Clone Android Common Kernel
         run: |
-          git clone --depth 1 --branch "${{ inputs.kernel_tag }}" \
+          git clone --depth 1 --branch "$KERNEL_TAG" \
             https://android.googlesource.com/kernel/common "$GITHUB_WORKSPACE/kernel-common"
           rm -rf "$GITHUB_WORKSPACE/kernel-common/.git"
           head -5 "$GITHUB_WORKSPACE/kernel-common/Makefile"
@@ -74,8 +72,10 @@ jobs:
           CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
           CONFIG_KSU_TRACEPOINT_HOOK=y
           EOF
-          printf '#!/bin/sh\necho "%s"\n' "${{ inputs.release_string }}" > scripts/setlocalversion
+          printf '#!/bin/sh\necho "%s"\n' "$RELEASE_STRING" > scripts/setlocalversion
           chmod +x scripts/setlocalversion
+          # keep the driver Kbuild from running git fetch --unshallow
+          rm -f "$GITHUB_WORKSPACE/.git/shallow"
           tail -n 4 drivers/Makefile
           tail -n 3 drivers/Kconfig
           tail -n 5 arch/arm64/configs/gki_defconfig
@@ -83,7 +83,7 @@ jobs:
 
       - name: Configure kernel
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/clang/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
           mkdir -p "$GITHUB_WORKSPACE/out"
           make -C "$GITHUB_WORKSPACE/kernel-common" O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 gki_defconfig
           grep -E 'CONFIG_KSU|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_LTO_CLANG|CONFIG_MODVERSIONS|CONFIG_PREEMPT=|CONFIG_ARM64_4K' \
@@ -91,7 +91,7 @@ jobs:
 
       - name: Build Image
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/clang/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
           make -C "$GITHUB_WORKSPACE/kernel-common" O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" Image
           ls -l "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image"
           cat "$GITHUB_WORKSPACE/out/include/config/kernel.release"
