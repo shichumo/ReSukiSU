@@ -15,6 +15,7 @@ env:
   # Stock kernel release string, embedded so vendor module vermagic matches
   RELEASE_STRING: 6.12.30-android16-5-g1750f757fabe-ab13938768-4k
   CLANG_ARCHIVE: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz
+  PAHOLE_URL: https://android.googlesource.com/kernel/prebuilts/build-tools/+/refs/heads/main-kernel-2025/linux-x86/bin/pahole?format=TEXT
 
 jobs:
   build:
@@ -59,6 +60,15 @@ jobs:
           "$GITHUB_WORKSPACE/toolchain/bin/clang" --version
           df -h /
 
+      - name: Fetch AOSP prebuilt pahole
+        run: |
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/pahole.b64" "$PAHOLE_URL"
+          mkdir -p "$GITHUB_WORKSPACE/toolchain/bin"
+          base64 -d "$RUNNER_TEMP/pahole.b64" > "$GITHUB_WORKSPACE/toolchain/bin/pahole"
+          chmod +x "$GITHUB_WORKSPACE/toolchain/bin/pahole"
+          ls -l "$GITHUB_WORKSPACE/toolchain/bin/pahole"
+          "$GITHUB_WORKSPACE/toolchain/bin/pahole" --version
+
       - name: Clone Android Common Kernel
         run: |
           git clone --depth 1 --branch "$KERNEL_TAG" \
@@ -67,7 +77,7 @@ jobs:
           head -5 "$GITHUB_WORKSPACE/kernel-common/Makefile"
           df -h /
 
-      - name: Integrate BakaSU driver and configure
+      - name: Integrate BakaSU driver
         run: |
           set -eux
           cd "$GITHUB_WORKSPACE/kernel-common"
@@ -89,10 +99,19 @@ jobs:
       - name: Configure kernel
         run: |
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
-          mkdir -p "$GITHUB_WORKSPACE/out"
-          make -C "$GITHUB_WORKSPACE/kernel-common" O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 gki_defconfig
-          grep -E 'CONFIG_KSU=|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_LTO_CLANG|CONFIG_MODVERSIONS|CONFIG_PREEMPT=|CONFIG_ARM64_4K' \
-            "$GITHUB_WORKSPACE/out/.config" || true
+          kernel="$GITHUB_WORKSPACE/kernel-common"
+          out="$GITHUB_WORKSPACE/out"
+          mkdir -p "$out"
+          make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 gki_defconfig
+          grep -E 'CONFIG_KSU=|CONFIG_PAHOLE_VERSION|CONFIG_PAHOLE_HAS_LANG_EXCLUDE|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_MODVERSIONS|CONFIG_ARM64_4K' "$out/.config" || true
+          PAHOLE_VER=$(sed -n 's/^CONFIG_PAHOLE_VERSION=//p' "$out/.config")
+          echo "detected pahole version: ${PAHOLE_VER:-none}"
+          if [ -z "$PAHOLE_VER" ] || [ "$PAHOLE_VER" -lt 126 ]; then
+            echo "::warning::pahole is too old for 6.12 BTF, disabling CONFIG_DEBUG_INFO_BTF"
+            "$kernel/scripts/config" --file "$out/.config" -d DEBUG_INFO_BTF
+            make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 olddefconfig
+          fi
+          grep -E 'CONFIG_DEBUG_INFO_BTF|CONFIG_PAHOLE' "$out/.config" || true
 
       - name: Prepare tree and SELinux headers
         run: |
