@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            bc bison flex libssl-dev libelf-dev lz4 zstd cpio rsync dwarves \
+            bc bison flex libssl-dev libelf-dev libdw-dev lz4 zstd cpio rsync dwarves \
             make gcc git curl ca-certificates
           pahole --version
 
