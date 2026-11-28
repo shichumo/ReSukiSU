@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
+import com.topjohnwu.superuser.Shell
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
@@ -37,6 +38,7 @@ import androidx.compose.material.icons.twotone.Fence
 import androidx.compose.material.icons.twotone.FolderDelete
 import androidx.compose.material.icons.twotone.FolderOff
 import androidx.compose.material.icons.twotone.Info
+import androidx.compose.material.icons.twotone.Language
 import androidx.compose.material.icons.twotone.Policy
 import androidx.compose.material.icons.twotone.RemoveCircle
 import androidx.compose.material.icons.twotone.RemoveModerator
@@ -309,6 +311,53 @@ fun SettingsPage(bottomPadding: Dp) {
                                     checked = uiState.isShellSuAdbOnlyEnabled,
                                     onCheckedChange = { enabled ->
                                         settingsViewModel.dispatch(SettingsUiAction.SetShellSuAdbOnly(enabled))
+                                    },
+                                )
+                            }
+
+                            item {
+                                val webCtx = LocalContext.current
+                                val webScope = rememberCoroutineScope()
+                                var webLoaded by remember { mutableStateOf(false) }
+                                var webOn by remember { mutableStateOf(false) }
+                                LaunchedEffect(Unit) {
+                                    val out = withContext(Dispatchers.IO) { webKsudExec("web status") } ?: ""
+                                    webOn = out.contains("enabled=1")
+                                    webLoaded = true
+                                }
+                                SettingsSwitchWidget(
+                                    icon = Icons.TwoTone.Language,
+                                    title = stringResource(id = R.string.settings_web_manager),
+                                    description = stringResource(id = R.string.settings_web_manager_summary),
+                                    enabled = webLoaded,
+                                    checked = webOn,
+                                    onCheckedChange = { on ->
+                                        webOn = on
+                                        webScope.launch {
+                                            val out = withContext(Dispatchers.IO) {
+                                                webKsudExec("web " + if (on) "enable" else "disable")
+                                            }
+                                            if (out != null) {
+                                                Toast.makeText(
+                                                    webCtx,
+                                                    webCtx.getString(
+                                                        if (on) {
+                                                            R.string.settings_web_manager_enabled
+                                                        } else {
+                                                            R.string.settings_web_manager_disabled
+                                                        },
+                                                    ),
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
+                                            } else {
+                                                webOn = !on
+                                                Toast.makeText(
+                                                    webCtx,
+                                                    webCtx.getString(R.string.settings_web_manager_failed),
+                                                    Toast.LENGTH_SHORT,
+                                                ).show()
+                                            }
+                                        }
                                     },
                                 )
                             }
@@ -713,6 +762,23 @@ enum class UninstallType(@param:StringRes val title: Int, @param:StringRes val m
         Icons.AutoMirrored.TwoTone.Undo,
     ),
     NONE(0, 0, Icons.TwoTone.Delete),
+}
+
+private fun webKsudExec(cmd: String): String? {
+    val setups = listOf(
+        arrayOf("/data/adb/ksud", "debug", "su"),
+        arrayOf("su"),
+        arrayOf("sh"),
+    )
+    for (setup in setups) {
+        try {
+            val shell = Shell.Builder.create().setCommands(*setup).build()
+            val res = shell.newJob().add("/data/adb/ksud $cmd").exec()
+            return res.out.joinToString("\n")
+        } catch (_: Throwable) {
+        }
+    }
+    return null
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)

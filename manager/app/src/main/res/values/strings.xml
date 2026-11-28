@@ -689,4 +689,9 @@
     <string name="webksu_token_clip_label">WebKSU token</string>
     <string name="webksu_token_copied">WebKSU token copied to clipboard</string>
     <string name="webksu_token_copy_failed">Copy failed: %1$s</string>
+    <string name="settings_web_manager">Web manager</string>
+    <string name="settings_web_manager_summary">Browse http://127.0.0.1:18080 to manage root; you can uninstall this app afterwards. Off switches back to plain KSU.</string>
+    <string name="settings_web_manager_enabled">Web manager enabled: http://127.0.0.1:18080</string>
+    <string name="settings_web_manager_disabled">Web manager disabled</string>
+    <string name="settings_web_manager_failed">Failed (root unavailable?)</string>
 </resources>

@@ -542,4 +542,9 @@
     <string name="webksu_token_clip_label">WebKSU 令牌</string>
     <string name="webksu_token_copied">WebKSU 令牌已複製到剪貼簿</string>
     <string name="webksu_token_copy_failed">複製失敗：%1$s</string>
+    <string name="settings_web_manager">Web 管理器</string>
+    <string name="settings_web_manager_summary">開啟後可用瀏覽器造訪 http://127.0.0.1:18080 管理 Root，之後可解除安裝本應用；關閉則回到一般 KSU。</string>
+    <string name="settings_web_manager_enabled">已開啟：瀏覽器造訪 http://127.0.0.1:18080</string>
+    <string name="settings_web_manager_disabled">已關閉 Web 管理器</string>
+    <string name="settings_web_manager_failed">操作失敗（沒有 Root？）</string>
 </resources>
