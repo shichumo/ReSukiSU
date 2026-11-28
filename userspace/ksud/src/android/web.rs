@@ -260,7 +260,7 @@ fn copy_token_to_clipboard(token: &str) {
         .args([
             "start",
             "-n",
-            "com.shichumo.webksu/com.resukisu.resukisu.ui.CopyTokenActivity",
+            "com.shichumo.webksu/org.bakasu.bakasu.ui.CopyTokenActivity",
             "--es",
             "text",
             token,
