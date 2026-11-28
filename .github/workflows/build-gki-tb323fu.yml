@@ -63,11 +63,14 @@ jobs:
       - name: Fetch AOSP prebuilt pahole
         run: |
           curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/pahole.b64" "$PAHOLE_URL"
-          mkdir -p "$GITHUB_WORKSPACE/toolchain/bin"
+          mkdir -p "$GITHUB_WORKSPACE/toolchain/bin" "$GITHUB_WORKSPACE/toolchain/lib64"
           base64 -d "$RUNNER_TEMP/pahole.b64" > "$GITHUB_WORKSPACE/toolchain/bin/pahole"
           chmod +x "$GITHUB_WORKSPACE/toolchain/bin/pahole"
-          ls -l "$GITHUB_WORKSPACE/toolchain/bin/pahole"
-          "$GITHUB_WORKSPACE/toolchain/bin/pahole" --version
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/libcxx.b64" \
+            "https://android.googlesource.com/kernel/prebuilts/build-tools/+/refs/heads/main-kernel-2025/linux-x86/lib64/libc++.so?format=TEXT"
+          base64 -d "$RUNNER_TEMP/libcxx.b64" > "$GITHUB_WORKSPACE/toolchain/lib64/libc++.so"
+          ls -l "$GITHUB_WORKSPACE/toolchain/bin/pahole" "$GITHUB_WORKSPACE/toolchain/lib64/libc++.so"
+          LD_LIBRARY_PATH="$GITHUB_WORKSPACE/toolchain/lib64" "$GITHUB_WORKSPACE/toolchain/bin/pahole" --version
 
       - name: Clone Android Common Kernel
         run: |
