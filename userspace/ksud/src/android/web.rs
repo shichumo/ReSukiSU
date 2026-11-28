@@ -469,10 +469,16 @@ fn handle(mut stream: TcpStream) -> Result<()> {
     sync_entry_file(&token);
 
     if path == "/" || path == "/index.html" {
-        // 外部覆盖优先：更新网页只需替换文件，浏览器刷新即生效
+        // 外部覆盖优先：更新网页只需替换文件，浏览器刷新即生效。
+        // 但旧版覆盖页会让授权走 exec+suctl（报缺少 WKSU_TOKEN），
+        // 所以不含 op=suctl 的旧页面直接忽略、回退到内嵌新页。
         if let Ok(page) = std::fs::read(EXT_INDEX) {
             if !page.is_empty() {
-                return respond(&mut stream, "200 OK", "text/html; charset=utf-8", &[], &page);
+                if find_sub(&page, b"op=suctl").is_none() {
+                    warn!("[webksu] external page {EXT_INDEX} is outdated (no op=suctl), using embedded page");
+                } else {
+                    return respond(&mut stream, "200 OK", "text/html; charset=utf-8", &[], &page);
+                }
             }
         }
         return match WebAssets::get("index.html") {
