@@ -89,6 +89,13 @@ jobs:
           grep -E 'CONFIG_KSU|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_LTO_CLANG|CONFIG_MODVERSIONS|CONFIG_PREEMPT=|CONFIG_ARM64_4K' \
             "$GITHUB_WORKSPACE/out/.config" || true
 
+      - name: Compile BakaSU driver only (fast fail)
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" prepare
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" drivers/kernelsu/
+
       - name: Build Image
         run: |
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
