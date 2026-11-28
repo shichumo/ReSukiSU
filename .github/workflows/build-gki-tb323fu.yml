@@ -91,6 +91,7 @@ jobs:
           CONFIG_KSU=y
           CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
           CONFIG_KSU_TRACEPOINT_HOOK=y
+          CONFIG_CFI_ICALL_NORMALIZE_INTEGERS=y
           EOF
           printf '#!/bin/sh\necho "%s"\n' "$RELEASE_STRING" > scripts/setlocalversion
           chmod +x scripts/setlocalversion
@@ -106,7 +107,7 @@ jobs:
           out="$GITHUB_WORKSPACE/out"
           mkdir -p "$out"
           make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 gki_defconfig
-          grep -E 'CONFIG_KSU=|CONFIG_PAHOLE_VERSION|CONFIG_PAHOLE_HAS_LANG_EXCLUDE|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_MODVERSIONS|CONFIG_ARM64_4K' "$out/.config" || true
+          grep -E 'CONFIG_KSU=|CONFIG_PAHOLE_VERSION|CONFIG_PAHOLE_HAS_LANG_EXCLUDE|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_CFI_ICALL_NORMALIZE_INTEGERS|CONFIG_MODVERSIONS|CONFIG_ARM64_4K' "$out/.config" || true
           PAHOLE_VER=$(sed -n 's/^CONFIG_PAHOLE_VERSION=//p' "$out/.config")
           echo "detected pahole version: ${PAHOLE_VER:-none}"
           if [ -z "$PAHOLE_VER" ] || [ "$PAHOLE_VER" -lt 118 ]; then
@@ -152,4 +153,5 @@ jobs:
             out/.config
             out/include/config/kernel.release
           if-no-files-found: error
+          include-hidden-files: true
 
