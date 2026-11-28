@@ -1,4 +1,4 @@
-name: Build GKI kernel (BakaSU) for TB323FU
+﻿name: Build GKI kernel (BakaSU) for TB323FU
 
 on:
   push:
@@ -109,7 +109,7 @@ jobs:
           grep -E 'CONFIG_KSU=|CONFIG_PAHOLE_VERSION|CONFIG_PAHOLE_HAS_LANG_EXCLUDE|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_MODVERSIONS|CONFIG_ARM64_4K' "$out/.config" || true
           PAHOLE_VER=$(sed -n 's/^CONFIG_PAHOLE_VERSION=//p' "$out/.config")
           echo "detected pahole version: ${PAHOLE_VER:-none}"
-          if [ -z "$PAHOLE_VER" ] || [ "$PAHOLE_VER" -lt 126 ]; then
+          if [ -z "$PAHOLE_VER" ] || [ "$PAHOLE_VER" -lt 118 ]; then
             echo "::warning::pahole is too old for 6.12 BTF, disabling CONFIG_DEBUG_INFO_BTF"
             "$kernel/scripts/config" --file "$out/.config" -d DEBUG_INFO_BTF
             make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 olddefconfig
@@ -152,3 +152,4 @@ jobs:
             out/.config
             out/include/config/kernel.release
           if-no-files-found: error
+
