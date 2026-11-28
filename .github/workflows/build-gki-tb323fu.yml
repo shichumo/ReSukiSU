@@ -14,7 +14,6 @@ env:
   KERNEL_TAG: android16-6.12.30_r00
   # Stock kernel release string, embedded so vendor module vermagic matches
   RELEASE_STRING: 6.12.30-android16-5-g1750f757fabe-ab13938768-4k
-  CLANG_DIR: clang-r536225
   CLANG_ARCHIVE: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz
 
 jobs:
@@ -33,7 +32,7 @@ jobs:
       - name: Checkout BakaSU driver
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       - name: Install dependencies
         run: |
@@ -43,7 +42,15 @@ jobs:
             make gcc git curl ca-certificates
           pahole --version
 
+      - name: Cache AOSP clang r536225
+        id: cache-toolchain
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/toolchain
+          key: aosp-clang-r536225-main-kernel-2025
+
       - name: Download AOSP clang r536225
+        if: steps.cache-toolchain.outputs.cache-hit != 'true'
         run: |
           curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/clang.tar.gz" "$CLANG_ARCHIVE"
           mkdir -p "$GITHUB_WORKSPACE/toolchain"
@@ -65,8 +72,8 @@ jobs:
           set -eux
           cd "$GITHUB_WORKSPACE/kernel-common"
           ln -sfn "$GITHUB_WORKSPACE/kernel" drivers/kernelsu
-          printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> drivers/Makefile
-          printf '\nsource "drivers/kernelsu/Kconfig"\n' >> drivers/Kconfig
+          grep -q 'kernelsu' drivers/Makefile || printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> drivers/Makefile
+          grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig || printf '\nsource "drivers/kernelsu/Kconfig"\n' >> drivers/Kconfig
           cat >> arch/arm64/configs/gki_defconfig <<'EOF'
           CONFIG_KSU=y
           CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
@@ -74,11 +81,9 @@ jobs:
           EOF
           printf '#!/bin/sh\necho "%s"\n' "$RELEASE_STRING" > scripts/setlocalversion
           chmod +x scripts/setlocalversion
-          # keep the driver Kbuild from running git fetch --unshallow
-          rm -f "$GITHUB_WORKSPACE/.git/shallow"
-          tail -n 4 drivers/Makefile
-          tail -n 3 drivers/Kconfig
-          tail -n 5 arch/arm64/configs/gki_defconfig
+          tail -n 3 drivers/Makefile
+          tail -n 2 drivers/Kconfig
+          tail -n 4 arch/arm64/configs/gki_defconfig
           cat scripts/setlocalversion
 
       - name: Configure kernel
@@ -86,20 +91,30 @@ jobs:
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
           mkdir -p "$GITHUB_WORKSPACE/out"
           make -C "$GITHUB_WORKSPACE/kernel-common" O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 gki_defconfig
-          grep -E 'CONFIG_KSU|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_LTO_CLANG|CONFIG_MODVERSIONS|CONFIG_PREEMPT=|CONFIG_ARM64_4K' \
+          grep -E 'CONFIG_KSU=|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_LTO_CLANG|CONFIG_MODVERSIONS|CONFIG_PREEMPT=|CONFIG_ARM64_4K' \
             "$GITHUB_WORKSPACE/out/.config" || true
+
+      - name: Prepare tree and SELinux headers
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" prepare
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" security/selinux/
+          ls -l "$GITHUB_WORKSPACE/out/security/selinux/flask.h"
 
       - name: Compile BakaSU driver only (fast fail)
         run: |
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
-          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" prepare
-          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" drivers/kernelsu/
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
+            KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux" drivers/kernelsu/
 
       - name: Build Image
         run: |
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
-          make -C "$GITHUB_WORKSPACE/kernel-common" O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" Image
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
+            KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux" Image
           ls -l "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image"
           cat "$GITHUB_WORKSPACE/out/include/config/kernel.release"
           strings "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image" | grep -m1 'Linux version'
