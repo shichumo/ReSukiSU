@@ -116,6 +116,8 @@ jobs:
           ln -sfn "$GITHUB_WORKSPACE/kernel" drivers/kernelsu
           grep -q 'kernelsu' drivers/Makefile || printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> drivers/Makefile
           grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig || printf '\nsource "drivers/kernelsu/Kconfig"\n' >> drivers/Kconfig
+          mkdir -p certs
+          cp "$GITHUB_WORKSPACE/.github/certs/TB323FU-stock-gki-module-signing.pem" certs/TB323FU-stock-gki-module-signing.pem
           cat >> arch/arm64/configs/gki_defconfig <<'EOF'
           CONFIG_KSU=y
           CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
@@ -133,6 +135,8 @@ jobs:
           CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER=y
           CONFIG_KPM=y
           CONFIG_CFI_ICALL_NORMALIZE_INTEGERS=y
+          CONFIG_MODULE_SIG_KEY="certs/signing_key.pem"
+          CONFIG_SYSTEM_TRUSTED_KEYS="certs/TB323FU-stock-gki-module-signing.pem"
           EOF
           if [ -n "$RELEASE_STRING" ]; then
             printf '#!/bin/sh\necho "%s"\n' "$RELEASE_STRING" > scripts/setlocalversion
