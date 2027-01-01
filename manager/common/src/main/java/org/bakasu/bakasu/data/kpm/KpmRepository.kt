@@ -21,22 +21,25 @@ class KpmRepository(
                 throw IllegalStateException(version.errorMessage.ifBlank { "ksud kpm unavailable" })
             }
             val host = exec("host").stdout.ifBlank { "none" }
-            val list = exec("list")
-            if (!list.success) {
-                throw IllegalStateException(list.errorMessage.ifBlank { "ksud kpm list failed" })
-            }
+            val num = exec("num").stdout.trim().toIntOrNull()
             val modules = ArrayList<KpmModule>()
-            for (rawLine in list.stdout.lineSequence()) {
-                val name = rawLine.trim()
-                if (name.isNotEmpty()) {
-                    modules.add(loadModuleInfo(name))
+            if (num == null || num > 0) {
+                val list = exec("list")
+                if (list.success) {
+                    for (rawLine in list.stdout.lineSequence()) {
+                        val name = rawLine.trim()
+                        if (name.isNotEmpty()) {
+                            modules.add(loadModuleInfo(name))
+                        }
+                    }
+                } else if (num == null) {
+                    throw IllegalStateException(list.errorMessage.ifBlank { "ksud kpm list failed" })
                 }
             }
-            val count = exec("num").stdout.trim().toIntOrNull() ?: modules.size
             KpmStatus(
                 host = host.trim(),
                 version = version.stdout.trim(),
-                count = count,
+                count = num ?: modules.size,
                 modules = modules,
             )
         }

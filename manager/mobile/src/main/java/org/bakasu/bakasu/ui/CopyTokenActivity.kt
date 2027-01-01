@@ -46,7 +46,7 @@ class CopyTokenActivity : Activity() {
             Toast.makeText(
                 this,
                 getString(R.string.webksu_token_copy_failed, e.message ?: "unknown"),
-                Toast.LENGTH_SHORT
+                Toast.LENGTH_SHORT,
             ).show()
         }
         finish()
