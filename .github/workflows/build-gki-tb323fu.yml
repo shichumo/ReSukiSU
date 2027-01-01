@@ -16,11 +16,11 @@ permissions:
   contents: read
 
 env:
-  # Android Common Kernel tag for the TB323FU 6.12.69 device kernel
-  KERNEL_REPO: https://android.googlesource.com/kernel/common
-  KERNEL_TAG: android16-6.12.69_r00
-  # Optional: exact stock uname -r; when empty the natural release (6.12.69-4k) is used
-  RELEASE_STRING: ${{ inputs.release_string }}
+  # Stock TB323FU Android 17 / Linux 6.12.69 kernel commit (matches 6.12.69-android16-6-gb133545a642b)
+  KERNEL_REPO: https://github.com/aosp-mirror/kernel_common.git
+  KERNEL_COMMIT: b133545a642b9239e1917b74ff35179c2d91251c
+  # Stock release string reported by TB323FU 6.12.69 (override via workflow_dispatch if needed)
+  RELEASE_STRING: ${{ inputs.release_string || '6.12.69-android16-6-gb133545a642b-ab15507861-4k' }}
   CLANG_ARCHIVE: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz
   PAHOLE_URL: https://android.googlesource.com/kernel/prebuilts/build-tools/+/refs/heads/main-kernel-2025/linux-x86/bin/pahole?format=TEXT
 
@@ -79,31 +79,18 @@ jobs:
           ls -l "$GITHUB_WORKSPACE/toolchain/bin/pahole" "$GITHUB_WORKSPACE/toolchain/lib64/libc++.so"
           LD_LIBRARY_PATH="$GITHUB_WORKSPACE/toolchain/lib64" "$GITHUB_WORKSPACE/toolchain/bin/pahole" --version
 
-      - name: Resolve kernel source ref
-        run: |
-          set -eux
-          ref=""
-          for cand in "$KERNEL_TAG" android16-6.12.69_r00 android16-6.12.69_r01 android16-6.12-lts; do
-            if git ls-remote --exit-code "$KERNEL_REPO" "refs/tags/$cand" "refs/heads/$cand" >/dev/null 2>&1; then
-              ref="$cand"
-              break
-            fi
-          done
-          if [ -z "$ref" ]; then
-            echo "::error::no 6.12.69 kernel ref found; available android16-6.12 refs:"
-            git ls-remote "$KERNEL_REPO" "android16-6.12*" | tail -n 20 || true
-            exit 1
-          fi
-          echo "KERNEL_REF=$ref" >> "$GITHUB_ENV"
-          echo "selected kernel ref: $ref"
-
       - name: Clone Android Common Kernel
         run: |
-          git clone --depth 1 --branch "$KERNEL_REF" \
-            "$KERNEL_REPO" "$GITHUB_WORKSPACE/kernel-common"
-          rm -rf "$GITHUB_WORKSPACE/kernel-common/.git"
-          head -5 "$GITHUB_WORKSPACE/kernel-common/Makefile"
-          sublevel=$(sed -n 's/^SUBLEVEL = //p' "$GITHUB_WORKSPACE/kernel-common/Makefile")
+          set -eux
+          mkdir -p "$GITHUB_WORKSPACE/kernel-common"
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          git init -q .
+          git remote add origin "$KERNEL_REPO"
+          git fetch --depth 1 origin "$KERNEL_COMMIT"
+          git checkout -q FETCH_HEAD
+          rm -rf .git
+          head -5 Makefile
+          sublevel=$(sed -n 's/^SUBLEVEL = //p' Makefile)
           echo "kernel sublevel: $sublevel (expected 69)"
           test "$sublevel" = "69"
           df -h /
