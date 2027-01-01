@@ -1,6 +1,6 @@
 use std::{path::Path, time::Instant};
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use log::{error, info, warn};
 
 use crate::{
@@ -13,13 +13,46 @@ use crate::{
     assets, defs,
 };
 
+fn request_fastbootd_reboot() -> bool {
+    // Android init uses bootloader fastboot when dynamic partitions are disabled
+    if !matches!(
+        utils::getprop("ro.boot.dynamic_partitions").as_deref(),
+        Some("1" | "y" | "yes" | "on" | "true")
+    ) {
+        info!("fastbootd rescue skipped: dynamic partitions are not enabled");
+        return false;
+    }
+
+    // SAFETY: Both C strings are NUL-terminated and valid for this call
+    let ret = unsafe {
+        libc::__system_property_set(c"sys.powerctl".as_ptr(), c"reboot,fastboot".as_ptr())
+    };
+    if ret != 0 {
+        warn!("failed to request fastbootd reboot ({ret}), continue normal boot");
+        return false;
+    }
+
+    info!("fastbootd rescue requested, rebooting through Android init");
+    true
+}
+
 pub fn on_post_fs_data() -> Result<()> {
+    if let Err(e) = std::fs::remove_file(LAST_SUCCESS_BOOT_ID_PATH)
+        && e.kind() != std::io::ErrorKind::NotFound
+    {
+        warn!("failed to clear last successful boot id: {e:#}");
+    }
+
     if let Err(e) = ksucalls::ensure_uapi_version_matched() {
         error!("{e:#}, skip on_post_fs_data");
         return Ok(());
     }
 
     ksucalls::report_post_fs_data();
+
+    if ksucalls::check_kernel_fastbootd() && request_fastbootd_reboot() {
+        return Ok(());
+    }
 
     utils::umask(0);
 
@@ -36,7 +69,10 @@ pub fn on_post_fs_data() -> Result<()> {
         return Ok(());
     }
 
+    crate::android::module::init_module_dirs();
+
     let safe_mode = crate::android::utils::is_safe_mode();
+
     let wait = ScriptWait::Until(Instant::now() + defs::BOOT_STAGE_TIMEOUT);
 
     if safe_mode {
@@ -198,6 +234,9 @@ pub fn on_boot_completed() {
     }
 
     ksucalls::report_boot_complete();
+    if let Err(e) = write_last_success_boot_id() {
+        warn!("failed to write last successful boot id: {e:#}");
+    }
     info!("on_boot_completed triggered!");
     crate::android::web::ensure_started();
 
@@ -208,6 +247,24 @@ pub fn on_boot_completed() {
     if !is_safe_mode() {
         crate::android::susfs::init_event::on_boot_completed();
     }
+}
+
+const LAST_SUCCESS_BOOT_ID_PATH: &str =
+    const_format::concatcp!(defs::WORKING_DIR, ".last_success_boot_id");
+
+pub(crate) fn write_last_success_boot_id() -> Result<()> {
+    let boot_id = std::fs::read_to_string("/proc/sys/kernel/random/boot_id")
+        .context("failed to read boot_id device node")?
+        .trim()
+        .to_owned();
+    if boot_id.is_empty() {
+        bail!("boot_id device node is empty");
+    }
+
+    std::fs::write(LAST_SUCCESS_BOOT_ID_PATH, boot_id.as_bytes())
+        .with_context(|| format!("failed to write {LAST_SUCCESS_BOOT_ID_PATH}"))?;
+
+    Ok(())
 }
 
 fn catch_bootlog(logname: &str, command: &[&str]) -> Result<()> {

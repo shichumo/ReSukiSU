@@ -392,3 +392,36 @@ ifeq ($(shell grep -q -F 'static inline struct audit_context *audit_context(void
 $(info -- $(REPO_NAME)/compat: found audit_context func)
 ccflags-y += -DKSU_COMPAT_HAS_AUDIT_CONTEXT
 endif
+
+# https://github.com/torvalds/linux/commit/30035e45753b708e7d47a98398500ca005e02b86
+# 4.3
+ifeq ($(shell grep -wq "strscpy" $(srctree)/include/linux/string.h 2>/dev/null; echo $$?),0)
+$(info -- $(REPO_NAME)/compat: strscpy found)
+ccflags-y += -DKSU_COMPAT_HAS_STRSCPY
+endif
+
+# https://github.com/torvalds/linux/commit/458a3bf82df4fe1f951d0f52b1e0c1e9d5a88a3b
+# 5.2
+ifeq ($(shell grep -wq "strscpy_pad" $(srctree)/include/linux/string.h 2>/dev/null; echo $$?),0)
+$(info -- $(REPO_NAME)/compat: strscpy_pad found)
+ccflags-y += -DKSU_COMPAT_HAS_STRSCPY_PAD
+endif
+
+# https://github.com/torvalds/linux/commit/6987843ff7e836ea65b554905aec34d2fad05c94
+# 3.13
+ifeq ($(shell grep -wq "alloc_anon_inode" $(srctree)/include/linux/fs.h 2>/dev/null; echo $$?),0)
+$(info -- $(REPO_NAME)/compat: alloc_anon_inode found)
+ccflags-y += -DKSU_COMPAT_HAS_ALLOC_ANON_INODE
+endif
+
+# https://github.com/torvalds/linux/commit/d93aa9d82aea80b80f225dbf9c7986df444d8106
+# 4.19
+ifeq ($(shell grep -wq "alloc_file_pseudo" $(srctree)/include/linux/fs.h 2>/dev/null; echo $$?),0)
+$(info -- $(REPO_NAME)/compat: alloc_file_pseudo found)
+ccflags-y += -DKSU_COMPAT_HAS_ALLOC_FILE_PSEUDO
+endif
+
+# Only reverse-hash sidtabs expose the selinuxfs hash statistics file (including vendor backports).
+ifeq ($(shell grep -q "DECLARE_HASHTABLE.context_to_sid" $(srctree)/security/selinux/ss/sidtab.h; echo $$?),0)
+ccflags-y += -DKSU_COMPAT_HAS_SIDTAB_HASH_STATS
+endif

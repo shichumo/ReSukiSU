@@ -8,7 +8,8 @@ use std::{
 
 use android_bootimg::{
     cpio::{Cpio, CpioEntry},
-    parser::{BootImage, BootImageVersion, RamdiskImage},
+    layouts::BOOT_HEADER_V2,
+    parser::{BootHeader, BootImage, BootImageVersion, RamdiskImage},
     patcher::BootImagePatchOption,
 };
 use anyhow::{Context, Result, anyhow, bail, ensure};
@@ -56,7 +57,7 @@ mod android {
 
     pub(super) fn ensure_gki_kernel() -> Result<()> {
         let version = get_kernel_version()?;
-        let is_gki = version.0 == 5 && version.1 >= 10 || version.2 > 5;
+        let is_gki = version.0 == 5 && version.1 >= 10 || version.0 > 5;
         ensure!(is_gki, "only support GKI kernel");
         Ok(())
     }
@@ -85,13 +86,18 @@ mod android {
     }
 
     fn parse_kmi(version: &str) -> Result<String> {
-        let re = Regex::new(r"(.* )?(\d+\.\d+)(\S+)?(android\d+)(.*)")?;
+        let re = Regex::new(r"(.* )?(\d+\.\d+)(\S+)?(android\d+)(?:-(\d+))?(.*)")?;
         let cap = re
             .captures(version)
             .ok_or_else(|| anyhow::anyhow!("Failed to get KMI from boot/modules"))?;
         let android_version = cap.get(4).map_or("", |m| m.as_str());
         let kernel_version = cap.get(2).map_or("", |m| m.as_str());
-        Ok(format!("{android_version}-{kernel_version}"))
+        let generation = cap.get(5).and_then(|m| m.as_str().parse().ok());
+        Ok(super::format_kmi(
+            android_version,
+            kernel_version,
+            generation,
+        ))
     }
 
     fn parse_kmi_from_uname() -> Result<String> {
@@ -347,8 +353,33 @@ fn map_file(file: &PathBuf) -> Result<Mmap> {
     Ok(mmap)
 }
 
+/// KMIs whose ABI broke within one Android release, so modules are built per
+/// KMI generation (named `<kmi>-kg<generation>`). Generations are ascending.
+const KMI_GENERATIONS: &[(&str, &[u32])] = &[("android17-6.18", &[5, 6])];
+
+/// Formats a KMI name such as `android15-6.6`, appending `-kg<N>` for KMIs
+/// listed in [`KMI_GENERATIONS`]. The newest generation not exceeding the
+/// running one is chosen; an unknown generation selects the newest.
+pub fn format_kmi(android_version: &str, kernel_version: &str, generation: Option<u32>) -> String {
+    let kmi = format!("{android_version}-{kernel_version}");
+    let Some((_, generations)) = KMI_GENERATIONS.iter().find(|(name, _)| *name == kmi) else {
+        return kmi;
+    };
+    let chosen = generation
+        .and_then(|current| generations.iter().rev().find(|g| **g <= current))
+        .or_else(|| match generation {
+            Some(_) => generations.first(),
+            None => generations.last(),
+        });
+    match chosen {
+        Some(g) => format!("{kmi}-kg{g}"),
+        None => kmi,
+    }
+}
+
 pub fn parse_kmi(buffer: &[u8]) -> Result<String> {
-    let re = Regex::new(r"(\d+\.\d+)(?:\S+)?(android\d+)").context("Failed to compile regex")?;
+    let re = Regex::new(r"(\d+\.\d+)(?:\S+)?(android\d+)(?:-(\d+))?")
+        .context("Failed to compile regex")?;
     buffer
         .windows(4)
         .enumerate()
@@ -368,10 +399,11 @@ pub fn parse_kmi(buffer: &[u8]) -> Result<String> {
                 && let Some(caps) = re.captures(s)
                 && let (Some(kernel_version), Some(android_version)) = (caps.get(1), caps.get(2))
             {
-                Some(format!(
-                    "{}-{}",
+                let generation = caps.get(3).and_then(|m| m.as_str().parse().ok());
+                Some(format_kmi(
                     android_version.as_str(),
-                    kernel_version.as_str()
+                    kernel_version.as_str(),
+                    generation,
                 ))
             } else {
                 None
@@ -391,7 +423,7 @@ fn parse_kmi_from_kernel(kernel: &PathBuf) -> Result<String> {
 
 fn parse_kmi_from_boot(image: &PathBuf) -> Result<String> {
     let image = map_file(image)?;
-    let bootimage = BootImage::parse(&image)?;
+    let bootimage = parse_boot_image(&image)?;
     if let Some(kernel) = bootimage.get_blocks().get_kernel() {
         let mut output = Vec::<u8>::new();
         kernel.dump(&mut output, false)?;
@@ -426,11 +458,95 @@ fn extract_ramdisk(ramdisk_image: &RamdiskImage) -> Result<(Cpio, Option<usize>)
     }
 }
 
-fn enforce_bootimage_version(boot: &BootImage<'_>) -> Result<()> {
-    if let BootImageVersion::Android(ver) = boot.get_header().get_version()
-        && ver < 3
-    {
-        bail!("bootimage version {ver} is not supported!")
+fn v2_recovery_dtbo_offset(header: &BootHeader<'_>) -> u64 {
+    if header.get_recovery_dtbo_size() == 0 {
+        return 0;
+    }
+    let page = u64::from(header.get_page_size());
+    let sizes = [
+        header.get_kernel_size(),
+        header.get_ramdisk_size(),
+        header.get_second_size(),
+    ];
+    sizes.into_iter().fold(page, |offset, size| {
+        offset + u64::from(size).next_multiple_of(page)
+    })
+}
+
+fn parse_boot_image(data: &[u8]) -> Result<BootImage<'_>> {
+    if data.starts_with(b"ANDROID!") {
+        // android-bootimg slices the header and aligns blocks before returning.
+        // The largest Android header (v2) fits in every supported first page.
+        let header_size = usize::from(BOOT_HEADER_V2.total_size);
+        ensure!(data.len() >= header_size, "Truncated Android boot header");
+        let header = BootHeader::parse(data)?;
+        let ver = header.get_header_version();
+        ensure!(ver >= 2, "bootimage version {ver} is not supported!");
+        if ver == 2 {
+            let page = header.page_size();
+            ensure!(
+                page.is_power_of_two() && (header_size..=data.len()).contains(&page),
+                "Invalid v2 boot page size: {page}"
+            );
+            // The parser reads blocks sequentially, ignoring the declared offset.
+            ensure!(
+                header.get_recovery_dtbo_size() == 0
+                    || header.get_recovery_dtbo_offset() == v2_recovery_dtbo_offset(&header),
+                "Unexpected v2 recovery DTBO offset"
+            );
+        }
+    }
+    BootImage::parse(data)
+}
+
+// android-bootimg copies the v2 blocks and updates their sizes, but leaves
+// recovery_dtbo_offset and id unchanged. Match AOSP mkbootimg on the new bytes.
+fn update_v2_header(data: &mut [u8], cmdline: Option<&str>) -> Result<()> {
+    use sha1::{Digest, Sha1};
+
+    let header = BootHeader::parse(data)?;
+    let page = header.page_size();
+    let recovery_offset = v2_recovery_dtbo_offset(&header);
+    let mut hash = Sha1::new();
+    let mut pos = page;
+    for size in [
+        header.get_kernel_size(),
+        header.get_ramdisk_size(),
+        header.get_second_size(),
+        header.get_recovery_dtbo_size(),
+        header.get_dtb_size(),
+    ] {
+        let end = pos
+            .checked_add(size as usize)
+            .context("Invalid v2 block size")?;
+        hash.update(data.get(pos..end).context("Truncated v2 boot image")?);
+        // Even absent blocks contribute a little-endian zero length.
+        hash.update(size.to_le_bytes());
+        pos = end.next_multiple_of(page);
+    }
+
+    let offset = usize::from(BOOT_HEADER_V2.offset_recovery_dtbo_offset);
+    data[offset..offset + 8].copy_from_slice(&recovery_offset.to_le_bytes());
+    let id = usize::from(BOOT_HEADER_V2.offset_id);
+    let digest = hash.finalize();
+    data[id..id + digest.len()].copy_from_slice(&digest);
+    data[id + digest.len()..id + usize::from(BOOT_HEADER_V2.size_id)].fill(0);
+
+    // v2 splits the command line across two NUL-terminated fields around id.
+    // The library only overrides the first, leaving any old suffix in place.
+    if let Some(cmdline) = cmdline {
+        let start = usize::from(BOOT_HEADER_V2.offset_cmdline);
+        let end = usize::from(BOOT_HEADER_V2.offset_recovery_dtbo_size);
+        let (first, rest) = data[start..end].split_at_mut(usize::from(BOOT_HEADER_V2.size_cmdline));
+        let extra = &mut rest[usize::from(BOOT_HEADER_V2.size_id)..];
+        let (prefix, suffix) = cmdline
+            .as_bytes()
+            .split_at(cmdline.len().min(first.len() - 1));
+        ensure!(suffix.len() < extra.len(), "v2 boot cmdline is too long");
+        first.fill(0);
+        first[..prefix.len()].copy_from_slice(prefix);
+        extra.fill(0);
+        extra[..suffix.len()].copy_from_slice(suffix);
     }
     Ok(())
 }
@@ -724,24 +840,13 @@ pub fn patch(args: BootPatchArgs) -> Result<()> {
         let boot_image = match if ramdisk {
             BootImage::parse_raw_ramdisk(&boot_image_data)
         } else {
-            BootImage::parse(&boot_image_data)
+            parse_boot_image(&boot_image_data)
         } {
             Ok(b) => b,
-            Err(e) => bail!("Failed to parse boot iamge, boot image maybe is empty, {e}"),
+            Err(e) => bail!("Failed to parse boot image: {e}"),
         };
-        enforce_bootimage_version(&boot_image)?;
 
-        let mut patcher = BootImagePatchOption::new(&boot_image);
-
-        if let Some(cmdline_value) = &cmdline {
-            patcher.override_cmdline(cmdline_value.as_bytes());
-            println!("- Set cmdline to: {cmdline_value}");
-        }
-        if let Some(kernel_path) = kernel {
-            println!("- Adding Kernel");
-            let kernel_data = map_file(&kernel_path)?;
-            patcher.replace_kernel(Box::new(Cursor::new(kernel_data)), false);
-        }
+        let kernel_data = kernel.as_ref().map(map_file).transpose()?;
 
         let kernelsu_ko: Box<dyn AsRef<[u8]>> = if no_install {
             Box::new(Vec::<u8>::new())
@@ -879,20 +984,13 @@ pub fn patch(args: BootPatchArgs) -> Result<()> {
             }
         }
 
-        let mut new_cpio = Vec::<u8>::new();
-        cpio.dump(&mut new_cpio)?;
-
-        if let Some(idx) = vendor_ramdisk_idx {
-            patcher.replace_vendor_ramdisk(idx, Box::new(Cursor::new(new_cpio)), false);
-        } else {
-            patcher.replace_ramdisk(Box::new(Cursor::new(new_cpio)), false);
-        }
-
-        println!("- Repacking boot image");
-
-        let mut new_boot_buf = Cursor::new(Vec::<u8>::new());
-        patcher.patch(&mut new_boot_buf)?;
-        let new_boot_bytes = new_boot_buf.into_inner();
+        let new_boot_bytes = repack_with_ramdisk(
+            &boot_image,
+            &cpio,
+            vendor_ramdisk_idx,
+            kernel_data,
+            cmdline.as_deref(),
+        )?;
 
         // Free the source mmap so the boot partition is no longer mapped read-only,
         // otherwise some kernels reject the subsequent write.
@@ -999,8 +1097,7 @@ pub fn restore(args: BootRestoreArgs) -> Result<()> {
 
     println!("- Unpacking boot image");
     let bootimage_data = map_file(&boot_image_file)?;
-    let boot_image = BootImage::parse(&bootimage_data)?;
-    enforce_bootimage_version(&boot_image)?;
+    let boot_image = parse_boot_image(&bootimage_data)?;
 
     let (mut cpio, vendor_ramdisk_idx) =
         if let Some(ramdisk_image) = boot_image.get_blocks().get_ramdisk() {
@@ -1103,11 +1200,36 @@ fn rebuild_without_ksu(
         cpio.mv("init.real", "init")?;
     }
 
+    repack_with_ramdisk(boot_image, cpio, vendor_ramdisk_idx, None, None)
+}
+
+fn repack_with_ramdisk(
+    boot_image: &BootImage<'_>,
+    cpio: &Cpio,
+    vendor_ramdisk_idx: Option<usize>,
+    kernel: Option<Mmap>,
+    cmdline: Option<&str>,
+) -> Result<Vec<u8>> {
+    let mut patcher = BootImagePatchOption::new(boot_image);
+    let v2 = matches!(
+        boot_image.get_header().get_version(),
+        BootImageVersion::Android(2)
+    );
+    if let Some(value) = cmdline {
+        if !v2 {
+            patcher.override_cmdline(value.as_bytes());
+        }
+        println!("- Set cmdline to: {value}");
+    }
+    if let Some(kernel) = kernel {
+        println!("- Adding Kernel");
+        patcher.replace_kernel(Box::new(Cursor::new(kernel)), false);
+    }
+
     let mut new_cpio = Vec::<u8>::new();
     cpio.dump(&mut new_cpio)?;
 
     println!("- Repacking boot image");
-    let mut patcher = BootImagePatchOption::new(boot_image);
     if let Some(idx) = vendor_ramdisk_idx {
         patcher.replace_vendor_ramdisk(idx, Box::new(Cursor::new(new_cpio)), false);
     } else {
@@ -1116,5 +1238,137 @@ fn rebuild_without_ksu(
 
     let mut buf = Cursor::new(Vec::<u8>::new());
     patcher.patch(&mut buf)?;
-    Ok(buf.into_inner())
+    let mut data = buf.into_inner();
+    if v2 {
+        update_v2_header(&mut data, cmdline)?;
+    }
+    Ok(data)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        Cpio, format_kmi, parse_boot_image, parse_kmi, parse_kmi_from_boot, repack_with_ramdisk,
+    };
+    use sha1::{Digest, Sha1};
+
+    const PAGE: usize = 2048;
+
+    fn android_header(version: u32) -> Vec<u8> {
+        let mut data = vec![0; PAGE];
+        data[..8].copy_from_slice(b"ANDROID!");
+        data[36..40].copy_from_slice(&(PAGE as u32).to_le_bytes());
+        data[40..44].copy_from_slice(&version.to_le_bytes());
+        data[1644..1648].copy_from_slice(&1660u32.to_le_bytes());
+        data
+    }
+
+    #[test]
+    fn accepts_v2_but_rejects_older_or_malformed_headers() {
+        for version in 0..=1 {
+            assert!(parse_boot_image(&android_header(version)).is_err());
+        }
+        let mut data = android_header(2);
+        assert!(parse_boot_image(&data).is_ok());
+        assert!(parse_boot_image(&data[..100]).is_err());
+        for page in [0u32, 1024, 2000, 4096] {
+            data[36..40].copy_from_slice(&page.to_le_bytes());
+            assert!(parse_boot_image(&data).is_err());
+        }
+    }
+
+    #[test]
+    fn v2_cmdline_override_replaces_both_fields_without_a_recovery_dtbo() {
+        let mut data = android_header(2);
+        data[608..1632].fill(b'x');
+        let boot = parse_boot_image(&data).unwrap();
+        let cmdline = "a".repeat(511) + "tail";
+        let output = repack_with_ramdisk(&boot, &Cpio::new(), None, None, Some(&cmdline)).unwrap();
+        assert_eq!(&output[64..575], &[b'a'; 511]);
+        assert_eq!(output[575], 0);
+        assert_eq!(&output[608..612], b"tail");
+        assert!(output[612..1632].iter().all(|&b| b == 0));
+        let image = parse_boot_image(&output).unwrap();
+        assert_eq!(image.get_header().get_recovery_dtbo_offset(), 0);
+    }
+
+    #[test]
+    fn repacks_v2_with_modern_kernel_and_relocates_recovery_dtbo() {
+        let kernel = b"Linux version 6.18.65-android17-6-gabcdef012345\0";
+        let mut data = android_header(2);
+        // Start with a two-page ramdisk so replacing it moves the following blocks.
+        for (field, block) in [
+            (8, kernel.as_slice()),
+            (16, &[b'r'; PAGE + 1]),
+            (24, b"second"),
+            (1632, b"dtbo"),
+            (1648, b"dtb"),
+        ] {
+            data[field..field + 4].copy_from_slice(&(block.len() as u32).to_le_bytes());
+            data.extend_from_slice(block);
+            data.resize(data.len().next_multiple_of(PAGE), 0);
+        }
+        assert!(parse_boot_image(&data).is_err());
+        data[1636..1644].copy_from_slice(&(5 * PAGE as u64).to_le_bytes());
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("boot.img");
+        std::fs::write(&path, &data).unwrap();
+        assert_eq!(parse_kmi_from_boot(&path).unwrap(), "android17-6.18-kg6");
+
+        let boot = parse_boot_image(&data).unwrap();
+        let output = repack_with_ramdisk(&boot, &Cpio::new(), None, None, None).unwrap();
+        let repacked = parse_boot_image(&output).unwrap();
+        let header = repacked.get_header();
+        assert_eq!(header.get_recovery_dtbo_offset(), 4 * PAGE as u64);
+        assert_eq!(&output[3 * PAGE..][..6], b"second");
+        assert_eq!(&output[4 * PAGE..][..4], b"dtbo");
+        assert_eq!(&output[5 * PAGE..][..3], b"dtb");
+
+        let ramdisk = repacked.get_blocks().get_ramdisk().unwrap().get_data();
+        let mut hash = Sha1::new();
+        for block in [kernel.as_slice(), ramdisk, b"second", b"dtbo", b"dtb"] {
+            hash.update(block);
+            hash.update((block.len() as u32).to_le_bytes());
+        }
+        assert_eq!(&header.get_id()[..20], &hash.finalize()[..]);
+        assert_eq!(&header.get_id()[20..], &[0; 12]);
+    }
+
+    #[test]
+    fn kmi_without_generation_split_is_unchanged() {
+        assert_eq!(format_kmi("android15", "6.6", Some(1)), "android15-6.6");
+        assert_eq!(format_kmi("android16", "6.12", None), "android16-6.12");
+    }
+
+    #[test]
+    fn kmi_generation_split_picks_matching_build() {
+        assert_eq!(
+            format_kmi("android17", "6.18", Some(5)),
+            "android17-6.18-kg5"
+        );
+        assert_eq!(
+            format_kmi("android17", "6.18", Some(6)),
+            "android17-6.18-kg6"
+        );
+        assert_eq!(
+            format_kmi("android17", "6.18", Some(7)),
+            "android17-6.18-kg6"
+        );
+        assert_eq!(
+            format_kmi("android17", "6.18", Some(0)),
+            "android17-6.18-kg5"
+        );
+        assert_eq!(format_kmi("android17", "6.18", None), "android17-6.18-kg6");
+    }
+
+    #[test]
+    fn kmi_generation_parsed_from_kernel_banner() {
+        let banner =
+            b"\0Linux version 6.18.32-android17-5-g0123456789ab-4k (build-user@build-host)\0";
+        assert_eq!(parse_kmi(banner).unwrap(), "android17-6.18-kg5");
+        let banner = b"\0Linux version 6.18.65-android17-6-gabcdef012345 (build-user@build-host)\0";
+        assert_eq!(parse_kmi(banner).unwrap(), "android17-6.18-kg6");
+        let banner = b"\0Linux version 6.6.50-android15-8-gabcdef012345 (build-user@build-host)\0";
+        assert_eq!(parse_kmi(banner).unwrap(), "android15-6.6");
+    }
 }
