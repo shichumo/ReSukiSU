@@ -108,6 +108,9 @@ jobs:
           echo "LIBCLANG_PATH=$GITHUB_WORKSPACE/toolchain/lib" >> "$GITHUB_ENV"
           echo "RUSTC=$GITHUB_WORKSPACE/rust-android/bin/rustc" >> "$GITHUB_ENV"
           echo "BINDGEN=$GITHUB_WORKSPACE/rust-android/bin/bindgen" >> "$GITHUB_ENV"
+          # The kernel Makefile sets RUSTC = rustc and BINDGEN = bindgen, which
+          # resolves through PATH (it overrides the environment variables), so the
+          # Android toolchain must come before any rustc in $HOME/.cargo/bin.
           "$GITHUB_WORKSPACE/rust-android/bin/bindgen" --version
 
       - name: Clone Android Common Kernel
@@ -171,7 +174,7 @@ jobs:
       - name: Configure kernel (stock 6.12.69 config + skirk)
         run: |
           set -eux
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/rust-android/bin:$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           kernel="$GITHUB_WORKSPACE/kernel-common"
           out="$GITHUB_WORKSPACE/out"
           mkdir -p "$out"
@@ -201,7 +204,7 @@ jobs:
 
       - name: Prepare tree and SELinux headers
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/rust-android/bin:$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" prepare
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" security/selinux/
@@ -209,13 +212,13 @@ jobs:
 
       - name: Compile BakaSU driver only (fast fail)
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/rust-android/bin:$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" drivers/kernelsu/
 
       - name: Build Image
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/rust-android/bin:$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" Image
           ls -l "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image"
