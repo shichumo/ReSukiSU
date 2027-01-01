@@ -5,7 +5,7 @@
     <string name="home_click_to_install">برای نصب ضربه بزنید</string>
     <string name="home_working">به درستی کار می‌کند</string>
     <string name="home_unsupported">پشتیبانی نشده</string>
-    <string name="home_unsupported_reason">درایور KernelSU روی هسته شما شناسایی نشد، هسته اشتباهی؟</string>
+    <string name="home_unsupported_reason">درایور skirk روی هسته شما شناسایی نشد، هسته اشتباهی؟</string>
     <string name="home_kernel">نسخه هسته</string>
     <string name="home_manager_version">نسخه مدیریت‌کننده</string>
     <string name="home_selinux_status">وضعیت SELinux</string>
@@ -43,7 +43,7 @@
     <string name="home_learn_kernelsu">یادگیری کرنل اس یو</string>
     <string name="home_click_to_learn_kernelsu">یاد بگیرید چگونه از کرنل اس یو و ماژول ها استفاده کنید</string>
     <string name="home_support_title">از ما حمایت کنید</string>
-    <string name="home_support_content">KernelSU رایگان است و همیشه خواهد بود و منبع باز است. با این حال، می توانید با اهدای کمک مالی به ما نشان دهید که برایتان مهم است</string>
+    <string name="home_support_content">skirk رایگان است و همیشه خواهد بود و منبع باز است. با این حال، می توانید با اهدای کمک مالی به ما نشان دهید که برایتان مهم است</string>
     <string name="profile_default">پیش‌فرض</string>
     <string name="profile_template">قالب</string>
     <string name="profile_custom">شخصی سازی شده</string>
@@ -162,8 +162,8 @@
     <string name="settings_uninstall_temporary">لغو نصب موقت</string>
     <string name="settings_uninstall_permanent">لغو نصب دائمی</string>
     <string name="settings_restore_stock_image">بازگرداندن تصویر استوک</string>
-    <string name="settings_uninstall_temporary_message">موقتاً KernelSU را لغو نصب می‌کند، بعد از راه‌اندازی مجدد بعدی به حالت اصلی بازمی‌گردد</string>
-    <string name="settings_uninstall_permanent_message">KernelSU را کامل و برای همیشه لغو نصب می‌کند (روت و همه ماژول‌ها)</string>
+    <string name="settings_uninstall_temporary_message">موقتاً skirk را لغو نصب می‌کند، بعد از راه‌اندازی مجدد بعدی به حالت اصلی بازمی‌گردد</string>
+    <string name="settings_uninstall_permanent_message">skirk را کامل و برای همیشه لغو نصب می‌کند (روت و همه ماژول‌ها)</string>
     <string name="profile_selinux_domain">دامنه</string>
     <string name="profile_selinux_rules">قوانین</string>
     <string name="module_update">بروزرسانی</string>
@@ -228,7 +228,7 @@
     <string name="predictive_back_animation_none">هیچکدام</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
     <string name="predictive_back_animation_scale">مقیاس</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU کلاسیک</string>
+    <string name="predictive_back_animation_ksu_classic">skirk کلاسیک</string>
     <string name="predictive_back_exit_direction_follow_gesture">دنبال کردن ژست‌ها</string>
     <string name="predictive_back_exit_direction_always_right">همیشه راست</string>
     <string name="predictive_back_exit_direction_always_left">همیشه چپ</string>
@@ -270,7 +270,7 @@
     <string name="conflict_with_apatch">APatch شناسایی شد، همه‌چی ممکن است از کار بیفتد.</string>
     <string name="settings_umount_modules_default">یو-مونت ماژول‌ها به‌طور پیش فرض</string>
     <string name="settings_umount_modules_default_summary">مقدار پیش‌فرض جهانی برای \"یو-مونت ماژول‌ها\" در پروفایل برنامه. اگر فعال باشد، آن تمامی تغییرات ماژول در سیستم برای برنامه‌هایی که یک پروفایل تنظیم‌شده ندارند را حذف خواهد کرد</string>
-    <string name="profile_umount_modules_summary">روشن کردن این گزینه به KernelSU امکان خواهد داد تا هر فایل تغییریافته توسط ماژول‌ها برای این برنامه بازگردانده شود</string>
+    <string name="profile_umount_modules_summary">روشن کردن این گزینه به skirk امکان خواهد داد تا هر فایل تغییریافته توسط ماژول‌ها برای این برنامه بازگردانده شود</string>
     <string name="jailbreak_flash_warning">شما در **حالت جیل‌بریک** هستید. فلش کردن یک پارتیشن روی یک دستگاه با **بوت‌لودر بسته** باعث از کارافتادن AVB (بوت تایید شده اندروید) خواهد شد و ممکن است باعث **شکست خوردن بوت** دستگاه شود. \n\nمطمئن شوید قبل از ادامه بوت‌لودر شما باز است!</string>
     <string name="settings_enable_glass_top_app_bar">فعال‌سازی تاری تدریجی</string>
     <string name="settings_enable_glass_top_app_bar_warning">ویژگی آزمایشی، با ریسک خود ادامه دهید</string>
@@ -318,7 +318,7 @@
     <string name="background_set_success">پس‌زمینه با موفقیت تنظیم شد</string>
     <string name="background_removed">پس‌زمینه های سفارشی حذف شدند</string>
     <string name="icon_switch_title">نماد جایگزین</string>
-    <string name="icon_switch_summary">عوض کردن نماد اجراکننده به نماد KernelSU</string>
+    <string name="icon_switch_summary">عوض کردن نماد اجراکننده به نماد skirk</string>
     <string name="icon_switched">نماد عوض شد</string>
     <string name="no_such_module">ماژول %s وجود ندارد</string>
     <string name="module_unavailable">ماژول %s غیرفعال شده، یا منتظر حذف شدن است</string>
@@ -382,10 +382,10 @@
     <string name="susfs_config_title">پیکربندی SuSFS</string>
     <string name="susfs_config_setting_title">پیکربندی SuSFS</string>
     <string name="settings_auto_jailbreak_summary">به‌طور خودکار از %1$s برای افزایش امتیازات استفاده کن وقتی که Permissive SELinux در بوت شناسایی شد. نیازمند اعطای مجوز روشن شدن خودکار به این برنامه است.</string>
-    <string name="settings_shell_su_adb_only_summary">بررسی‌های اضافه را برای شل فعال کن: فقط فرایندهای شل فعال شده توسط adbd یا یک فرایند روت KernelSU می‌توانند دسترسی روت داشته باشند</string>
+    <string name="settings_shell_su_adb_only_summary">بررسی‌های اضافه را برای شل فعال کن: فقط فرایندهای شل فعال شده توسط adbd یا یک فرایند روت skirk می‌توانند دسترسی روت داشته باشند</string>
     <string name="profile_namespace_inherited">به ارث رسیده</string>
     <string name="profile_namespace">فضای‌نام سوار شدن</string>
-    <string name="profile_flags_desc_no_new_privs">از افزایش امتیاز از طریق KernelSU از درون چارچوب این پروفایل روت جلوگیری کنید.</string>
+    <string name="profile_flags_desc_no_new_privs">از افزایش امتیاز از طریق skirk از درون چارچوب این پروفایل روت جلوگیری کنید.</string>
     <string name="failed_to_update_app_profile">بروزرسانی پروفایل برنامه %s شکست خورد</string>
     <string name="debug_version_notice">شما از یک ساخت اشکال‌زدایی (DEBUG) از مدیریت‌کننده استفاده می‌کنید، اگر نمی‌دانید نسخه اشکال‌زدایی نیست، سریعاً به ساخت انتشار رسمی (RELEASE) تغییر دهید</string>
     <string name="susfs_uid_filter_search">جست‌وجوی برنامه</string>

@@ -3,7 +3,9 @@ package org.bakasu.bakasu.di
 import org.bakasu.bakasu.data.companion.BridgeIntents
 import org.bakasu.bakasu.data.companion.MobileBridgeIntents
 import org.bakasu.bakasu.data.settings.CardAppearanceSettings
+import org.bakasu.bakasu.data.settings.LauncherIconController
 import org.bakasu.bakasu.data.settings.MobileCardAppearanceSettings
+import org.bakasu.bakasu.data.settings.MobileLauncherIconController
 import org.bakasu.bakasu.data.theme.MonetCompatColorSource
 import org.bakasu.bakasu.data.theme.ThemeRepository
 import org.bakasu.bakasu.domain.model.ManagerDevice
@@ -33,6 +35,7 @@ private val platformRepositoryModule = module {
     singleOf(::CardConfig)
     singleOf(::BackgroundManager)
     singleOf(::MobileCardAppearanceSettings) bind CardAppearanceSettings::class
+    singleOf(::MobileLauncherIconController) bind LauncherIconController::class
     singleOf(::ThemeUtils)
     singleOf(::Shortcut)
 }

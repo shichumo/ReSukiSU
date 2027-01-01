@@ -5,7 +5,7 @@
     <string name="home_click_to_install">Clique para instalar</string>
     <string name="home_working">Funcionando</string>
     <string name="home_unsupported">Sem suporte</string>
-    <string name="home_unsupported_reason">KernelSU suporta apenas kernels GKI agora</string>
+    <string name="home_unsupported_reason">skirk suporta apenas kernels GKI agora</string>
     <string name="home_kernel">Versão do Kernel</string>
     <string name="home_susfs_version">Versão SuSFS</string>
     <string name="home_manager_version">Versão do aplicativo</string>
@@ -41,10 +41,10 @@
     <string name="safe_mode">Modo de segurança</string>
     <string name="reboot_to_apply">Reinicie para entrar em vigor</string>
     <string name="module_magisk_conflict">Os módulos estão desativados porque estão em conflito com os do Magisk!</string>
-    <string name="home_learn_kernelsu">Aprender KernelSU</string>
-    <string name="home_click_to_learn_kernelsu">Aprenda a instalar o KernelSU e usar os módulos</string>
+    <string name="home_learn_kernelsu">Aprender skirk</string>
+    <string name="home_click_to_learn_kernelsu">Aprenda a instalar o skirk e usar os módulos</string>
     <string name="home_support_title">Apoie-nos</string>
-    <string name="home_support_content">O KernelSU é, e sempre será, gratuito e de código aberto. No entanto, você pode nos mostrar que se importa fazendo uma doação.</string>
+    <string name="home_support_content">O skirk é, e sempre será, gratuito e de código aberto. No entanto, você pode nos mostrar que se importa fazendo uma doação.</string>
     <string name="profile_default">Padrão</string>
     <string name="profile_template">Modelo</string>
     <string name="profile_custom">Personalizado</string>
@@ -55,7 +55,7 @@
     <string name="failed_to_update_app_profile">Falha ao atualizar o perfil do aplicativo para %s</string>
     <string name="settings_umount_modules_default">Módulos desativados por padrão</string>
     <string name="settings_umount_modules_default_summary">O valor padrão global para \"Módulos Umount\" em Perfis de Aplicativos. Se ativado, removerá todas as modificações de módulo do sistema para aplicativos que não possuem um Perfil definido.</string>
-    <string name="profile_umount_modules_summary">Ativar esta opção permitirá que o KernelSU restaure quaisquer arquivos modificados pelos módulos para este aplicativo.</string>
+    <string name="profile_umount_modules_summary">Ativar esta opção permitirá que o skirk restaure quaisquer arquivos modificados pelos módulos para este aplicativo.</string>
     <string name="profile_selinux_domain">Domínio</string>
     <string name="profile_selinux_rules">Regras</string>
     <string name="module_update">Atualização</string>
@@ -101,9 +101,9 @@
     <string name="settings_uninstall_temporary">Desinstalar temporariamente</string>
     <string name="settings_uninstall_permanent">Desinstalar permanentemente</string>
     <string name="settings_restore_stock_image">Restaurar imagem de fábrica</string>
-    <string name="settings_uninstall_temporary_message">Desinstale temporariamente o KernelSU e restaure ao estado original após a próxima reinicialização</string>
-    <string name="settings_uninstall_permanent_message">Desinstale o KernelSU (root e todos os módulos) completamente e permanentemente</string>
-    <string name="settings_restore_stock_image_message">Restaure a imagem de fábrica (se existir um backup), geralmente usada antes do OTA. Se você precisar desinstalar o KernelSU, use \"Desinstalar permanentemente\".</string>
+    <string name="settings_uninstall_temporary_message">Desinstale temporariamente o skirk e restaure ao estado original após a próxima reinicialização</string>
+    <string name="settings_uninstall_permanent_message">Desinstale o skirk (root e todos os módulos) completamente e permanentemente</string>
+    <string name="settings_restore_stock_image_message">Restaure a imagem de fábrica (se existir um backup), geralmente usada antes do OTA. Se você precisar desinstalar o skirk, use \"Desinstalar permanentemente\".</string>
     <string name="flashing">Flasheando</string>
     <string name="flash_success">Flash bem-sucedido</string>
     <string name="flash_failed">Flash falhou</string>
@@ -172,7 +172,7 @@
     <string name="background_set_success">Fundo definido com sucesso</string>
     <string name="background_removed">Remover</string>
     <string name="icon_switch_title">Ícone alternativo</string>
-    <string name="icon_switch_summary">Alterar o ícone do launcher para o ícone do KernelSU.</string>
+    <string name="icon_switch_summary">Alterar o ícone do launcher para o ícone do skirk.</string>
     <string name="icon_switched">Ícone alterado</string>
     <string name="app_dpi_title">DPI aplicado</string>
     <string name="app_dpi_summary">Ajustar a densidade de exibição da tela apenas para o aplicativo atual</string>
@@ -197,7 +197,7 @@
     <string name="settings_sucompat">Redirecionar binário su</string>
     <string name="settings_sucompat_summary">Permite que apps com permissão de Superutilizador no Perfil da App obtenham um shell de superutilizador executando /system/bin/su; eficaz apenas para novos processos.</string>
     <string name="settings_kernel_umount">Desmontar kernel</string>
-    <string name="settings_kernel_umount_summary">Comportamento de desmontagem ao nível do kernel controlado pelo KernelSU</string>
+    <string name="settings_kernel_umount_summary">Comportamento de desmontagem ao nível do kernel controlado pelo skirk</string>
     <string name="learn_more">Ler mais</string>
     <string name="sulog_failed_to_load">Falhou ao carregar log do SU</string>
     <string name="sulog_disabled_title">O log do SU não está ativado</string>

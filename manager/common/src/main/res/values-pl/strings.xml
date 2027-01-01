@@ -6,7 +6,7 @@
     <string name="home_click_to_install">Kliknij, aby zainstalować</string>
     <string name="home_working">Działa</string>
     <string name="home_unsupported">Nieobsługiwany</string>
-    <string name="home_unsupported_reason">Nie wykryto sterownika KernelSU w jądrze, czy na pewno zainstalowałeś prawidłowe jądro?</string>
+    <string name="home_unsupported_reason">Nie wykryto sterownika skirk w jądrze, czy na pewno zainstalowałeś prawidłowe jądro?</string>
     <string name="home_kernel">Wersja jądra</string>
     <string name="home_manager_version">Wersja menedżera</string>
     <string name="home_selinux_status">Status SELinux</string>
@@ -40,10 +40,10 @@
     <string name="safe_mode">Tryb bezpieczny</string>
     <string name="reboot_to_apply">Uruchom ponownie, aby zastosować zmiany</string>
     <string name="module_magisk_conflict">Moduły są niedostępne z powodu konfliktu z Magiskiem!</string>
-    <string name="home_learn_kernelsu">Poznaj KernelSU</string>
-    <string name="home_click_to_learn_kernelsu">Dowiedz się jak zainstalować KernelSU i jak korzystać z modułów</string>
+    <string name="home_learn_kernelsu">Poznaj skirk</string>
+    <string name="home_click_to_learn_kernelsu">Dowiedz się jak zainstalować skirk i jak korzystać z modułów</string>
     <string name="home_support_title">Wesprzyj nas</string>
-    <string name="home_support_content">KernelSU jest i zawsze będzie darmowy oraz otwarty. Niemniej jednak możesz nam pokazać, że Ci zależy, wysyłając darowiznę.</string>
+    <string name="home_support_content">skirk jest i zawsze będzie darmowy oraz otwarty. Niemniej jednak możesz nam pokazać, że Ci zależy, wysyłając darowiznę.</string>
     <string name="profile_default">Domyślny</string>
     <string name="profile_template">Szablon</string>
     <string name="profile_custom">Niestandardowy</string>
@@ -54,7 +54,7 @@
     <string name="failed_to_update_app_profile">Nie udało się zaktualizować profilu aplikacji dla %s</string>
     <string name="settings_umount_modules_default">Domyślnie odmontuj moduły</string>
     <string name="settings_umount_modules_default_summary">Globalna wartość domyślna opcji \"Odmontuj moduły\" w profilu aplikacji. Jeśli jest włączona, wycofuje wszystkie modyfikacje dokonane przez moduły dla aplikacji, które nie mają ustawionego profilu.</string>
-    <string name="profile_umount_modules_summary">Włączenie tej opcji umożliwi KernelSU przywrócenie wszelkich zmodyfikowanych plików przez moduły dla tej aplikacji.</string>
+    <string name="profile_umount_modules_summary">Włączenie tej opcji umożliwi skirk przywrócenie wszelkich zmodyfikowanych plików przez moduły dla tej aplikacji.</string>
     <string name="profile_selinux_domain">Domena</string>
     <string name="profile_selinux_rules">Reguły</string>
     <string name="module_update">Zaktualizuj</string>
@@ -99,9 +99,9 @@
     <string name="settings_uninstall_temporary">Odinstaluj tymczasowo</string>
     <string name="settings_uninstall_permanent">Odinstaluj zupełnie</string>
     <string name="settings_restore_stock_image">Przywróć obraz fabryczny</string>
-    <string name="settings_uninstall_temporary_message">Tymczasowo odinstaluj KernelSU, przywróć do oryginalnego stanu po następnym ponownym uruchomieniu.</string>
-    <string name="settings_uninstall_permanent_message">Całkowite i trwałe odinstalowanie KernelSU (Root i wszystkich modułów).</string>
-    <string name="settings_restore_stock_image_message">Przywróć obraz fabryczny (jeśli istnieje kopia zapasowa), zwykle używany przed OTA; jeśli chcesz odinstalować KernelSU, użyj opcji \"Odinstaluj całkowicie\".</string>
+    <string name="settings_uninstall_temporary_message">Tymczasowo odinstaluj skirk, przywróć do oryginalnego stanu po następnym ponownym uruchomieniu.</string>
+    <string name="settings_uninstall_permanent_message">Całkowite i trwałe odinstalowanie skirk (Root i wszystkich modułów).</string>
+    <string name="settings_restore_stock_image_message">Przywróć obraz fabryczny (jeśli istnieje kopia zapasowa), zwykle używany przed OTA; jeśli chcesz odinstalować skirk, użyj opcji \"Odinstaluj całkowicie\".</string>
     <string name="flashing">Flashowanie</string>
     <string name="flash_success">Flashowanie ukończone pomyślnie</string>
     <string name="flash_failed">Flashowanie nieudane</string>
@@ -110,7 +110,7 @@
     <string name="settings_sucompat">Przekieruj binarkę su</string>
     <string name="settings_sucompat_summary">Pozwala aplikacjom z uprawnieniami Superużytkownika w profilu aplikacji uzyskać shell superużytkownika przez wykonanie /system/bin/su; skuteczne tylko dla nowych procesów.</string>
     <string name="settings_kernel_umount">Odmontowywanie modułów</string>
-    <string name="settings_kernel_umount_summary">Zachowanie odmontowania na poziomie jądra kontrolowane przez KernelSU</string>
+    <string name="settings_kernel_umount_summary">Zachowanie odmontowania na poziomie jądra kontrolowane przez skirk</string>
     <string name="home_susfs_version">Wersja SuSFS</string>
     <string name="selinux_status_enforcing">Wymuszający</string>
     <string name="home_seccomp_status">Status seccomp</string>
@@ -163,7 +163,7 @@
     <string name="profile_namespace_global">Globalny</string>
     <string name="profile_namespace_individual">Indywidualny</string>
     <string name="profile_flags">Flagi</string>
-    <string name="profile_flags_desc_no_new_privs">Zapobiegaj przed dalszą eskalacją uprawnień poprzez KernelSU w przestrzeni tego profilu root.</string>
+    <string name="profile_flags_desc_no_new_privs">Zapobiegaj przed dalszą eskalacją uprawnień poprzez skirk w przestrzeni tego profilu root.</string>
     <string name="debug_version_notice">Używasz wersji DEBUG menadżera. Jeśli nie wiesz czym jest wersja DEBUG, natychmiast zmień ją na wersję RELEASE</string>
     <string name="unofficial_version_notice">Menadżer którego używasz, nie jest oficjalnym %s menadżerem i może nie być w stanie uzyskać uprawnień.</string>
     <string name="conflict_with_apatch">Wykryto APatch, możliwe problemy z działaniem wszystkich funkcji.</string>
@@ -253,8 +253,8 @@
     <string name="flash_failed_message">Wgrywanie nie powiodło się</string>
     <string name="Lkm_install_methods">Naprawa/instalacja LKM</string>
     <string name="GKI_install_methods">Wgrywanie AnyKernel3</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU Classic</string>
-    <string name="icon_switch_summary">Zmień ikonę launchera na ikonę KernelSU</string>
+    <string name="predictive_back_animation_ksu_classic">skirk Classic</string>
+    <string name="icon_switch_summary">Zmień ikonę launchera na ikonę skirk</string>
     <string name="configuration">Konfiguruj</string>
     <string name="app_settings">Ustawienia aplikacji</string>
     <string name="tools">Narzędzia</string>

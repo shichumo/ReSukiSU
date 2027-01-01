@@ -6,7 +6,7 @@
     <string name="home_click_to_install">點擊安裝</string>
     <string name="home_working">正在運作</string>
     <string name="home_unsupported">唔支援</string>
-    <string name="home_unsupported_reason">核心上未檢測到 KernelSU 驅動程式，核心錯誤？</string>
+    <string name="home_unsupported_reason">核心上未檢測到 skirk 驅動程式，核心錯誤？</string>
     <string name="home_kernel">核心版本</string>
     <string name="home_susfs_version">SuSFS 版本</string>
     <string name="home_manager_version">管理器版本</string>
@@ -88,11 +88,11 @@
     <string name="settings_adb_root_summary">以 root 權限運行守護 adbd 進程</string>
     <string name="reboot_to_apply">重新啟動生效</string>
     <string name="module_magisk_conflict">因同 Magisk 有衝突，所有模組唔可用！</string>
-    <string name="home_learn_kernelsu">瞭解 KernelSU</string>
+    <string name="home_learn_kernelsu">瞭解 skirk</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/zh_TW/guide/what-is-kernelsu.html</string>
-    <string name="home_click_to_learn_kernelsu">瞭解如何安裝 KernelSU 以及如何開發模組</string>
+    <string name="home_click_to_learn_kernelsu">瞭解如何安裝 skirk 以及如何開發模組</string>
     <string name="home_support_title">支持開發</string>
-    <string name="home_support_content">KernelSU 將保持免費開源，向開發者捐贈以表示支持</string>
+    <string name="home_support_content">skirk 將保持免費開源，向開發者捐贈以表示支持</string>
     <string name="profile_default">預設</string>
     <string name="profile_template">範本</string>
     <string name="profile_custom">自訂</string>
@@ -109,7 +109,7 @@
     <string name="unofficial_version_notice">你使用嘅管理器並非 %s 官方管理器，你可能無法獲得權限。</string>
     <string name="settings_umount_modules_default">預設卸載模組</string>
     <string name="settings_umount_modules_default_summary">App Profile 中\"卸載模組\"嘅全局預設值，如果啟用，將會為未設定 Profile 嘅應用程式移除所有模組針對系統嘅修改</string>
-    <string name="profile_umount_modules_summary">啟用呢個選項後將允許 KernelSU 為本應用程式還原被模組修改過嘅檔案</string>
+    <string name="profile_umount_modules_summary">啟用呢個選項後將允許 skirk 為本應用程式還原被模組修改過嘅檔案</string>
     <string name="profile_selinux_domain">域</string>
     <string name="profile_selinux_rules">規則</string>
     <string name="module_update">更新</string>
@@ -164,9 +164,9 @@
     <string name="settings_uninstall_temporary">臨時解除安裝</string>
     <string name="settings_uninstall_permanent">永久解除安裝</string>
     <string name="settings_restore_stock_image">回復原廠映像檔</string>
-    <string name="settings_uninstall_temporary_message">臨時解除安裝 KernelSU，下次重新啟動後回復至原始狀態</string>
-    <string name="settings_uninstall_permanent_message">完全並永久解除安裝 KernelSU（Root 權限和所有模組）</string>
-    <string name="settings_restore_stock_image_message">回復原廠映像檔（若存在備份），一般喺 OTA 前使用；如果你需要解除安裝 KernelSU，請使用\"永久解除安裝\"</string>
+    <string name="settings_uninstall_temporary_message">臨時解除安裝 skirk，下次重新啟動後回復至原始狀態</string>
+    <string name="settings_uninstall_permanent_message">完全並永久解除安裝 skirk（Root 權限和所有模組）</string>
+    <string name="settings_restore_stock_image_message">回復原廠映像檔（若存在備份），一般喺 OTA 前使用；如果你需要解除安裝 skirk，請使用\"永久解除安裝\"</string>
     <string name="flashing">刷寫中</string>
     <string name="flash_success">刷寫完成</string>
     <string name="flash_failed">刷寫失敗</string>
@@ -197,7 +197,7 @@
     <string name="settings_mode_disable_until_reboot">停用直到下次重新啟動</string>
     <string name="settings_mode_disable_always">始終停用</string>
     <string name="settings_sulog">超級用戶訪問日誌</string>
-    <string name="settings_sulog_summary">記錄與 Root 有關事件到 KernelSU 超級用戶訪問日誌文檔。</string>
+    <string name="settings_sulog_summary">記錄與 Root 有關事件到 skirk 超級用戶訪問日誌文檔。</string>
     <string name="feature_status_managed_summary">此功能由模組管理</string>
     <string name="settings_mode_default">預設</string>
     <string name="simple_mode">簡潔模式</string>
@@ -237,7 +237,7 @@
     <string name="background_set_success">背景設定成功</string>
     <string name="background_removed">已移除自訂背景</string>
     <string name="icon_switch_title">備選圖標</string>
-    <string name="icon_switch_summary">更換為 KernelSU 圖標</string>
+    <string name="icon_switch_summary">更換為 skirk 圖標</string>
     <string name="icon_switched">已切換圖標</string>
     <string name="module_webui_alert">來自模組 %s 嘅消息</string>
     <string name="no_such_module">模組 %s 唔存在</string>
@@ -373,7 +373,7 @@
     <string name="settings_selinux_hide_reboot_required">重啟後生效</string>
     <string name="settings_selinux_hide_failed">錯誤： %d</string>
     <string name="profile_flags">標籤</string>
-    <string name="profile_flags_desc_no_new_privs">禁止透過 KernelSU 從此 Root Profile 環境中進一步提升權限。</string>
+    <string name="profile_flags_desc_no_new_privs">禁止透過 skirk 從此 Root Profile 環境中進一步提升權限。</string>
     <string name="conflict_with_apatch">偵測到 APatch，所有功能可能無法運作。</string>
     <string name="manage_app_profile">管理 App Profile 模版</string>
     <string name="recently_installed">最近安裝</string>
@@ -407,7 +407,7 @@
     <string name="predictive_back_animation_none">無</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
     <string name="predictive_back_animation_scale">縮放</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU 經典版</string>
+    <string name="predictive_back_animation_ksu_classic">skirk 經典版</string>
     <string name="predictive_back_exit_direction_follow_gesture">跟隨手勢</string>
     <string name="predictive_back_exit_direction_always_right">固定靠右</string>
     <string name="predictive_back_exit_direction_always_left">固定靠左</string>
@@ -555,8 +555,8 @@
     <string name="require_manager_version">需要更新管理器</string>
     <string name="require_kernel_version">需要更新內核。撳一下嚟安裝。</string>
     <string name="require_kernel_version_gki">需要更新內核</string>
-    <string name="webksu_token_clip_label">WebKSU 令牌</string>
-    <string name="webksu_token_copied">WebKSU 令牌已複製到剪貼簿</string>
+    <string name="webksu_token_clip_label">skirk 令牌</string>
+    <string name="webksu_token_copied">skirk 令牌已複製到剪貼簿</string>
     <string name="webksu_token_copy_failed">複製失敗：%1$s</string>
     <string name="settings_web_manager">Web 管理器</string>
     <string name="settings_web_manager_summary">開啟後可用瀏覽器造訪 http://127.0.0.1:18080 管理 Root，之後可解除安裝本應用；關閉則回到一般 KSU。</string>

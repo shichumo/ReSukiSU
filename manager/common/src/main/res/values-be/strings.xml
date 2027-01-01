@@ -6,7 +6,7 @@
     <string name="home_click_to_install">Клікніце для ўстаноўкі</string>
     <string name="home_working">Працуе</string>
     <string name="home_unsupported">Не падтрымліваецца</string>
-    <string name="home_unsupported_reason">Драйвер KernelSU не выяўлены ў вашым ядры, памылковае ядро?</string>
+    <string name="home_unsupported_reason">Драйвер skirk не выяўлены ў вашым ядры, памылковае ядро?</string>
     <string name="home_kernel">Версія ядра</string>
     <string name="home_susfs_version">Версія SuSFS</string>
     <string name="home_manager_version">Версія мэнэджэра</string>
@@ -92,11 +92,11 @@
     <string name="settings_selinux_hide_failed">Памылка: %d</string>
     <string name="reboot_to_apply">Перазагрузіце, каб змены ўступілі ў сілу</string>
     <string name="module_magisk_conflict">Модулі недаступныя з-за канфлікту з Magisk!</string>
-    <string name="home_learn_kernelsu">Вывучыце KernelSU</string>
+    <string name="home_learn_kernelsu">Вывучыце skirk</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
-    <string name="home_click_to_learn_kernelsu">Даведайцеся, як усталяваць KernelSU і выкарыстоўваць модулі</string>
+    <string name="home_click_to_learn_kernelsu">Даведайцеся, як усталяваць skirk і выкарыстоўваць модулі</string>
     <string name="home_support_title">Падтрымайце нас</string>
-    <string name="home_support_content">KernelSU з\'яўляецца і заўсёды будзе бясплатным праграмным забеспячэннем з адкрытым зыходным кодам. Аднак вы можаце паказаць нам, што вам неабыякава, зрабіўшы ахвяраванне</string>
+    <string name="home_support_content">skirk з\'яўляецца і заўсёды будзе бясплатным праграмным забеспячэннем з адкрытым зыходным кодам. Аднак вы можаце паказаць нам, што вам неабыякава, зрабіўшы ахвяраванне</string>
     <string name="profile_default">Па змаўчанні</string>
     <string name="profile_template">Шаблон</string>
     <string name="profile_custom">Кастом</string>
@@ -107,7 +107,7 @@
     <string name="profile_groups">Групы</string>
     <string name="profile_capabilities">Магчымасці</string>
     <string name="profile_flags">Сцягі</string>
-    <string name="profile_flags_desc_no_new_privs">Прадухіліць далейшае павышэнне прывілеяў праз KernelSU з кантэксту гэтага root профілю.</string>
+    <string name="profile_flags_desc_no_new_privs">Прадухіліць далейшае павышэнне прывілеяў праз skirk з кантэксту гэтага root профілю.</string>
     <string name="profile_selinux_context">Кантэкст SELinux</string>
     <string name="profile_umount_modules">Размантаваць модулі</string>
     <string name="failed_to_update_app_profile">Не атрымалася абнавіць профіль праграмы для %s</string>
@@ -116,7 +116,7 @@
     <string name="conflict_with_apatch">Выяўлены APatch, усё можа перастаць працаваць.</string>
     <string name="settings_umount_modules_default">Размантаваць модулі па змаўчанні</string>
     <string name="settings_umount_modules_default_summary">Глабальнае значэнне па змаўчанні для «Umount modules» у профілі праграмы. Калі ўключана, гэта выдаліць усе мадыфікацыі модуляў сістэмы для праграм, для якіх не зададзены профіль</string>
-    <string name="profile_umount_modules_summary">Уключэнне гэтай опцыі дазволіць KernelSU аднавіць любыя змененыя модулямі для гэтага прыкладання файлы</string>
+    <string name="profile_umount_modules_summary">Уключэнне гэтай опцыі дазволіць skirk аднавіць любыя змененыя модулямі для гэтага прыкладання файлы</string>
     <string name="profile_selinux_domain">Дамен</string>
     <string name="profile_selinux_rules">Правілы</string>
     <string name="module_update">Абнаўленне</string>
@@ -181,9 +181,9 @@
     <string name="settings_uninstall_temporary">Часова выдаліць</string>
     <string name="settings_uninstall_permanent">Выдаліць назаўсёды</string>
     <string name="settings_restore_stock_image">Аднавіць стоковую выяву</string>
-    <string name="settings_uninstall_temporary_message">Часова выдаліце KernelSU, аднавіце зыходны стан пасля наступнай перазагрузкі</string>
-    <string name="settings_uninstall_permanent_message">Поўнае і канчатковае выдаленне KernelSU (root і ўсе модулі)</string>
-    <string name="settings_restore_stock_image_message">Аднавіце заводскі вобраз (калі рэзервовая копія існуе), які звычайна выкарыстоўваецца перад OTA; калі вам трэба выдаліць KernelSU, скарыстайцеся опцыяй «Выдаліць назаўсёды»</string>
+    <string name="settings_uninstall_temporary_message">Часова выдаліце skirk, аднавіце зыходны стан пасля наступнай перазагрузкі</string>
+    <string name="settings_uninstall_permanent_message">Поўнае і канчатковае выдаленне skirk (root і ўсе модулі)</string>
+    <string name="settings_restore_stock_image_message">Аднавіце заводскі вобраз (калі рэзервовая копія існуе), які звычайна выкарыстоўваецца перад OTA; калі вам трэба выдаліць skirk, скарыстайцеся опцыяй «Выдаліць назаўсёды»</string>
     <string name="flashing">Прашыўка</string>
     <string name="flash_success">Прашыўка завершана паспяхова</string>
     <string name="flash_failed">Прашыўка завершана няўдала</string>
@@ -232,7 +232,7 @@
     <string name="settings_mode_disable_until_reboot">Адключыць да перазагрузкі</string>
     <string name="settings_mode_disable_always">Заўсёды адключаць</string>
     <string name="settings_sulog">Лагіраванне SU</string>
-    <string name="settings_sulog_summary">Запісваць падзеі, звязаныя з root-доступам, у файлы sulog KernelSU.</string>
+    <string name="settings_sulog_summary">Запісваць падзеі, звязаныя з root-доступам, у файлы sulog skirk.</string>
     <string name="feature_status_managed_summary">Гэтая функцыя кіруецца модулем</string>
     <string name="settings_mode_default">Па змаўчанні</string>
     <string name="theme_settings">Налады тэмы</string>
@@ -283,7 +283,7 @@
     <string name="predictive_back_animation_none">Нічога</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
     <string name="predictive_back_animation_scale">Маштаб</string>
-    <string name="predictive_back_animation_ksu_classic">Класічны KernelSU</string>
+    <string name="predictive_back_animation_ksu_classic">Класічны skirk</string>
     <string name="predictive_back_exit_direction_follow_gesture">Жэст сачэння</string>
     <string name="predictive_back_exit_direction_always_right">Заўсёды мае рацыю</string>
     <string name="predictive_back_exit_direction_always_left">Заўсёды злева</string>
@@ -291,7 +291,7 @@
     <string name="background_set_success">Фон паспяхова ўсталяваны</string>
     <string name="background_removed">Выдалены карыстальніцкія фоны</string>
     <string name="icon_switch_title">Альтэрнатыўны значок</string>
-    <string name="icon_switch_summary">Змяніце значок пускавой праграмы на значок KernelSU</string>
+    <string name="icon_switch_summary">Змяніце значок пускавой праграмы на значок skirk</string>
     <string name="icon_switched">Абразок прыменены</string>
     <string name="module_webui_alert">Паведамленне з модуля %s</string>
     <string name="no_such_module">Модуль %s не існуе</string>

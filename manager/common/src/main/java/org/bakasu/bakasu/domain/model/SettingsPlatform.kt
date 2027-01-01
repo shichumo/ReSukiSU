@@ -79,6 +79,7 @@ data class SettingsPlatformSnapshot(
     val dynamicPaletteStyle: PaletteStyle = PaletteStyle.TonalSpot,
     val currentLocaleTag: String? = null,
     val useAltIcon: Boolean = false,
+    val launcherIcon: Int = 0,
     val cardAlpha: Float = 1f,
     val backgroundDim: Float = 0f,
     val customBackgroundEnabled: Boolean = false,
@@ -135,6 +136,7 @@ sealed interface PlatformSetting {
     data class PredictiveBackExitDirection(val value: String) : PlatformSetting
     data class Dpi(val value: Int) : PlatformSetting
     data class AlternateIcon(val enabled: Boolean) : PlatformSetting
+    data class LauncherIconSelection(val index: Int) : PlatformSetting
     data class ManagerUpdateCheck(val enabled: Boolean) : PlatformSetting
     data class BetaUpdateCheck(val enabled: Boolean) : PlatformSetting
     data class SetProxy(val config: ProxyConfig) : PlatformSetting

@@ -13,6 +13,7 @@ import org.bakasu.bakasu.data.AppSettingsRepository
 import org.bakasu.bakasu.data.shell.KsuCliRepository
 import org.bakasu.bakasu.data.theme.ThemeRepository
 import org.bakasu.bakasu.domain.model.AppearanceSetting
+import org.bakasu.bakasu.domain.model.LauncherIcon
 import org.bakasu.bakasu.domain.model.PlatformFeatureStatus
 import org.bakasu.bakasu.domain.model.PlatformSetting
 import org.bakasu.bakasu.domain.model.SettingsPlatformSnapshot
@@ -34,6 +35,7 @@ class SettingsPlatformRepository(
     private val animationScale: AnimationScaleRepository,
     private val localeHelper: LocaleHelper,
     private val ksuCliRepository: KsuCliRepository,
+    private val launcherIcons: LauncherIconController,
 ) {
     private companion object {
         private val secureRandom = SecureRandom()
@@ -58,6 +60,9 @@ class SettingsPlatformRepository(
             false -> 1
             null -> 0
         }
+        val launcherIcon = platform.launcherIcon
+            .takeIf { it in 1..LauncherIcon.entries.lastIndex }
+            ?: if (platform.useAltIcon) 1 else 0
         val snapshot = SettingsPlatformSnapshot(
             dpi = platform.dpi ?: 0,
             animationSpeed = animationScale.speed,
@@ -68,7 +73,8 @@ class SettingsPlatformRepository(
             dynamicColorSpec = themeConfig.dynamicColorSpec,
             dynamicPaletteStyle = themeConfig.dynamicPaletteStyle,
             currentLocaleTag = localeHelper.getCurrentAppLocale(application)?.toLanguageTag(),
-            useAltIcon = platform.useAltIcon,
+            useAltIcon = launcherIcon != 0,
+            launcherIcon = launcherIcon,
             systemDpi = systemDpi,
             currentDpi = currentDpi,
             checkManagerUpdate = app.checkManagerUpdate,
@@ -145,10 +151,9 @@ class SettingsPlatformRepository(
 
             is PlatformSetting.Dpi -> settings.platform.update { it.copy(dpi = setting.value) }
 
-            is PlatformSetting.AlternateIcon -> {
-                settings.platform.update { it.copy(useAltIcon = setting.enabled) }
-                toggleLauncherIcon(setting.enabled)
-            }
+            is PlatformSetting.AlternateIcon -> applyLauncherIcon(if (setting.enabled) 1 else 0)
+
+            is PlatformSetting.LauncherIconSelection -> applyLauncherIcon(setting.index)
 
             is PlatformSetting.ManagerUpdateCheck -> {
                 settings.app.update {
@@ -274,20 +279,10 @@ class SettingsPlatformRepository(
         }
     }
 
-    private fun toggleLauncherIcon(useAlt: Boolean) {
-        val packageName = application.packageName
-        val main = ComponentName(packageName, "org.bakasu.bakasu.ui.MainActivity")
-        val alias = ComponentName(packageName, "org.bakasu.bakasu.ui.MainActivityAlias")
-        application.packageManager.setComponentEnabledSetting(
-            if (useAlt) alias else main,
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-            PackageManager.DONT_KILL_APP,
-        )
-        application.packageManager.setComponentEnabledSetting(
-            if (useAlt) main else alias,
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-            PackageManager.DONT_KILL_APP,
-        )
+    private fun applyLauncherIcon(index: Int) {
+        val target = index.coerceIn(0, LauncherIcon.entries.lastIndex)
+        settings.platform.update { it.copy(launcherIcon = target, useAltIcon = target != 0) }
+        launcherIcons.apply(target)
     }
 
     private fun loadModuleUpdatePreference(): Boolean {

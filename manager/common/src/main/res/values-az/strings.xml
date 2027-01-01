@@ -5,7 +5,7 @@
     <string name="home_click_to_install">Yükləmək üçün toxunun</string>
     <string name="home_working">İşləyir</string>
     <string name="home_unsupported">Dəstəklənmir</string>
-    <string name="home_unsupported_reason">Hal-hazırda KernelSU yalnız GKI nüvələrini dəstəkləyir</string>
+    <string name="home_unsupported_reason">Hal-hazırda skirk yalnız GKI nüvələrini dəstəkləyir</string>
     <string name="home_kernel">Nüvə</string>
     <string name="home_manager_version">Menecer versiyası</string>
     <string name="home_selinux_status">SELinux vəziyyəti</string>
@@ -38,10 +38,10 @@
     <string name="safe_mode">Təhlükəsiz rejimi</string>
     <string name="reboot_to_apply">Qüvvəyə minməsi üçün yenidən başlat</string>
     <string name="module_magisk_conflict">Modular deaktiv edilir,çünki o Magisk-in modulları ilə toqquşur!</string>
-    <string name="home_learn_kernelsu">KernelSU-yu öyrən</string>
-    <string name="home_click_to_learn_kernelsu">KernelSU-yu necə quraşdırılacağını və modulların necə istifadə ediləcəyini öyrən</string>
+    <string name="home_learn_kernelsu">skirk-yu öyrən</string>
+    <string name="home_click_to_learn_kernelsu">skirk-yu necə quraşdırılacağını və modulların necə istifadə ediləcəyini öyrən</string>
     <string name="home_support_title">Bizi dəstəkləyin</string>
-    <string name="home_support_content">KernelSU pulsuz və açıq mənbəlidir,həmişə belə olacaqdır. Bununla belə, ianə etməklə bizə qayğı göstərdiyinizi göstərə bilərsiniz.</string>
+    <string name="home_support_content">skirk pulsuz və açıq mənbəlidir,həmişə belə olacaqdır. Bununla belə, ianə etməklə bizə qayğı göstərdiyinizi göstərə bilərsiniz.</string>
     <string name="profile_default">Defolt</string>
     <string name="profile_template">Şablon</string>
     <string name="profile_custom">Özəl</string>
@@ -52,7 +52,7 @@
     <string name="failed_to_update_app_profile">%s görə tətbiq profillərini güncəlləmək mümkün olmadı</string>
     <string name="settings_umount_modules_default">Defolt olaraq modulları umount et</string>
     <string name="settings_umount_modules_default_summary">Tətbiq Profillərində \"Umount modulları\" üçün qlobal standart dəyər. Aktivləşdirilərsə, o, Profil dəsti olmayan proqramlar üçün sistemdəki bütün modul dəyişikliklərini siləcək.</string>
-    <string name="profile_umount_modules_summary">Bu seçimi aktivləşdirmək KernelSU-ya bu proqram üçün modullar tərəfindən hər hansı dəyişdirilmiş faylları bərpa etməyə imkan verəcək.</string>
+    <string name="profile_umount_modules_summary">Bu seçimi aktivləşdirmək skirk-ya bu proqram üçün modullar tərəfindən hər hansı dəyişdirilmiş faylları bərpa etməyə imkan verəcək.</string>
     <string name="profile_selinux_domain">Domen</string>
     <string name="profile_selinux_rules">Qaydalar</string>
     <string name="module_update">Güncəllə</string>
@@ -68,5 +68,5 @@
     <string name="settings_sucompat">su binary yönləndirmə</string>
     <string name="settings_sucompat_summary">Tətbiq Profilinə Superuser icazəsi verilmiş proqramları /system/bin/su vasitəsilə superuser shell əldə etməyə icazə verir; yalnız yeni proseslər üçün effektivdir.</string>
     <string name="settings_kernel_umount">Nüvə umount</string>
-    <string name="settings_kernel_umount_summary">KernelSU tərəfindən idarə olunan nüvə səviyyəsində umount davranışı</string>
+    <string name="settings_kernel_umount_summary">skirk tərəfindən idarə olunan nüvə səviyyəsində umount davranışı</string>
 </resources>

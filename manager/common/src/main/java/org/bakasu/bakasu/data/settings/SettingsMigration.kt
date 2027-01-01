@@ -43,6 +43,7 @@ internal fun LegacyPreferences.platformPreferences() = PlatformPreferences(
     predictiveBackAnimation = this["predictive_back_animation"] as? String ?: "",
     predictiveBackExitDirection = this["predictive_back_exit_direction"] as? String ?: "",
     useAltIcon = this["use_alt_icon"] as? Boolean ?: false,
+    launcherIcon = this["launcher_icon"] as? Int ?: if (this["use_alt_icon"] as? Boolean == true) 1 else 0,
     useBuiltinMonoFont = this["use_builtin_monospace_font"] as? Boolean ?: false,
     autoJailbreak = this["auto_jailbreak"] as? Boolean ?: false,
     useSoftReboot = this["use_soft_reboot"] as? Boolean ?: false,

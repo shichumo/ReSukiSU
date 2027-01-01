@@ -6,7 +6,7 @@
     <string name="home_click_to_install">Yüklemek için tıklayın</string>
     <string name="home_working">Çalışıyor</string>
     <string name="home_unsupported">Desteklenmiyor</string>
-    <string name="home_unsupported_reason">Kernel\'inizde KernelSU sürücüsü algılanmadı, yanlış çekirdek mi?</string>
+    <string name="home_unsupported_reason">Kernel\'inizde skirk sürücüsü algılanmadı, yanlış çekirdek mi?</string>
     <string name="home_kernel">Kernel Sürümü</string>
     <string name="home_susfs_version">SuSFS Sürümü</string>
     <string name="home_manager_version">Yönetici Sürümü</string>
@@ -86,10 +86,10 @@
     <string name="settings_adb_root_summary">Adbd arka plan hizmetini root yetkisi ile çalıştır</string>
     <string name="reboot_to_apply">Etkili olması için yeniden başlatın</string>
     <string name="module_magisk_conflict">Modüller Magisk\'le çakıştığı için kullanılamıyor!</string>
-    <string name="home_learn_kernelsu">KernelSU\'yu öğrenin</string>
-    <string name="home_click_to_learn_kernelsu">KernelSU\'yu nasıl yükleyeceğinizi ve modülleri nasıl kullanacağınızı öğrenin</string>
+    <string name="home_learn_kernelsu">skirk\'yu öğrenin</string>
+    <string name="home_click_to_learn_kernelsu">skirk\'yu nasıl yükleyeceğinizi ve modülleri nasıl kullanacağınızı öğrenin</string>
     <string name="home_support_title">Bizi destekleyin</string>
-    <string name="home_support_content">KernelSU, her zaman olduğu gibi ücretsiz ve açık kaynaklıdır. Ancak bir bağış yaparak bizi destekleyebilirsiniz</string>
+    <string name="home_support_content">skirk, her zaman olduğu gibi ücretsiz ve açık kaynaklıdır. Ancak bir bağış yaparak bizi destekleyebilirsiniz</string>
     <string name="profile_default">Varsayılan</string>
     <string name="profile_template">Şablon</string>
     <string name="profile_custom">Özel</string>
@@ -106,7 +106,7 @@
     <string name="conflict_with_apatch">APatch tespit edildi, her şey çalışmayı durdurabilir.</string>
     <string name="settings_umount_modules_default">Modüllerin bağlantısını varsayılan olarak kes</string>
     <string name="settings_umount_modules_default_summary">Uygulama Profilindeki \"Modüllerin bağlantısını kes\" seçeneği için küresel varsayılan değer. Etkinleştirilirse, profili ayarlanmamış uygulamalar için sistemdeki tüm modül değişikliklerini kaldırır</string>
-    <string name="profile_umount_modules_summary">Bu seçeneği etkinleştirmek, KernelSU\'nun bu uygulama için modüller tarafından değiştirilen dosyaları geri yüklemesine izin verecektir</string>
+    <string name="profile_umount_modules_summary">Bu seçeneği etkinleştirmek, skirk\'nun bu uygulama için modüller tarafından değiştirilen dosyaları geri yüklemesine izin verecektir</string>
     <string name="profile_selinux_domain">Etki alanı</string>
     <string name="profile_selinux_rules">Kurallar</string>
     <string name="module_update">Güncelle</string>
@@ -157,9 +157,9 @@
     <string name="settings_uninstall_temporary">Geçici olarak kaldır</string>
     <string name="settings_uninstall_permanent">Kalıcı olarak kaldır</string>
     <string name="settings_restore_stock_image">Fabrika imajını geri yükle</string>
-    <string name="settings_uninstall_temporary_message">KernelSU\'yu geçici olarak kaldırır, bir sonraki yeniden başlatmadan sonra orijinal durumuna geri döner</string>
-    <string name="settings_uninstall_permanent_message">KernelSU\'yu (root ve tüm modüller) tamamen ve kalıcı olarak kaldırır</string>
-    <string name="settings_restore_stock_image_message">Fabrika imajını geri yükler (eğer bir yedeği varsa), genellikle OTA güncellemesinden önce kullanılır; KernelSU\'yu kaldırmanız gerekiyorsa, lütfen \"Kalıcı olarak kaldır\" seçeneğini kullanın</string>
+    <string name="settings_uninstall_temporary_message">skirk\'yu geçici olarak kaldırır, bir sonraki yeniden başlatmadan sonra orijinal durumuna geri döner</string>
+    <string name="settings_uninstall_permanent_message">skirk\'yu (root ve tüm modüller) tamamen ve kalıcı olarak kaldırır</string>
+    <string name="settings_restore_stock_image_message">Fabrika imajını geri yükler (eğer bir yedeği varsa), genellikle OTA güncellemesinden önce kullanılır; skirk\'yu kaldırmanız gerekiyorsa, lütfen \"Kalıcı olarak kaldır\" seçeneğini kullanın</string>
     <string name="flashing">Kuruluyor</string>
     <string name="flash_success">Başarıyla kuruldu</string>
     <string name="flash_failed">Kurulum başarısız</string>
@@ -190,7 +190,7 @@
     <string name="settings_mode_disable_until_reboot">Yeniden başlatılıncaya kadar devre dışı bırak</string>
     <string name="settings_mode_disable_always">Tamamen devre dışı bırak</string>
     <string name="settings_sulog">SU Günlükleri</string>
-    <string name="settings_sulog_summary">Süper Kullanıcı ile alakalı olayları KernelSU SU günlükleri dosyalarına kaydet.</string>
+    <string name="settings_sulog_summary">Süper Kullanıcı ile alakalı olayları skirk SU günlükleri dosyalarına kaydet.</string>
     <string name="feature_status_managed_summary">Bu özellik bir modül tarafından yönetiliyor</string>
     <string name="settings_mode_default">Varsayılan</string>
     <string name="simple_mode">Basit mod</string>
@@ -230,7 +230,7 @@
     <string name="background_set_success">Arka plan görüntüsü başarıyla ayarlandı</string>
     <string name="background_removed">Özel arkaplan görüntüleri kaldırıldı</string>
     <string name="icon_switch_title">Alternatif simge</string>
-    <string name="icon_switch_summary">Başlatıcı simgesini KernelSU simgesiyle değiştirin</string>
+    <string name="icon_switch_summary">Başlatıcı simgesini skirk simgesiyle değiştirin</string>
     <string name="icon_switched">Simge değiştirildi</string>
     <string name="module_webui_alert">%s modülünden mesaj</string>
     <string name="no_such_module">%s modülü bulunmuyor</string>
@@ -391,7 +391,7 @@
     <string name="predictive_back_exit_direction">Çıkış Yönü</string>
     <string name="predictive_back_animation_none">Yok</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU Klasik</string>
+    <string name="predictive_back_animation_ksu_classic">skirk Klasik</string>
     <string name="predictive_back_exit_direction_follow_gesture">Hareketi Takip Et</string>
     <string name="kernel_package">Çekirdek</string>
     <string name="download_channel_name">Modül İndirmeleri</string>
@@ -494,7 +494,7 @@
     <string name="manager_update_details">Sürüm: %1$s (%2$d)\nMimari: %3$s</string>
     <string name="settings_check_beta_update">Beta güncellemelerini kontrol et</string>
     <string name="settings_check_beta_update_summary">Beta güncellemelerini otomatik olarak kontrol et</string>
-    <string name="profile_flags_desc_no_new_privs">Bu root profili ile uygulamaların KernelSU aracılığıyla daha fazla ayrıcalık yükseltmesini önleyin.</string>
+    <string name="profile_flags_desc_no_new_privs">Bu root profili ile uygulamaların skirk aracılığıyla daha fazla ayrıcalık yükseltmesini önleyin.</string>
     <string name="background_crop_method_title">Kırpma yöntemini seçin</string>
     <string name="background_crop_method_in_app">Uygulama içi kırpma</string>
     <string name="background_crop_method_external">Harici kırpma</string>
@@ -571,7 +571,7 @@
     <string name="repo_add_repository">Depo ekle</string>
     <string name="repo_configure">Depo ayarları</string>
     <string name="repo_api_type">API türü</string>
-    <string name="repo_api_kernel_su">KernelSU Modülleri API\'sı</string>
+    <string name="repo_api_kernel_su">skirk Modülleri API\'sı</string>
     <string name="repo_api_mmrl">MMRL API</string>
     <string name="repo_server_url">Sunucu URL\'si</string>
     <string name="repo_sort">Sırala</string>
@@ -605,8 +605,8 @@
     <string name="repo_source_empty">Bu depoda modül bulunmuyor</string>
     <string name="repo_refresh_failed">Yenilenemedi</string>
     <string name="repo_actions">Depo eylemleri</string>
-    <string name="repo_kernel_su">Resmî KernelSU</string>
-    <string name="repo_kernel_su_description">Resmî KernelSU modül deposu</string>
+    <string name="repo_kernel_su">Resmî skirk</string>
+    <string name="repo_kernel_su_description">Resmî skirk modül deposu</string>
     <string name="repo_built_in">Yerleşik</string>
     <string name="repo_download_url_blocked">Depo indirme bağlantısı engellendi.</string>
     <string name="repo_download_verify_failed">%1$s doğrulaması başarısız oldu. Dosya yüklenmedi.</string>
@@ -679,7 +679,7 @@
     <string name="superuser_service_start_failed">RootService başlatılamadı. Uygulamaları yüklemek için tekrar deneyin.</string>
     <string name="superuser_packages_load_failed">Uygulamalar RootService üzerinden yüklenemedi. Lütfen tekrar deneyin.</string>
     <string name="settings_shell_su_adb_only">Shell root erişimini ADB ile sınırla</string>
-    <string name="settings_shell_su_adb_only_summary">Kabuklar için ek denetimleri etkinleştir: Yalnızca adbd veya bir KernelSU root süreci tarafından başlatılan kabuk süreçleri root erişimi elde edebilir</string>
+    <string name="settings_shell_su_adb_only_summary">Kabuklar için ek denetimleri etkinleştir: Yalnızca adbd veya bir skirk root süreci tarafından başlatılan kabuk süreçleri root erişimi elde edebilir</string>
     <string name="module_flash_complete">Modül yüklendi</string>
     <string name="kernel_flash_complete">Çekirdek yüklendi</string>
     <string name="patch_complete">Yama tamamlandı</string>

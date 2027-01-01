@@ -6,7 +6,7 @@
     <string name="home_click_to_install">이 곳을 눌러 설치하기</string>
     <string name="home_working">정상 작동 중</string>
     <string name="home_unsupported">지원되지 않음</string>
-    <string name="home_unsupported_reason">KernelSU는 현재 GKI 커널만 지원합니다</string>
+    <string name="home_unsupported_reason">skirk는 현재 GKI 커널만 지원합니다</string>
     <string name="home_kernel">커널</string>
     <string name="home_susfs_version">SuSFS 버전</string>
     <string name="home_manager_version">매니저 버전</string>
@@ -45,10 +45,10 @@
     <string name="safe_mode">안전 모드</string>
     <string name="reboot_to_apply">다시 시작하여 변경 사항 적용</string>
     <string name="module_magisk_conflict">Magisk와 충돌로 모듈을 사용할 수 없습니다!</string>
-    <string name="home_learn_kernelsu">KernelSU 알아보기</string>
-    <string name="home_click_to_learn_kernelsu">KernelSU 설치 방법과 모듈 사용 방법을 확인합니다</string>
+    <string name="home_learn_kernelsu">skirk 알아보기</string>
+    <string name="home_click_to_learn_kernelsu">skirk 설치 방법과 모듈 사용 방법을 확인합니다</string>
     <string name="home_support_title">지원이 필요합니다</string>
-    <string name="home_support_content">KernelSU는 지금도, 앞으로도 항상 무료이며 오픈 소스로 유지됩니다. 기부를 통해 여러분의 관심을 보여주세요.</string>
+    <string name="home_support_content">skirk는 지금도, 앞으로도 항상 무료이며 오픈 소스로 유지됩니다. 기부를 통해 여러분의 관심을 보여주세요.</string>
     <string name="profile_default">기본값</string>
     <string name="profile_template">템플릿</string>
     <string name="profile_custom">사용자 지정</string>
@@ -64,7 +64,7 @@
     <string name="debug_version_notice">현재 매니저의 DEBUG 빌드를 사용 중입니다. DEBUG 버전이 무엇인지 모른다면 즉시 RELEASE 빌드로 전환하세요.</string>
     <string name="settings_umount_modules_default">기본값으로 모듈 사용 해제</string>
     <string name="settings_umount_modules_default_summary">앱 프로필 메뉴의 \"모듈 마운트 해제\" 설정에 대한 전역 기본값을 설정합니다. 활성화 시, 개별 프로필이 설정되지 않은 앱은 시스템에 대한 모듈의 모든 수정사항이 적용되지 않습니다.</string>
-    <string name="profile_umount_modules_summary">이 옵션이 활성화되면, KernelSU는 이 앱에 대한 모듈의 모든 수정사항을 복구합니다.</string>
+    <string name="profile_umount_modules_summary">이 옵션이 활성화되면, skirk는 이 앱에 대한 모듈의 모든 수정사항을 복구합니다.</string>
     <string name="profile_selinux_domain">도메인</string>
     <string name="profile_selinux_rules">규칙</string>
     <string name="module_update">업데이트</string>
@@ -114,9 +114,9 @@
     <string name="settings_uninstall_temporary">임시적 삭제</string>
     <string name="settings_uninstall_permanent">영구적 삭제</string>
     <string name="settings_restore_stock_image">순정 이미지 복구</string>
-    <string name="settings_uninstall_temporary_message">임시적으로 KernelSU를 삭제하고, 다음 재부팅에 원래대로 복구합니다.</string>
-    <string name="settings_uninstall_permanent_message">완전히, 그리고 영구히 KernelSU (루트 및 모든 모듈)를 삭제합니다.</string>
-    <string name="settings_restore_stock_image_message">순정 이미지 복구 (백업이 존재한다면), OTA 전에 사용합니다; KernelSU를 삭제해야 한다면, \"영구적 삭제\"를 사용해 주세요.</string>
+    <string name="settings_uninstall_temporary_message">임시적으로 skirk를 삭제하고, 다음 재부팅에 원래대로 복구합니다.</string>
+    <string name="settings_uninstall_permanent_message">완전히, 그리고 영구히 skirk (루트 및 모든 모듈)를 삭제합니다.</string>
+    <string name="settings_restore_stock_image_message">순정 이미지 복구 (백업이 존재한다면), OTA 전에 사용합니다; skirk를 삭제해야 한다면, \"영구적 삭제\"를 사용해 주세요.</string>
     <string name="flashing">플래시 중</string>
     <string name="flash_success">플래시 성공</string>
     <string name="flash_failed">플래시 실패</string>

@@ -33,6 +33,7 @@ internal data class PlatformPreferences(
     val predictiveBackAnimation: String = "",
     val predictiveBackExitDirection: String = "",
     val useAltIcon: Boolean = false,
+    val launcherIcon: Int = 0,
     val useBuiltinMonoFont: Boolean = false,
     val autoJailbreak: Boolean = false,
     val useSoftReboot: Boolean = false,

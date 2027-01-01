@@ -5,7 +5,7 @@
     <string name="home_click_to_install">Klõpsa paigaldamiseks</string>
     <string name="home_working">Töötamine</string>
     <string name="home_unsupported">Mittetoetatud</string>
-    <string name="home_unsupported_reason">KernelSU toetab hetkel vaid GSI tuumasid</string>
+    <string name="home_unsupported_reason">skirk toetab hetkel vaid GSI tuumasid</string>
     <string name="home_kernel">Tuum</string>
     <string name="home_manager_version">Manageri versioon</string>
     <string name="home_selinux_status">SELinuxi olek</string>
@@ -40,10 +40,10 @@
     <string name="safe_mode">Turvarežiim</string>
     <string name="reboot_to_apply">Muudatuste rakendamiseks taaskäivita</string>
     <string name="module_magisk_conflict">Moodulid pole saadaval Magiski konflikti tõttu!</string>
-    <string name="home_learn_kernelsu">Õpi KernelSUd</string>
-    <string name="home_click_to_learn_kernelsu">Õpi KernelSUd paigaldama ja mooduleid kasutama</string>
+    <string name="home_learn_kernelsu">Õpi skirkd</string>
+    <string name="home_click_to_learn_kernelsu">Õpi skirkd paigaldama ja mooduleid kasutama</string>
     <string name="home_support_title">Toeta meid</string>
-    <string name="home_support_content">KernelSU on, ja alati jääb, tasuta ning avatud lähtekoodiga kättesaadavaks. Sellegipoolest võid sa näidata, et hoolid, ning teha annetuse.</string>
+    <string name="home_support_content">skirk on, ja alati jääb, tasuta ning avatud lähtekoodiga kättesaadavaks. Sellegipoolest võid sa näidata, et hoolid, ning teha annetuse.</string>
     <string name="profile_default">Vaikimisi</string>
     <string name="profile_template">Mall</string>
     <string name="profile_custom">Kohandatud</string>
@@ -54,7 +54,7 @@
     <string name="failed_to_update_app_profile">Rakenduseprofiili uuendamine %s jaoks ebaõnnestus</string>
     <string name="settings_umount_modules_default">Haagi moodulid vaikimisi lahti</string>
     <string name="settings_umount_modules_default_summary">Globaalne vaikeväärtus \"Lahtihaagitud moodulitele\" rakenduseprofiilis. Lubamisel eemaldab see kõik moodulite süsteemimuudatused rakendustele, millel ei ole profiili määratud.</string>
-    <string name="profile_umount_modules_summary">Selle valiku lubamine lubab KernelSU-l taastada selle rakenduse moodulite poolt mistahes muudetud faile.</string>
+    <string name="profile_umount_modules_summary">Selle valiku lubamine lubab skirk-l taastada selle rakenduse moodulite poolt mistahes muudetud faile.</string>
     <string name="profile_selinux_domain">Domeen</string>
     <string name="profile_selinux_rules">Reeglid</string>
     <string name="module_update">Uuenda</string>
@@ -98,9 +98,9 @@
     <string name="settings_uninstall_temporary">Eemalda ajutiselt</string>
     <string name="settings_uninstall_permanent">Eemalda püsivalt</string>
     <string name="settings_restore_stock_image">Taasta vaikimisi tõmmis</string>
-    <string name="settings_uninstall_temporary_message">Eemalda KernelSU ajutiselt, taasta pärast taaskäivitust algseisu.</string>
-    <string name="settings_uninstall_permanent_message">KernelSU eemaldamine (juurkasutaja ja kõik moodulid) täielikult ja püsivalt.</string>
-    <string name="settings_restore_stock_image_message">Taasta tehase-vaiketõmmis (kui varundus eksisteerib), tavaliselt kasutatakse enne üle-õhu uuendust; kui soovid KernelSU-d eemaldada, palun kasuta \"Eemalda püsivalt\".</string>
+    <string name="settings_uninstall_temporary_message">Eemalda skirk ajutiselt, taasta pärast taaskäivitust algseisu.</string>
+    <string name="settings_uninstall_permanent_message">skirk eemaldamine (juurkasutaja ja kõik moodulid) täielikult ja püsivalt.</string>
+    <string name="settings_restore_stock_image_message">Taasta tehase-vaiketõmmis (kui varundus eksisteerib), tavaliselt kasutatakse enne üle-õhu uuendust; kui soovid skirk-d eemaldada, palun kasuta \"Eemalda püsivalt\".</string>
     <string name="flashing">Välgutamine</string>
     <string name="flash_success">Välgutamine õnnestus</string>
     <string name="flash_failed">Välgutamine ebaõnnestus</string>
@@ -108,5 +108,5 @@
     <string name="settings_sucompat">Suuna su binaarfail ümber</string>
     <string name="settings_sucompat_summary">Võimaldab rakendustel, kellele on antud Superuser luba rakenduse profiilis, saada superuser shell, käivitades /system/bin/su; kehtib ainult uute protsesside puhul.</string>
     <string name="settings_kernel_umount">Kernel umount</string>
-    <string name="settings_kernel_umount_summary">Kerneli tasemel lahtihaakimise käitumine, mida kontrollib KernelSU</string>
+    <string name="settings_kernel_umount_summary">Kerneli tasemel lahtihaakimise käitumine, mida kontrollib skirk</string>
 </resources>

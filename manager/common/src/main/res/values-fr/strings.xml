@@ -6,7 +6,7 @@
     <string name="home_click_to_install">Appuyer ici pour installer</string>
     <string name="home_working">En cours d\'exécution</string>
     <string name="home_unsupported">Non pris en charge</string>
-    <string name="home_unsupported_reason">Aucun pilote KernelSU détecté dans le noyau installé sur cet appareil, pas le bon noyau ?</string>
+    <string name="home_unsupported_reason">Aucun pilote skirk détecté dans le noyau installé sur cet appareil, pas le bon noyau ?</string>
     <string name="home_kernel">Version du noyau</string>
     <string name="home_susfs_version">Version de SuSFS</string>
     <string name="home_manager_version">Version du gestionnaire</string>
@@ -42,10 +42,10 @@
     <string name="settings_auto_jailbreak">Jailbreak automatique</string>
     <string name="reboot_to_apply">Redémarrer pour appliquer les modifications</string>
     <string name="module_magisk_conflict">Modules indisponibles en raison d\'un conflit avec Magisk !</string>
-    <string name="home_learn_kernelsu">Découvrir KernelSU</string>
-    <string name="home_click_to_learn_kernelsu">Découvrir comment installer KernelSU et utiliser les modules</string>
+    <string name="home_learn_kernelsu">Découvrir skirk</string>
+    <string name="home_click_to_learn_kernelsu">Découvrir comment installer skirk et utiliser les modules</string>
     <string name="home_support_title">Nous soutenir</string>
-    <string name="home_support_content">KernelSU est, et restera toujours gratuit et en open source. Vous pouvez cependant nous témoigner de votre soutien en nous faisant un don.</string>
+    <string name="home_support_content">skirk est, et restera toujours gratuit et en open source. Vous pouvez cependant nous témoigner de votre soutien en nous faisant un don.</string>
     <string name="profile_default">Par défaut</string>
     <string name="profile_template">Modèle</string>
     <string name="profile_custom">Personnalisé</string>
@@ -56,7 +56,7 @@
     <string name="failed_to_update_app_profile">Échec de la modification du profil d\'application de %s</string>
     <string name="settings_umount_modules_default">Démontage des modules par défaut</string>
     <string name="settings_umount_modules_default_summary">Valeur globale par défaut pour l\'option \"Démontage des modules\" dans les profils d\'application. Lorsque l\'option est activée, les modifications apportées au système par les modules sont supprimées pour les applications qui n\'ont pas de profil défini.</string>
-    <string name="profile_umount_modules_summary">L\'activation de cette option permettra à KernelSU de restaurer tous les fichiers modifiés par les modules pour cette application</string>
+    <string name="profile_umount_modules_summary">L\'activation de cette option permettra à skirk de restaurer tous les fichiers modifiés par les modules pour cette application</string>
     <string name="profile_selinux_domain">Domaine</string>
     <string name="profile_selinux_rules">Règles</string>
     <string name="module_update">Mettre à jour</string>
@@ -99,9 +99,9 @@
     <string name="settings_uninstall_temporary">Désinstaller temporairement</string>
     <string name="settings_uninstall_permanent">Désinstaller définitivement</string>
     <string name="settings_restore_stock_image">Restaurer l\'image d\'origine</string>
-    <string name="settings_uninstall_temporary_message">Désinstalle KernelSU temporairement et rétablit l\'état d\'origine au prochain redémarrage</string>
-    <string name="settings_uninstall_permanent_message">Désinstallation complète et permanente de KernelSU (root et tous les modules)</string>
-    <string name="settings_restore_stock_image_message">Restaure l\'image d\'usine (s\'il en existe une sauvegarde). Généralement utilisé avant une mise à jour OTA ; pour désinstaller KernelSU, utiliser plutôt l\'option \"Désinstaller définitivement\"</string>
+    <string name="settings_uninstall_temporary_message">Désinstalle skirk temporairement et rétablit l\'état d\'origine au prochain redémarrage</string>
+    <string name="settings_uninstall_permanent_message">Désinstallation complète et permanente de skirk (root et tous les modules)</string>
+    <string name="settings_restore_stock_image_message">Restaure l\'image d\'usine (s\'il en existe une sauvegarde). Généralement utilisé avant une mise à jour OTA ; pour désinstaller skirk, utiliser plutôt l\'option \"Désinstaller définitivement\"</string>
     <string name="flashing">Flashage en cours</string>
     <string name="flash_success">Flashage réussi</string>
     <string name="flash_failed">Échec du flashage</string>
@@ -161,7 +161,7 @@
     <string name="background_set_success">Arrière-plan appliqué</string>
     <string name="background_removed">Arrière-plan personnalisé supprimé</string>
     <string name="icon_switch_title">Icône alternative</string>
-    <string name="icon_switch_summary">Remplace l\'icône de l\'application dans le lanceur par celle de KernelSU</string>
+    <string name="icon_switch_summary">Remplace l\'icône de l\'application dans le lanceur par celle de skirk</string>
     <string name="icon_switched">Icône remplacée</string>
     <string name="app_dpi_title">Densité d\'affichage (en PPP)</string>
     <string name="app_dpi_summary">Densité d\'affichage de l\'écran pour cette application</string>
@@ -236,7 +236,7 @@
     <string name="profile_namespace_global">Global</string>
     <string name="profile_namespace_individual">Individuel</string>
     <string name="profile_flags">Drapeaux</string>
-    <string name="profile_flags_desc_no_new_privs">Empêche toute élévation de privilèges supplémentaire via KernelSU dans le contexte de ce profil root.</string>
+    <string name="profile_flags_desc_no_new_privs">Empêche toute élévation de privilèges supplémentaire via skirk dans le contexte de ce profil root.</string>
     <string name="debug_version_notice">Ceci est une version \"DEBUG\" du gestionnaire, en cas de doute sur ce qu\'est une version \"DEBUG\", désinstaller cette application et installer une version \"RELEASE\" à la place.</string>
     <string name="unofficial_version_notice">Ce gestionnaire n\'est pas le gestionnaire officiel de %s, certaines permissions pourraient par conséquent être impossibles à obtenir.</string>
     <string name="conflict_with_apatch">APatch détecté, tout le système pourrait cesser de fonctionner.</string>
@@ -281,7 +281,7 @@
     <string name="settings_mode_disable_until_reboot">Désactiver jusqu\'au redémarrage</string>
     <string name="settings_mode_disable_always">Toujours désactiver</string>
     <string name="settings_sulog">Journalisation de SU</string>
-    <string name="settings_sulog_summary">Enregistre les événements superutilisateur dans les fichiers journaux de KernelSU</string>
+    <string name="settings_sulog_summary">Enregistre les événements superutilisateur dans les fichiers journaux de skirk</string>
     <string name="feature_status_managed_summary">Cette fonctionnalité est gérée par un module</string>
     <string name="settings_mode_default">Par défaut</string>
     <string name="theme_settings">Paramètres du thème d\'affichage</string>
@@ -296,7 +296,7 @@
     <string name="predictive_back_animation_none">Aucun</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
     <string name="predictive_back_animation_scale">Progressif</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU classique</string>
+    <string name="predictive_back_animation_ksu_classic">skirk classique</string>
     <string name="predictive_back_exit_direction_follow_gesture">Sens gestuel</string>
     <string name="predictive_back_exit_direction_always_right">Toujours à droite</string>
     <string name="predictive_back_exit_direction_always_left">Toujours à gauche</string>
@@ -575,7 +575,7 @@
     <string name="repo_add_repository">Ajouter un dépôt</string>
     <string name="repo_configure">Paramètres des dépôts de catalogues</string>
     <string name="repo_api_type">Type d\'API</string>
-    <string name="repo_api_kernel_su">API Modules KernelSU</string>
+    <string name="repo_api_kernel_su">API Modules skirk</string>
     <string name="repo_api_mmrl">API MMRL</string>
     <string name="repo_server_url">URL du serveur</string>
     <string name="repo_sort">Trier</string>
@@ -610,8 +610,8 @@
     <string name="repo_source_empty">Aucun module dans ce dépôt</string>
     <string name="repo_refresh_failed">Actualisation impossiblke</string>
     <string name="repo_actions">Actions</string>
-    <string name="repo_kernel_su">Dépôt officiel de KernelSU</string>
-    <string name="repo_kernel_su_description">Dépôt officiel des modules de KernelSU</string>
+    <string name="repo_kernel_su">Dépôt officiel de skirk</string>
+    <string name="repo_kernel_su_description">Dépôt officiel des modules de skirk</string>
     <string name="repo_built_in">Intégré</string>
     <string name="repo_download_url_blocked">Lien de téléchargement du dépôt bloqué.</string>
     <string name="repo_download_verify_failed">Échec de la vérification de %1$s. Fichier non installé.</string>
@@ -684,7 +684,7 @@
     <string name="superuser_root_access_required">Accès superutilisateur requis pour charger les applications.</string>
     <string name="superuser_service_start_failed">Échec du démarrage de RootService. Charger de nouveau les applications.</string>
     <string name="superuser_packages_load_failed">Échec du chargement des applications par RootService. Essayer de nouveau.</string>
-    <string name="settings_shell_su_adb_only_summary">Active des vérifications supplémentaires pour les shells : seuls les processus shell initiés par adbd ou par un processus root de KernelSU peuvent obtenir un accès root</string>
+    <string name="settings_shell_su_adb_only_summary">Active des vérifications supplémentaires pour les shells : seuls les processus shell initiés par adbd ou par un processus root de skirk peuvent obtenir un accès root</string>
     <string name="settings_shell_su_adb_only">Restreindre le shell root à ADB</string>
     <string name="module_flash_complete">Module flashé</string>
     <string name="kernel_flash_complete">Noyau flashé</string>
@@ -744,7 +744,7 @@
     <string name="animation_speed_custom">%1$,2f ×</string>
     <string name="dpi_preview">%1$s : %2$d</string>
     <string name="dynamic_manager_source_debug">Debug</string>
-    <string name="dynamic_manager_source_toolkit">Boîte à outils de KernelSU</string>
+    <string name="dynamic_manager_source_toolkit">Boîte à outils de skirk</string>
     <string name="dynamic_manager_source_kernel">Noyau</string>
     <string name="liquid_glass_bottom_bar">Liquid Glass</string>
     <string name="liquid_glass_bottom_bar_summary">Applique à la barre de navigation flottante un effet de verre dépoli à la manière d\'Apple iOS.\nLa fonctionnalité de floutage doit être activée.</string>

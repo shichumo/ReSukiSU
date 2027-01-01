@@ -6,7 +6,7 @@
     <string name="home_click_to_install">Нажмите, чтобы установить</string>
     <string name="home_working">Активен</string>
     <string name="home_unsupported">Не поддерживается</string>
-    <string name="home_unsupported_reason">Драйвера KernelSU не найдены в ядре, неверное ядро?</string>
+    <string name="home_unsupported_reason">Драйвера skirk не найдены в ядре, неверное ядро?</string>
     <string name="home_kernel">Версия ядра</string>
     <string name="home_susfs_version">Версия SuSFS</string>
     <string name="home_manager_version">Версия менеджера</string>
@@ -89,11 +89,11 @@
     <string name="settings_selinux_hide_failed">Ошибка: %d</string>
     <string name="reboot_to_apply">Перезагрузите, чтобы изменения вступили в силу</string>
     <string name="module_magisk_conflict">Модули недоступны из-за конфликта с Magisk!</string>
-    <string name="home_learn_kernelsu">Узнайте о KernelSU</string>
+    <string name="home_learn_kernelsu">Узнайте о skirk</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/ru_RU/guide/what-is-kernelsu.html</string>
-    <string name="home_click_to_learn_kernelsu">Узнайте, как установить KernelSU и использовать модули</string>
+    <string name="home_click_to_learn_kernelsu">Узнайте, как установить skirk и использовать модули</string>
     <string name="home_support_title">Поддержите нас</string>
-    <string name="home_support_content">KernelSU был, есть и всегда будет бесплатным и открытым проектом. Однако Вы всегда можете поддержать нас, отправив небольшое пожертвование</string>
+    <string name="home_support_content">skirk был, есть и всегда будет бесплатным и открытым проектом. Однако Вы всегда можете поддержать нас, отправив небольшое пожертвование</string>
     <string name="profile_default">По умолчанию</string>
     <string name="profile_template">Шаблон</string>
     <string name="profile_custom">Пользовательский</string>
@@ -111,7 +111,7 @@
     <string name="conflict_with_apatch">Обнаружен APatch, возможны сбои в работе системы.</string>
     <string name="settings_umount_modules_default">Размонтировать модули по умолчанию</string>
     <string name="settings_umount_modules_default_summary">Глобальное значение по умолчанию для \"Размонтировать модули\" в профиле приложения. При включении будут удалены все модификации модулей в системе для приложений, у которых не задан профиль</string>
-    <string name="profile_umount_modules_summary">Включение этой опции позволит KernelSU восстанавливать любые измененные модулями файлы для данного приложения</string>
+    <string name="profile_umount_modules_summary">Включение этой опции позволит skirk восстанавливать любые измененные модулями файлы для данного приложения</string>
     <string name="profile_selinux_domain">Домен</string>
     <string name="profile_selinux_rules">Правила</string>
     <string name="module_update">Обновить</string>
@@ -163,9 +163,9 @@
     <string name="settings_uninstall_temporary">Удалить на время</string>
     <string name="settings_uninstall_permanent">Удалить полностью</string>
     <string name="settings_restore_stock_image">Восстановить сток образ</string>
-    <string name="settings_uninstall_temporary_message">Временно удалить KernelSU, восстановить исходное состояние после следующей перезагрузки</string>
-    <string name="settings_uninstall_permanent_message">Удалить KernelSU (рут и все модули) полностью</string>
-    <string name="settings_restore_stock_image_message">Восстановить исходный заводской образ (если существует резервная копия), обычно используется перед OTA; если вам нужно удалить KernelSU, используйте «Удалить полностью»</string>
+    <string name="settings_uninstall_temporary_message">Временно удалить skirk, восстановить исходное состояние после следующей перезагрузки</string>
+    <string name="settings_uninstall_permanent_message">Удалить skirk (рут и все модули) полностью</string>
+    <string name="settings_restore_stock_image_message">Восстановить исходный заводской образ (если существует резервная копия), обычно используется перед OTA; если вам нужно удалить skirk, используйте «Удалить полностью»</string>
     <string name="flashing">Прошивка</string>
     <string name="flash_success">Установка выполнена</string>
     <string name="flash_failed">Установка не выполнена</string>
@@ -245,7 +245,7 @@
     <string name="predictive_back_exit_direction">Направления возвращения</string>
     <string name="predictive_back_animation_none">Нет</string>
     <string name="predictive_back_animation_scale">Масштабирование</string>
-    <string name="predictive_back_animation_ksu_classic">Классический KernelSU</string>
+    <string name="predictive_back_animation_ksu_classic">Классический skirk</string>
     <string name="predictive_back_exit_direction_follow_gesture">Следовать за жестом</string>
     <string name="predictive_back_exit_direction_always_right">Всегда справа</string>
     <string name="predictive_back_exit_direction_always_left">Всегда слева</string>
@@ -253,7 +253,7 @@
     <string name="background_set_success">Фон успешно установлен</string>
     <string name="background_removed">Пользовательский фон удалён</string>
     <string name="icon_switch_title">Альт. иконка</string>
-    <string name="icon_switch_summary">Поменять иконку приложения на иконку KernelSU</string>
+    <string name="icon_switch_summary">Поменять иконку приложения на иконку skirk</string>
     <string name="icon_switched">Значок переключен</string>
     <string name="module_webui_alert">Сообщение от модуля %s</string>
     <string name="no_such_module">Модуль %s не существует</string>
@@ -409,7 +409,7 @@
     <string name="storage_permission_denied">Загрузка не удалась: требуется разрешение на внешнее хранилище</string>
     <string name="sulog_filter_root_execve">Вызовы execve от root</string>
     <string name="profile_flags">Флаги</string>
-    <string name="profile_flags_desc_no_new_privs">Предотвратить дальнейшее повышение привилегий через KernelSU в контексте этого root-профиля.</string>
+    <string name="profile_flags_desc_no_new_privs">Предотвратить дальнейшее повышение привилегий через skirk в контексте этого root-профиля.</string>
     <string name="manage_app_profile">Управление шаблонами профилей приложений</string>
     <string name="recently_installed">Недавно установленные</string>
     <string name="settings_check_manager_update">Проверить обновления менеджера</string>
@@ -576,7 +576,7 @@
     <string name="module_shortcut_scheme_copied">URL-схема скопирована</string>
     <string name="internal_server_error">Ошибка сервера</string>
     <string name="settings_shell_su_adb_only">Разрешить root в shell только для ADB</string>
-    <string name="settings_shell_su_adb_only_summary">Включить дополнительные проверки для оболочки: Только процессы оболочки, запущенные через adbd или корневой процесс KernelSU, смогут получить root-доступ</string>
+    <string name="settings_shell_su_adb_only_summary">Включить дополнительные проверки для оболочки: Только процессы оболочки, запущенные через adbd или корневой процесс skirk, смогут получить root-доступ</string>
     <string name="script_downloading">Загрузка скрипта: %s</string>
     <string name="module_flash_complete">Модуль прошит</string>
     <string name="kernel_flash_complete">Ядро прошито</string>
@@ -587,7 +587,7 @@
     <string name="repo_add_repository">Добавить репозиторий</string>
     <string name="repo_configure">Настройки репозитория</string>
     <string name="repo_api_type">Стиль API</string>
-    <string name="repo_api_kernel_su">API модулей KernelSU</string>
+    <string name="repo_api_kernel_su">API модулей skirk</string>
     <string name="repo_server_url">URL-адрес сервера</string>
     <string name="repo_sort">Сортировка</string>
     <string name="repo_manage">Управление репозиториями</string>
@@ -622,8 +622,8 @@
     <string name="repo_source_empty">В этом репозитории нет модулей</string>
     <string name="repo_refresh_failed">Не удалось обновить</string>
     <string name="repo_actions">Действия в репозитории</string>
-    <string name="repo_kernel_su">Официальный KernelSU</string>
-    <string name="repo_kernel_su_description">Официальный репозиторий модулей KernelSU</string>
+    <string name="repo_kernel_su">Официальный skirk</string>
+    <string name="repo_kernel_su_description">Официальный репозиторий модулей skirk</string>
     <string name="repo_built_in">Встроенный</string>
     <string name="repo_download_url_blocked">Ссылка для скачивания из репозитория была заблокирована.</string>
     <string name="repo_download_verify_failed">Не удалось выполнить проверку для %1$s. Файл не был установлен.</string>
@@ -744,7 +744,7 @@
     <string name="open">Открыть</string>
     <string name="local_network_permission_description">Для проверки обновлений модулей с локальных сетевых хостов необходимы права доступа к локальной сети.</string>
     <string name="dynamic_manager_source_debug">Откладка</string>
-    <string name="dynamic_manager_source_toolkit">Набор инструментов KernelSU</string>
+    <string name="dynamic_manager_source_toolkit">Набор инструментов skirk</string>
     <string name="dynamic_manager_source_kernel">Ядро</string>
     <string name="liquid_glass_bottom_bar">Жидкое стекло</string>
     <string name="liquid_glass_bottom_bar_summary">Придайте плавающей нижней панели эффект стекла в стиле iOS.\nДля этого необходимо включить эффект размытия.</string>

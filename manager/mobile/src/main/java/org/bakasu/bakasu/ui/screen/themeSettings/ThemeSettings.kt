@@ -12,6 +12,7 @@ import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -81,6 +82,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -98,6 +100,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.bakasu.bakasu.R
 import org.bakasu.bakasu.domain.model.AnimationSpeed
+import org.bakasu.bakasu.domain.model.LauncherIcon
 import org.bakasu.bakasu.domain.model.availablePaletteStyles
 import org.bakasu.bakasu.domain.model.supportedColorSpecs
 import org.bakasu.bakasu.ui.component.AppTopAppBar
@@ -778,13 +781,35 @@ private fun CustomizationSettings(
 ) {
     SegmentedColumn(title = stringResource(R.string.custom_settings)) {
         item {
-            SettingsSwitchWidget(
+            val iconNames = LauncherIcon.entries.map { stringResource(it.label) }
+            val selectedIcon = LauncherIcon.entries.getOrNull(settingsUiState.launcherIcon) ?: LauncherIcon.Smile
+            SettingsChooseWidget(
                 icon = Icons.TwoTone.Android,
-                title = stringResource(R.string.icon_switch_title),
-                description = stringResource(R.string.icon_switch_summary),
-                checked = settingsUiState.useAltIcon,
-                onCheckedChange = { enabled ->
-                    settingsViewModel.dispatch(SettingsUiAction.SetAlternateIcon(enabled))
+                title = stringResource(R.string.launcher_icon_title),
+                items = iconNames,
+                selectedIndex = selectedIcon.ordinal,
+                descriptionColumnContent = {
+                    Image(
+                        painter = painterResource(selectedIcon.preview),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(16.dp)),
+                    )
+                },
+                afterContent = { index ->
+                    LauncherIcon.entries.getOrNull(index)?.let { preview ->
+                        Image(
+                            painter = painterResource(preview.preview),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(RoundedCornerShape(12.dp)),
+                        )
+                    }
+                },
+                onSelectedIndexChange = { index ->
+                    settingsViewModel.dispatch(SettingsUiAction.SelectLauncherIcon(index))
                 },
             )
         }

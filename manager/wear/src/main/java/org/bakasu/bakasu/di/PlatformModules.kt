@@ -4,7 +4,9 @@ import android.content.Intent
 import org.bakasu.bakasu.data.companion.BridgeIntents
 import org.bakasu.bakasu.data.file.FileRepository
 import org.bakasu.bakasu.data.network.LinkRepository
+import org.bakasu.bakasu.data.settings.LauncherIconController
 import org.bakasu.bakasu.data.settings.PreferencesRepository
+import org.bakasu.bakasu.data.settings.WearLauncherIconController
 import org.bakasu.bakasu.data.shortcut.ModuleShortcutRepository
 import org.bakasu.bakasu.data.theme.ThemeRepository
 import org.bakasu.bakasu.data.theme.resolveThemePrimaryColor
@@ -30,6 +32,7 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
+import org.koin.dsl.bind
 import org.koin.dsl.module
 
 private val platformCoreModule = module {
@@ -47,6 +50,7 @@ private val platformRepositoryModule = module {
     singleOf(::FileRepository)
     singleOf(::LinkRepository)
     singleOf(::PreferencesRepository)
+    singleOf(::WearLauncherIconController) bind LauncherIconController::class
 }
 
 private val platformUseCaseModule = module {

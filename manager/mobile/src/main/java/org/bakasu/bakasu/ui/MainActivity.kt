@@ -1,9 +1,7 @@
 package org.bakasu.bakasu.ui
 
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
@@ -61,9 +59,6 @@ open class ManagerActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         try {
-            if (packageManager.getComponentEnabledSetting(ComponentName(this, MainActivityAlias::class.java)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
-                setTheme(R.style.Theme_KernelSU_Starting_Alt)
-            }
             val splashScreen = installSplashScreen()
 
             // Enable edge to edge

@@ -5,7 +5,7 @@
     <string name="home_click_to_install">Haz clic para instalar</string>
     <string name="home_working">Funcionando</string>
     <string name="home_unsupported">Sin soporte</string>
-    <string name="home_unsupported_reason">No se ha detectado un controlador KernelSU en su Kernel, kernel incorrecto?</string>
+    <string name="home_unsupported_reason">No se ha detectado un controlador skirk en su Kernel, kernel incorrecto?</string>
     <string name="home_kernel">Versión de Kernel</string>
     <string name="home_susfs_version">Versión SuSFS</string>
     <string name="home_manager_version">Versión del Gestor</string>
@@ -41,10 +41,10 @@
     <string name="safe_mode">Modo seguro</string>
     <string name="reboot_to_apply">Reinicia para aplicar cambios</string>
     <string name="module_magisk_conflict">¡Los módulos no están disponibles debido a un conflicto con Magisk!</string>
-    <string name="home_learn_kernelsu">Aprende KernelSU</string>
-    <string name="home_click_to_learn_kernelsu">Aprende a instalar KernelSU y a utilizar módulos</string>
+    <string name="home_learn_kernelsu">Aprende skirk</string>
+    <string name="home_click_to_learn_kernelsu">Aprende a instalar skirk y a utilizar módulos</string>
     <string name="home_support_title">Apóyanos</string>
-    <string name="home_support_content">KernelSU es, y siempre será, gratuito, y de código abierto. Sin embargo, puedes demostrarnos que le importa haciendo una donación</string>
+    <string name="home_support_content">skirk es, y siempre será, gratuito, y de código abierto. Sin embargo, puedes demostrarnos que le importa haciendo una donación</string>
     <string name="profile_default">Predeterminado</string>
     <string name="profile_template">Plantilla</string>
     <string name="profile_custom">Personalizado</string>
@@ -55,7 +55,7 @@
     <string name="failed_to_update_app_profile">Error al actualizar el perfil de la aplicación para %s</string>
     <string name="settings_umount_modules_default">Desmontar módulos por defecto</string>
     <string name="settings_umount_modules_default_summary">El valor global predeterminado para \"Umount modules\" en App Profile. Si está activado, eliminará todas las modificaciones de módulos del sistema para las apps que no tengan un perfil establecido</string>
-    <string name="profile_umount_modules_summary">Activar esta opción permitirá a KernelSU restaurar cualquier archivo modificado por los módulos de esta aplicación</string>
+    <string name="profile_umount_modules_summary">Activar esta opción permitirá a skirk restaurar cualquier archivo modificado por los módulos de esta aplicación</string>
     <string name="profile_selinux_domain">Dominio</string>
     <string name="profile_selinux_rules">Reglas</string>
     <string name="module_update">Actualizar</string>
@@ -100,9 +100,9 @@
     <string name="settings_uninstall_temporary">Desinstalar temporalmente</string>
     <string name="settings_uninstall_permanent">Desinstalar permanentemente</string>
     <string name="settings_restore_stock_image">Restaurar imagen de archivo</string>
-    <string name="settings_uninstall_temporary_message">Desinstalar temporalmente KernelSU, restaurar al estado original tras el siguiente reinicio</string>
-    <string name="settings_uninstall_permanent_message">Desinstalar KernelSU (Root y todos los módulos) completa y permanentemente</string>
-    <string name="settings_restore_stock_image_message">Restaurar la imagen de fábrica stock (Si existe una copia de seguridad), por lo general se utiliza antes de OTA; si necesita desinstalar KernelSU, por favor, utilice \"Desinstalar permanentemente\"</string>
+    <string name="settings_uninstall_temporary_message">Desinstalar temporalmente skirk, restaurar al estado original tras el siguiente reinicio</string>
+    <string name="settings_uninstall_permanent_message">Desinstalar skirk (Root y todos los módulos) completa y permanentemente</string>
+    <string name="settings_restore_stock_image_message">Restaurar la imagen de fábrica stock (Si existe una copia de seguridad), por lo general se utiliza antes de OTA; si necesita desinstalar skirk, por favor, utilice \"Desinstalar permanentemente\"</string>
     <string name="flashing">Intermitencia</string>
     <string name="flash_success">Éxito de Flash</string>
     <string name="flash_failed">Flash falló</string>
@@ -162,7 +162,7 @@
     <string name="background_set_success">Fondo establecido correctamente</string>
     <string name="background_removed">Eliminar fondo personalizado</string>
     <string name="icon_switch_title">Icono alternativo</string>
-    <string name="icon_switch_summary">Cambiar el icono del lanzador al icono de KernelSU</string>
+    <string name="icon_switch_summary">Cambiar el icono del lanzador al icono de skirk</string>
     <string name="icon_switched">Icono cambiado</string>
     <string name="app_dpi_title">DPI aplicado</string>
     <string name="app_dpi_summary">Ajustar la densidad de pantalla para la aplicación actual</string>
@@ -239,7 +239,7 @@
     <string name="profile_namespace_global">Global</string>
     <string name="profile_namespace_individual">Individual</string>
     <string name="profile_flags">Flags</string>
-    <string name="profile_flags_desc_no_new_privs">Evitar una mayor escalada de privilegios mediante KernelSU desde el contexto de este perfil root.</string>
+    <string name="profile_flags_desc_no_new_privs">Evitar una mayor escalada de privilegios mediante skirk desde el contexto de este perfil root.</string>
     <string name="debug_version_notice">Estás utilizando una compilación de depuración (DEBUG) del gestor; si no sabes qué es una versión de depuración, cambia inmediatamente a una compilación de lanzamiento (RELEASE)</string>
     <string name="unofficial_version_notice">El gestor que está utilizando no es el gestor oficial de %s, y es posible que no pueda obtener permisos.</string>
     <string name="conflict_with_apatch">Se ha detectado APatch, es posible que todo deje de funcionar.</string>
@@ -286,7 +286,7 @@
     <string name="settings_mode_disable_until_reboot">Deshabilitar hasta reiniciar</string>
     <string name="settings_mode_disable_always">Deshabilitar siempre</string>
     <string name="settings_sulog">SU Log</string>
-    <string name="settings_sulog_summary">Registra los eventos relacionados con root en los archivos sulog de KernelSU.</string>
+    <string name="settings_sulog_summary">Registra los eventos relacionados con root en los archivos sulog de skirk.</string>
     <string name="feature_status_managed_summary">Esta funcionalidad es gestionada por un módulo</string>
     <string name="settings_custom_monospace_font">Usar fuente mono-espaciada</string>
     <string name="settings_custom_monospace_font_summary">Usar la tipografía JetBrains Mono integrada para exhibir bitácoras y evitar incidencias de fuente tipográfica monoespaciada del sistema</string>
@@ -325,7 +325,7 @@
     <string name="predictive_back_animation_none">Ninguna</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
     <string name="predictive_back_animation_scale">Escala</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU Clásico</string>
+    <string name="predictive_back_animation_ksu_classic">skirk Clásico</string>
     <string name="predictive_back_exit_direction_follow_gesture">Seguir gestos</string>
     <string name="predictive_back_exit_direction_always_right">Siempre a la derecha</string>
     <string name="predictive_back_exit_direction_always_left">Siempre a la izquierda</string>
@@ -463,7 +463,7 @@
     <string name="susfs_tab_sus_map">Mapa SUS</string>
     <string name="susfs_tab_open_redirect">Abrir redirección</string>
     <string name="settings_shell_su_adb_only">Restringir el shell root a ADB</string>
-    <string name="settings_shell_su_adb_only_summary">Habilita checks adicionales para shells: Solo procesos de shell inicializados por adbd o un proceso root de KernelSU pueden obtener acceso root</string>
+    <string name="settings_shell_su_adb_only_summary">Habilita checks adicionales para shells: Solo procesos de shell inicializados por adbd o un proceso root de skirk pueden obtener acceso root</string>
     <string name="module_flash_complete">Modulo flasheado</string>
     <string name="kernel_flash_complete">Kernel flasheado</string>
     <string name="patch_complete">Parche completado</string>

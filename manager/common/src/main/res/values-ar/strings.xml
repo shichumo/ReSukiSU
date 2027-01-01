@@ -6,7 +6,7 @@
     <string name="home_click_to_install">إضغط للتثبيت</string>
     <string name="home_working">يعمل</string>
     <string name="home_unsupported">غير مدعوم</string>
-    <string name="home_unsupported_reason">لايوجد تعريف KernelSU في نواتك، نواة خاطئة؟</string>
+    <string name="home_unsupported_reason">لايوجد تعريف skirk في نواتك، نواة خاطئة؟</string>
     <string name="home_kernel">إصدار النواة</string>
     <string name="home_susfs_version">إصدار SuSFS</string>
     <string name="home_manager_version">إصدار المدير</string>
@@ -66,10 +66,10 @@
     <string name="safe_mode">الوضع الآمن</string>
     <string name="reboot_to_apply">إعادة التشغيل لتطبيق التغييرات</string>
     <string name="module_magisk_conflict">الوحدات غير متاحة بسبب تعارضها مع Magisk!</string>
-    <string name="home_learn_kernelsu">تعلم KernelSU</string>
-    <string name="home_click_to_learn_kernelsu">تعرف على كيفية تثبيت KernelSU واستخدام الإضافات</string>
+    <string name="home_learn_kernelsu">تعلم skirk</string>
+    <string name="home_click_to_learn_kernelsu">تعرف على كيفية تثبيت skirk واستخدام الإضافات</string>
     <string name="home_support_title">إدعمنا</string>
-    <string name="home_support_content">KernelSU مجاني، و سيظل دائماً مجانياً، ومفتوح المصدر. مع ذلك، يمكنك أن تظهر لنا أنك تهتم عبر التبرع</string>
+    <string name="home_support_content">skirk مجاني، و سيظل دائماً مجانياً، ومفتوح المصدر. مع ذلك، يمكنك أن تظهر لنا أنك تهتم عبر التبرع</string>
     <string name="profile_default">الإفتراضي</string>
     <string name="profile_template">نموذج</string>
     <string name="profile_custom">مُخصّص</string>
@@ -80,7 +80,7 @@
     <string name="failed_to_update_app_profile">فشل تحديث ملف تعريف التطبيق لـ %s</string>
     <string name="settings_umount_modules_default">الغاء تحميل الإضافات بشكل افتراضي</string>
     <string name="settings_umount_modules_default_summary">القيمة الافتراضية العامة لـ\"إلغاء تحميل الإضافات\" في ملفات تعريف التطبيقات. إذا تم تمكينه، سيزيل جميع تعديلات الإضافات على النظام للتطبيقات التي لا تحتوي على مجموعة ملف تعريف</string>
-    <string name="profile_umount_modules_summary">سيسمح تمكين هذا الخيار لـKernelSU باستعادة أي ملفات معدلة بواسطة الإضافات لهذا التطبيق</string>
+    <string name="profile_umount_modules_summary">سيسمح تمكين هذا الخيار لـskirk باستعادة أي ملفات معدلة بواسطة الإضافات لهذا التطبيق</string>
     <string name="profile_selinux_domain">المجال</string>
     <string name="profile_selinux_rules">القواعد</string>
     <string name="module_update">تحديث</string>
@@ -126,9 +126,9 @@
     <string name="settings_uninstall_temporary">إلغاء التثبيت مؤقتًا</string>
     <string name="settings_uninstall_permanent">إلغاء التثبيت بشكل دائم</string>
     <string name="settings_restore_stock_image">استعادة الصورة الاصلية</string>
-    <string name="settings_uninstall_temporary_message">قم بإلغاء تثبيت KernelSU مؤقتًا، واستعد إلى حالته الأصلية بعد إعادة التشغيل التالية</string>
-    <string name="settings_uninstall_permanent_message">‬إلغاء تثبيت KernelSU .(الروت وجميع الإضافات) بشكل كامل ودائم</string>
-    <string name="settings_restore_stock_image_message">استعادة صورة المصنع المخزنة (في حالة وجود نسخة احتياطية)، والتي تُستخدم عادة قبل OTA؛ إذا كنت بحاجة إلى إلغاء تثبيت KernelSU، فيرجى استخدام \"إلغاء التثبيت الدائم\"</string>
+    <string name="settings_uninstall_temporary_message">قم بإلغاء تثبيت skirk مؤقتًا، واستعد إلى حالته الأصلية بعد إعادة التشغيل التالية</string>
+    <string name="settings_uninstall_permanent_message">‬إلغاء تثبيت skirk .(الروت وجميع الإضافات) بشكل كامل ودائم</string>
+    <string name="settings_restore_stock_image_message">استعادة صورة المصنع المخزنة (في حالة وجود نسخة احتياطية)، والتي تُستخدم عادة قبل OTA؛ إذا كنت بحاجة إلى إلغاء تثبيت skirk، فيرجى استخدام \"إلغاء التثبيت الدائم\"</string>
     <string name="flashing">تركيب</string>
     <string name="flash_success">نجح التركيب</string>
     <string name="flash_failed">فشل التركيب</string>
@@ -190,7 +190,7 @@
     <string name="back">عد مرة أخرى</string>
     <string name="background_set_success">تم تعيين الخلفية بنجاح</string>
     <string name="background_removed">إزالة خلفيات مخصصة</string>
-    <string name="icon_switch_summary">غيّر أيقونة التطبيق لـKernelSU</string>
+    <string name="icon_switch_summary">غيّر أيقونة التطبيق لـskirk</string>
     <string name="app_dpi_title">تم تطبيق DPI</string>
     <string name="app_dpi_summary">ضبط كثافة عرض الشاشة للتطبيق الحالي فقط</string>
     <string name="dpi_size_small">صغير</string>
@@ -346,7 +346,7 @@
     <string name="version">إصدار</string>
     <string name="description">الوصف</string>
     <string name="predictive_back_exit_direction">إتجاه الخروج</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU الكلاسيكي</string>
+    <string name="predictive_back_animation_ksu_classic">skirk الكلاسيكي</string>
     <string name="module_update_json">تحديث JSON</string>
     <string name="module_update_json_copied">تم نسخ رابط تحديث JSON</string>
     <string name="dynamic_manager_disabled">معطّل</string>
@@ -485,8 +485,8 @@
     <string name="settings_soft_reboot">إعادة تشغيل برمجية بدلاً من إعادة التشغيل الكامل</string>
     <string name="settings_soft_reboot_summary">استخدم إعادة التشغيل الجزئي (soft restart) بدلاً من إعادة التشغيل الكامل (full reboot) عند تثبيت الوحدات البرمجية أو تحديثها أو تبديل حالتها.</string>
     <string name="settings_shell_su_adb_only">تقييد صلاحيات المستخدم الجذرية لـ ADB</string>
-    <string name="settings_shell_su_adb_only_summary">تفعيل فحوصات إضافية لعمليات الصدفة (Shell): لا يمكن الحصول على صلاحيات root إلا من خلال عمليات الصدفة التي تبدأ بواسطة adbd أو عملية root تابعة لـ KernelSU</string>
-    <string name="profile_flags_desc_no_new_privs">منع المزيد من تصعيد الامتيازات عبر KernelSU من داخل سياق ملف تعريف الجذر (root profile) هذا.</string>
+    <string name="settings_shell_su_adb_only_summary">تفعيل فحوصات إضافية لعمليات الصدفة (Shell): لا يمكن الحصول على صلاحيات root إلا من خلال عمليات الصدفة التي تبدأ بواسطة adbd أو عملية root تابعة لـ skirk</string>
+    <string name="profile_flags_desc_no_new_privs">منع المزيد من تصعيد الامتيازات عبر skirk من داخل سياق ملف تعريف الجذر (root profile) هذا.</string>
     <string name="script_downloading">تنزيل البرنامج النصي: %s</string>
     <string name="advanced_options">الخيارات المتقدمة</string>
     <string name="allow_shell">امنح صلاحيات الجذر (Root) للصدفة (Shell) دائمًا</string>
@@ -500,7 +500,7 @@
     <string name="patch_complete">اكتمل التحديث</string>
     <string name="settings_flash_card_background">خلفية البطاقة في شاشة العرض السريع (Flash Screen)</string>
     <string name="settings_flash_card_background_summary">ارسم خلفية بطاقة خلف السجلّ الوامض. تظل ظاهرةً دائمًا عند تعيين خلفية مخصصة</string>
-    <string name="settings_sulog_summary">سجّل الأحداث المتعلقة بصلاحيات الجذر (root) في ملفات sulog الخاصة بـ KernelSU.</string>
+    <string name="settings_sulog_summary">سجّل الأحداث المتعلقة بصلاحيات الجذر (root) في ملفات sulog الخاصة بـ skirk.</string>
     <string name="feature_status_forced_summary">تُفرض هذه الميزة بواسطة إعدادات الإقلاع ولا يمكن تغييرها</string>
     <string name="settings_custom_monospace_font">استعمل الخط المدمج monospace</string>
     <string name="settings_custom_monospace_font_summary">استخدم خط JetBrains Mono المدمج لعرض السجلات، وذلك لتجنب المشكلات المتعلقة بخطوط النظام أحادية العرض (monospace)</string>
@@ -595,7 +595,7 @@
     <string name="repo_add_repository">إضافة مستودع</string>
     <string name="repo_configure">اعدادات المستودع</string>
     <string name="repo_api_type">نمط واجهة برمجة التطبيقات</string>
-    <string name="repo_api_kernel_su">واجهة برمجة تطبيقات وحدات KernelSU</string>
+    <string name="repo_api_kernel_su">واجهة برمجة تطبيقات وحدات skirk</string>
     <string name="repo_api_mmrl">واجهة برمجة تطبيقات MMRL</string>
     <string name="repo_server_url">عنوان URL للخادم</string>
     <string name="repo_sort">نوع</string>
@@ -633,8 +633,8 @@
     <string name="repo_source_empty">لا توجد وحدات في هذا المستودع</string>
     <string name="repo_refresh_failed">تعذّر التحديث</string>
     <string name="repo_actions">إجراءات المستودع</string>
-    <string name="repo_kernel_su">KernelSU الرسمي</string>
-    <string name="repo_kernel_su_description">مستودع وحدات KernelSU الرسمي</string>
+    <string name="repo_kernel_su">skirk الرسمي</string>
+    <string name="repo_kernel_su_description">مستودع وحدات skirk الرسمي</string>
     <string name="repo_built_in">مدمج</string>
     <string name="repo_download_url_blocked">تم حظر رابط تنزيل المستودع.</string>
     <string name="repo_download_verify_failed">فشلت عملية التحقق من %1$s. لم يتم تثبيت الملف.</string>

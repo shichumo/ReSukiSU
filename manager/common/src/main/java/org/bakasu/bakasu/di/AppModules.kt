@@ -303,7 +303,7 @@ val repositoryModule = module {
     singleOf(::LocaleHelper)
     singleOf(::LocaleRepository)
     singleOf(::AnimationScaleRepository)
-    single { SettingsPlatformRepository(androidApplication(), get(), get(), get(), getOrNull(), get(), get(), get()) }
+    single { SettingsPlatformRepository(androidApplication(), get(), get(), get(), getOrNull(), get(), get(), get(), get()) }
     singleOf(::ShortcutRepository)
     singleOf(::MonetColorsProvider)
     singleOf(::ZipFileDetector)

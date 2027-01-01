@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import org.bakasu.bakasu.R
 import org.bakasu.bakasu.domain.model.AnimationSpeed
 import org.bakasu.bakasu.domain.model.AppearanceSetting
+import org.bakasu.bakasu.domain.model.LauncherIcon
 import org.bakasu.bakasu.domain.model.PaletteStyle
 import org.bakasu.bakasu.domain.model.PlatformSetting
 import org.bakasu.bakasu.domain.model.ProxyConfig
@@ -80,6 +81,7 @@ data class SettingsUiState(
     val currentAppLocale: Locale? = null,
     val showThemeColorDialog: Boolean = false,
     val useAltIcon: Boolean = false,
+    val launcherIcon: Int = 0,
     val cardAlpha: Float = 1f,
     val backgroundDim: Float = 0f,
     val isCustomBackgroundEnabled: Boolean = false,
@@ -144,6 +146,7 @@ sealed interface SettingsUiAction {
     data object ApplyDpi : SettingsUiAction
     data class SetTempDpi(val dpi: Int) : SettingsUiAction
     data class SetAlternateIcon(val enabled: Boolean) : SettingsUiAction
+    data class SelectLauncherIcon(val index: Int) : SettingsUiAction
     data class SetManagerUpdateCheck(val enabled: Boolean) : SettingsUiAction
     data class SetBetaUpdateCheck(val enabled: Boolean) : SettingsUiAction
     data class SetProxy(val config: ProxyConfig) : SettingsUiAction
@@ -357,9 +360,23 @@ class SettingsViewModel(
     fun saveCardConfig() = updateAppearanceAsync(AppearanceSetting.SaveCardConfig)
 
     fun handleIconChange(enabled: Boolean) {
-        mutableState.update { it.copy(useAltIcon = enabled) }
+        val index = if (enabled) 1 else 0
+        mutableState.update { it.copy(useAltIcon = enabled, launcherIcon = index) }
         viewModelScope.launch {
             updatePlatform(PlatformSetting.AlternateIcon(enabled))
+                .onSuccess {
+                    applySnapshot(it, resetTempDpi = false)
+                    mutableEvents.tryEmit(SettingsUiEvent.Message(R.string.icon_switched))
+                }
+                .onFailure(::emitError)
+        }
+    }
+
+    fun handleLauncherIconChange(index: Int) {
+        val target = index.coerceIn(0, LauncherIcon.entries.lastIndex)
+        mutableState.update { it.copy(launcherIcon = target) }
+        viewModelScope.launch {
+            updatePlatform(PlatformSetting.LauncherIconSelection(target))
                 .onSuccess {
                     applySnapshot(it, resetTempDpi = false)
                     mutableEvents.tryEmit(SettingsUiEvent.Message(R.string.icon_switched))
@@ -524,6 +541,8 @@ class SettingsViewModel(
 
             is SettingsUiAction.SetAlternateIcon -> handleIconChange(action.enabled)
 
+            is SettingsUiAction.SelectLauncherIcon -> handleLauncherIconChange(action.index)
+
             is SettingsUiAction.SetManagerUpdateCheck -> handleCheckManagerUpdateChange(action.enabled)
 
             is SettingsUiAction.SetBetaUpdateCheck -> handleCheckBetaUpdateChange(action.enabled)
@@ -635,6 +654,7 @@ class SettingsViewModel(
                 dynamicPaletteStyle = snapshot.dynamicPaletteStyle,
                 currentAppLocale = snapshot.currentLocaleTag?.let(Locale::forLanguageTag),
                 useAltIcon = snapshot.useAltIcon,
+                launcherIcon = snapshot.launcherIcon,
                 cardAlpha = snapshot.cardAlpha,
                 backgroundDim = snapshot.backgroundDim,
                 isCustomBackgroundEnabled = snapshot.customBackgroundEnabled,

@@ -19,6 +19,17 @@ import androidx.core.net.toUri
 import org.bakasu.bakasu.R
 import org.bakasu.bakasu.data.shell.ShortcutRepository
 import org.bakasu.bakasu.ui.MainActivity
+import org.bakasu.bakasu.ui.MainActivityAlias
+import org.bakasu.bakasu.ui.MainActivityAlias10
+import org.bakasu.bakasu.ui.MainActivityAlias11
+import org.bakasu.bakasu.ui.MainActivityAlias2
+import org.bakasu.bakasu.ui.MainActivityAlias3
+import org.bakasu.bakasu.ui.MainActivityAlias4
+import org.bakasu.bakasu.ui.MainActivityAlias5
+import org.bakasu.bakasu.ui.MainActivityAlias6
+import org.bakasu.bakasu.ui.MainActivityAlias7
+import org.bakasu.bakasu.ui.MainActivityAlias8
+import org.bakasu.bakasu.ui.MainActivityAlias9
 import org.bakasu.bakasu.ui.screen.main.ShortcutType
 
 class Shortcut(
@@ -53,15 +64,28 @@ class Shortcut(
      * instead of assuming [MainActivity] is always available.
      */
     private fun enabledLauncherComponent(context: Context): ComponentName {
-        val mainActivity = ComponentName(context, MainActivity::class.java.name)
-        val mainActivityAlias = ComponentName(context, "${MainActivity::class.java.name}Alias")
-        val mainState = context.packageManager.getComponentEnabledSetting(mainActivity)
-        val component = if (mainState == PackageManager.COMPONENT_ENABLED_STATE_DISABLED) {
-            mainActivityAlias
-        } else {
-            mainActivity
-        }
-        Log.d(TAG, "enabledLauncherComponent: mainState=$mainState, component=$component")
+        val launcherEntries = listOf(
+            MainActivity::class.java,
+            MainActivityAlias::class.java,
+            MainActivityAlias2::class.java,
+            MainActivityAlias3::class.java,
+            MainActivityAlias4::class.java,
+            MainActivityAlias5::class.java,
+            MainActivityAlias6::class.java,
+            MainActivityAlias7::class.java,
+            MainActivityAlias8::class.java,
+            MainActivityAlias9::class.java,
+            MainActivityAlias10::class.java,
+            MainActivityAlias11::class.java,
+        )
+        val enabled = launcherEntries
+            .map { ComponentName(context, it) }
+            .firstOrNull {
+                context.packageManager.getComponentEnabledSetting(it) ==
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+            }
+        val component = enabled ?: ComponentName(context, MainActivity::class.java)
+        Log.d(TAG, "enabledLauncherComponent: component=$component")
         return component
     }
 

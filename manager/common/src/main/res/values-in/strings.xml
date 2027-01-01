@@ -5,7 +5,7 @@
     <string name="home_click_to_install">Ketuk untuk memasang</string>
     <string name="home_working">Berfungsi</string>
     <string name="home_unsupported">Tidak didukung</string>
-    <string name="home_unsupported_reason">Driver KernelSU tidak terdeteksi di kernel Anda, salah kernel?</string>
+    <string name="home_unsupported_reason">Driver skirk tidak terdeteksi di kernel Anda, salah kernel?</string>
     <string name="home_kernel">Versi kernel</string>
     <string name="home_susfs_version">Versi SuSFS</string>
     <string name="home_manager_version">Versi manajer</string>
@@ -40,11 +40,11 @@
     <string name="safe_mode">Mode aman</string>
     <string name="reboot_to_apply">Mulai ulang untuk menerapkan perubahan</string>
     <string name="module_magisk_conflict">Modul tidak tersedia karena konflik dengan Magisk!</string>
-    <string name="home_learn_kernelsu">Pelajari KernelSU</string>
+    <string name="home_learn_kernelsu">Pelajari skirk</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/id_ID/guide/what-is-kernelsu.html</string>
-    <string name="home_click_to_learn_kernelsu">Pelajari cara memasang KernelSU dan menggunakan modul</string>
+    <string name="home_click_to_learn_kernelsu">Pelajari cara memasang skirk dan menggunakan modul</string>
     <string name="home_support_title">Dukung Kami</string>
-    <string name="home_support_content">KernelSU gratis dan sumber terbuka, sekarang dan selamanya. Namun, Anda dapat menunjukkan kepedulian Anda kepada kami dengan memberikan donasi</string>
+    <string name="home_support_content">skirk gratis dan sumber terbuka, sekarang dan selamanya. Namun, Anda dapat menunjukkan kepedulian Anda kepada kami dengan memberikan donasi</string>
     <string name="profile_default">Bawaan</string>
     <string name="profile_template">Templat</string>
     <string name="profile_custom">Kustom</string>
@@ -55,7 +55,7 @@
     <string name="failed_to_update_app_profile">Gagal memperbarui profil aplikasi untuk %s</string>
     <string name="settings_umount_modules_default">Umount modul secara bawaan</string>
     <string name="settings_umount_modules_default_summary">Nilai bawaan global untuk \"Umount modul\" pada profil aplikasi. Jika diaktifkan, fitur ini akan menghapus semua modifikasi modul pada sistem untuk aplikasi yang tidak memiliki profil yang ditetapkan</string>
-    <string name="profile_umount_modules_summary">Mengaktifkan opsi ini akan memungkinkan KernelSU untuk memulihkan berkas apa pun yang telah dimodifikasi oleh modul untuk aplikasi ini</string>
+    <string name="profile_umount_modules_summary">Mengaktifkan opsi ini akan memungkinkan skirk untuk memulihkan berkas apa pun yang telah dimodifikasi oleh modul untuk aplikasi ini</string>
     <string name="profile_selinux_domain">Domain</string>
     <string name="profile_selinux_rules">Aturan</string>
     <string name="module_update">Perbarui</string>
@@ -103,9 +103,9 @@
     <string name="settings_uninstall_temporary">Copot sementara</string>
     <string name="settings_uninstall_permanent">Copot permanen</string>
     <string name="settings_restore_stock_image">Pulihkan image bawaan</string>
-    <string name="settings_uninstall_temporary_message">Copot sementara KernelSU, pulihkan ke kondisi awal setelah mulai ulang berikutnya</string>
-    <string name="settings_uninstall_permanent_message">Copot permanen KernelSU (root dan semua modul) sepenuhnya dan permanen</string>
-    <string name="settings_restore_stock_image_message">Pulihkan image bawaan pabrik (jika cadangan ada), biasanya digunakan sebelum OTA; jika Anda perlu mencopot KernelSU, harap gunakan \"Copot permanen\"</string>
+    <string name="settings_uninstall_temporary_message">Copot sementara skirk, pulihkan ke kondisi awal setelah mulai ulang berikutnya</string>
+    <string name="settings_uninstall_permanent_message">Copot permanen skirk (root dan semua modul) sepenuhnya dan permanen</string>
+    <string name="settings_restore_stock_image_message">Pulihkan image bawaan pabrik (jika cadangan ada), biasanya digunakan sebelum OTA; jika Anda perlu mencopot skirk, harap gunakan \"Copot permanen\"</string>
     <string name="save_log">Simpan log</string>
     <string name="log_saved">Log disimpan</string>
     <string name="unknown_module">Modul tidak diketahui</string>
@@ -169,7 +169,7 @@
     <string name="background_set_success">Latar belakang berhasil diatur</string>
     <string name="background_removed">Latar belakang kustom dihapus</string>
     <string name="icon_switch_title">Ikon alternatif</string>
-    <string name="icon_switch_summary">Ubah ikon peluncur aplikasi ke ikon KernelSU</string>
+    <string name="icon_switch_summary">Ubah ikon peluncur aplikasi ke ikon skirk</string>
     <string name="icon_switched">Ikon diganti</string>
     <string name="app_dpi_title">DPI diterapkan</string>
     <string name="app_dpi_summary">Sesuaikan kepadatan tampilan layar hanya untuk aplikasi saat ini</string>
@@ -296,7 +296,7 @@
     <string name="profile_namespace_global">Global</string>
     <string name="profile_namespace_individual">Individual</string>
     <string name="profile_flags">Atribut</string>
-    <string name="profile_flags_desc_no_new_privs">Mencegah peningkatan hak akses lebih lanjut melalui KernelSU dari dalam konteks profil root ini.</string>
+    <string name="profile_flags_desc_no_new_privs">Mencegah peningkatan hak akses lebih lanjut melalui skirk dari dalam konteks profil root ini.</string>
     <string name="debug_version_notice">Anda menggunakan versi DEBUG dari manager. Jika Anda tidak tahu apa itu versi DEBUG, segera beralih ke versi RELEASE</string>
     <string name="unofficial_version_notice">Manajer yang Anda gunakan bukan manajer %s resmi, dan Anda mungkin tidak dapat memperoleh izin.</string>
     <string name="sulog_filter_root_execve">Root execve</string>
@@ -324,7 +324,7 @@
     <string name="settings_mode_disable_until_reboot">Nonaktifkan hingga mulai ulang</string>
     <string name="settings_mode_disable_always">Selalu nonaktifkan</string>
     <string name="settings_sulog">SU log</string>
-    <string name="settings_sulog_summary">Rekam peristiwa terkait root ke dalam berkas sulog KernelSU.</string>
+    <string name="settings_sulog_summary">Rekam peristiwa terkait root ke dalam berkas sulog skirk.</string>
     <string name="feature_status_managed_summary">Fitur ini dikelola oleh modul</string>
     <string name="theme_settings">Pengaturan tema</string>
     <string name="dynamic_palette_style">Gaya palet</string>
@@ -332,7 +332,7 @@
     <string name="predictive_back_animation_none">Tidak ada</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
     <string name="predictive_back_animation_scale">Skala</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU klasik</string>
+    <string name="predictive_back_animation_ksu_classic">skirk klasik</string>
     <string name="predictive_back_exit_direction_follow_gesture">Ikuti gestur</string>
     <string name="predictive_back_exit_direction_always_right">Selalu kanan</string>
     <string name="predictive_back_exit_direction_always_left">Selalu kiri</string>
@@ -567,7 +567,7 @@
     <string name="repo_add_repository">Tambah repositori</string>
     <string name="repo_configure">Pengaturan repositori</string>
     <string name="repo_api_type">Gaya API</string>
-    <string name="repo_api_kernel_su">API Modul KernelSU</string>
+    <string name="repo_api_kernel_su">API Modul skirk</string>
     <string name="repo_api_mmrl">API MMRL</string>
     <string name="repo_server_url">URL server</string>
     <string name="repo_sort">Urutkan</string>
@@ -600,8 +600,8 @@
     <string name="repo_source_empty">Tidak ada modul di repositori ini</string>
     <string name="repo_refresh_failed">Tidak dapat menyegarkan</string>
     <string name="repo_actions">Aksi repositori</string>
-    <string name="repo_kernel_su">KernelSU Resmi</string>
-    <string name="repo_kernel_su_description">Repositori modul resmi KernelSU</string>
+    <string name="repo_kernel_su">skirk Resmi</string>
+    <string name="repo_kernel_su_description">Repositori modul resmi skirk</string>
     <string name="repo_built_in">Bawaan</string>
     <string name="repo_download_url_blocked">Tautan unduhan repositori diblokir.</string>
     <string name="repo_download_verify_failed">Verifikasi gagal untuk %1$s. Berkas tidak terpasang.</string>
@@ -673,7 +673,7 @@
     <string name="superuser_service_start_failed">RootService gagal dimulai. Coba lagi untuk memuat aplikasi.</string>
     <string name="superuser_packages_load_failed">Gagal memuat aplikasi dari RootService. Silakan coba lagi.</string>
     <string name="settings_shell_su_adb_only">Batasi akses root shell untuk ADB</string>
-    <string name="settings_shell_su_adb_only_summary">Aktifkan pemeriksaan tambahan untuk shell: Hanya proses shell yang dimulai oleh adbd atau proses root KernelSU yang dapat memperoleh akses root</string>
+    <string name="settings_shell_su_adb_only_summary">Aktifkan pemeriksaan tambahan untuk shell: Hanya proses shell yang dimulai oleh adbd atau proses root skirk yang dapat memperoleh akses root</string>
     <string name="module_flash_complete">Modul terpasang</string>
     <string name="kernel_flash_complete">Kernel terpasang</string>
     <string name="patch_complete">Tambalan selesai</string>
@@ -724,7 +724,7 @@
     <string name="animation_speed_double">2 ×</string>
     <string name="animation_speed_custom">%1$.2f×</string>
     <string name="dpi_preview">%1$s: %2$d</string>
-    <string name="dynamic_manager_source_toolkit">KernelSU Toolkit</string>
+    <string name="dynamic_manager_source_toolkit">skirk Toolkit</string>
     <string name="dynamic_manager_source_kernel">Kernel</string>
     <string name="liquid_glass_bottom_bar">Liquid Glass</string>
     <string name="liquid_glass_bottom_bar_summary">Berikan bar bawah mengambang efek kaca gaya iOS.\nMembutuhkan blur untuk diaktifkan.</string>

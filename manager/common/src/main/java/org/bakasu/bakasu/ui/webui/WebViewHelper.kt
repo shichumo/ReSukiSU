@@ -240,7 +240,7 @@ fun createWebView(
     webViewFactory: (Activity) -> WebView = ::WebView,
     webviewInterface: WebViewInterface = WebViewInterface(webUIState, backend),
 ) {
-    activity.setTaskDescription("KernelSU - ${webUIState.moduleName}")
+    activity.setTaskDescription("skirk - ${webUIState.moduleName}")
 
     val webView = webViewFactory(activity)
     Log.i(TAG, "Opening ${webUIState.modDir}, remote=$restrictToModule, WebView=${WebView.getCurrentWebViewPackage()?.versionName}")

@@ -8,12 +8,12 @@
     <string name="settings_sucompat">Preusmeri su binarni fajl</string>
     <string name="settings_sucompat_summary">Preusmeri /system/bin/su na ksud za aplikacije sa dozvolom Superkorisnika u Profilu aplikacije; efektivno samo za nove procese.</string>
     <string name="settings_kernel_umount">Kernel umount</string>
-    <string name="settings_kernel_umount_summary">Ponašanje umount-a na nivou kernela kontrolisano od strane KernelSU-a</string>
+    <string name="settings_kernel_umount_summary">Ponašanje umount-a na nivou kernela kontrolisano od strane skirk-a</string>
     <string name="learn_more">Сазнај Више</string>
     <string name="home_unsupported">Неподржано</string>
     <string name="home_susfs_version">SuSFS Верзија</string>
     <string name="home_selinux_status">SELinux Статус</string>
-    <string name="home_unsupported_reason">KernelSU драјвер није детектован на вашем кернелу, погрешан кернел?</string>
+    <string name="home_unsupported_reason">skirk драјвер није детектован на вашем кернелу, погрешан кернел?</string>
     <string name="home_kernel">Кернел Верзија</string>
     <string name="home_manager_version">Менаџер Верзија</string>
     <string name="selinux_status_disabled">Онемогућен</string>

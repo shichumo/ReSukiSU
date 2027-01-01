@@ -6,7 +6,7 @@
     <string name="home_click_to_install">Click to install</string>
     <string name="home_working">Working</string>
     <string name="home_unsupported">Unsupported</string>
-    <string name="home_unsupported_reason">No KernelSU driver detected on your kernel, wrong kernel?</string>
+    <string name="home_unsupported_reason">No skirk driver detected on your kernel, wrong kernel?</string>
     <string name="home_ksud_not_loaded_warning">Not loaded correctly; modules and other features may not take effect. Tap to reboot</string>
     <string name="home_late_load_warning">All modules are not effective; tap here to perform a soft reboot</string>
     <string name="home_ksud_warning_confirm_title">Confirm reboot</string>
@@ -96,18 +96,18 @@
     <string name="settings_adb_root" translatable="false">ADB Root</string>
     <string name="settings_adb_root_summary">Run adbd daemon with root privileges</string>
     <string name="settings_shell_su_adb_only">Restrict shell root to ADB</string>
-    <string name="settings_shell_su_adb_only_summary">Enable additional checks for shells: Only shell processes initiated by adbd or a KernelSU root process can obtain root access</string>
+    <string name="settings_shell_su_adb_only_summary">Enable additional checks for shells: Only shell processes initiated by adbd or a skirk root process can obtain root access</string>
     <string name="settings_selinux_hide">Hide SELinux modification</string>
     <string name="settings_selinux_hide_summary">Prevent applications from detecting SELinux modifications</string>
     <string name="settings_selinux_hide_reboot_required">Reboot to take effect</string>
     <string name="settings_selinux_hide_failed">Error: %d</string>
     <string name="reboot_to_apply">Reboot to take effect</string>
     <string name="module_magisk_conflict">Modules are unavailable due to a conflict with Magisk!</string>
-    <string name="home_learn_kernelsu">Learn KernelSU</string>
+    <string name="home_learn_kernelsu">Learn skirk</string>
     <string name="home_learn_kernelsu_url">https://kernelsu.org/guide/what-is-kernelsu.html</string>
-    <string name="home_click_to_learn_kernelsu">Learn how to install KernelSU and use modules</string>
+    <string name="home_click_to_learn_kernelsu">Learn how to install skirk and use modules</string>
     <string name="home_support_title">Support Us</string>
-    <string name="home_support_content">KernelSU is, and always will be, free, and open source. You can however show us that you care by making a donation</string>
+    <string name="home_support_content">skirk is, and always will be, free, and open source. You can however show us that you care by making a donation</string>
     <string name="profile" translatable="false">App Profile</string>
     <string name="profile_default">Default</string>
     <string name="profile_template">Template</string>
@@ -119,7 +119,7 @@
     <string name="profile_groups">Groups</string>
     <string name="profile_capabilities">Capabilities</string>
     <string name="profile_flags">Flags</string>
-    <string name="profile_flags_desc_no_new_privs">Prevent further privilege escalation via KernelSU from within the context of this root profile.</string>
+    <string name="profile_flags_desc_no_new_privs">Prevent further privilege escalation via skirk from within the context of this root profile.</string>
     <string name="profile_selinux_context">SELinux context</string>
     <string name="profile_umount_modules">Umount modules</string>
     <string name="failed_to_update_app_profile">Failed to update App Profile for %s</string>
@@ -128,7 +128,7 @@
     <string name="conflict_with_apatch">Detected APatch, everything might stop working.</string>
     <string name="settings_umount_modules_default">Umount modules by default</string>
     <string name="settings_umount_modules_default_summary">The global default value for \"Umount modules\" in App Profile. If enabled, it will remove all module modifications to the system for apps that don\'t have a profile set</string>
-    <string name="profile_umount_modules_summary">Enabling this option will allow KernelSU to restore any modified files by the modules for this app</string>
+    <string name="profile_umount_modules_summary">Enabling this option will allow skirk to restore any modified files by the modules for this app</string>
     <string name="profile_selinux_domain">Domain</string>
     <string name="profile_selinux_rules">Rules</string>
     <string name="module_update">Update</string>
@@ -216,9 +216,9 @@
     <string name="settings_uninstall_temporary">Uninstall temporarily</string>
     <string name="settings_uninstall_permanent">Uninstall permanently</string>
     <string name="settings_restore_stock_image">Restore stock image</string>
-    <string name="settings_uninstall_temporary_message">Temporarily uninstall KernelSU, restore to original state after next reboot</string>
-    <string name="settings_uninstall_permanent_message">Uninstalling KernelSU (root and all modules) completely and permanently</string>
-    <string name="settings_restore_stock_image_message">Restore the stock factory image (if a backup exists), usually used before OTA; if you need to uninstall KernelSU, please use \"Uninstall permanently\"</string>
+    <string name="settings_uninstall_temporary_message">Temporarily uninstall skirk, restore to original state after next reboot</string>
+    <string name="settings_uninstall_permanent_message">Uninstalling skirk (root and all modules) completely and permanently</string>
+    <string name="settings_restore_stock_image_message">Restore the stock factory image (if a backup exists), usually used before OTA; if you need to uninstall skirk, please use \"Uninstall permanently\"</string>
     <string name="flashing">Flashing</string>
     <string name="flash_success">Flash success</string>
     <string name="flash_failed">Flash failed</string>
@@ -277,7 +277,7 @@
     <string name="settings_mode_disable_until_reboot">Disable until Reboot</string>
     <string name="settings_mode_disable_always">Always disable</string>
     <string name="settings_sulog">SU Log</string>
-    <string name="settings_sulog_summary">Record root-related events into KernelSU sulog files.</string>
+    <string name="settings_sulog_summary">Record root-related events into skirk sulog files.</string>
     <string name="feature_status_managed_summary">This feature is managed by a module</string>
     <string name="feature_status_forced_summary">This feature is forced by boot configuration and cannot be changed</string>
     <string name="settings_mode_default">Default</string>
@@ -348,7 +348,7 @@
     <string name="predictive_back_animation_none">None</string>
     <string name="predictive_back_animation_aosp">AOSP</string>
     <string name="predictive_back_animation_scale">Scale</string>
-    <string name="predictive_back_animation_ksu_classic">KernelSU Classic</string>
+    <string name="predictive_back_animation_ksu_classic">skirk Classic</string>
     <string name="predictive_back_animation_miuix" translatable="false">Miuix</string>
     <string name="predictive_back_exit_direction_follow_gesture">Follow Gesture</string>
     <string name="predictive_back_exit_direction_always_right">Always Right</string>
@@ -363,8 +363,21 @@
     <string name="background_set_success">Background set successfully</string>
     <string name="background_removed">Removed custom backgrounds</string>
     <string name="icon_switch_title">Alternate icon</string>
-    <string name="icon_switch_summary">Change the launcher icon to KernelSU\'s icon</string>
+    <string name="icon_switch_summary">Switch the launcher icon</string>
     <string name="icon_switched">Icon switched</string>
+    <string name="launcher_icon_title">Launcher icon</string>
+    <string name="launcher_icon_name_0">Smile</string>
+    <string name="launcher_icon_name_1">Happy</string>
+    <string name="launcher_icon_name_2">Pout</string>
+    <string name="launcher_icon_name_3">Grumpy</string>
+    <string name="launcher_icon_name_4">Hug knees</string>
+    <string name="launcher_icon_name_5">Laugh</string>
+    <string name="launcher_icon_name_6">Shocked</string>
+    <string name="launcher_icon_name_7">Sparkle</string>
+    <string name="launcher_icon_name_8">Side glance</string>
+    <string name="launcher_icon_name_9">Scared</string>
+    <string name="launcher_icon_name_10">Angry</string>
+    <string name="launcher_icon_name_11">Wink</string>
     <string name="module_webui_alert">Message from Module %s</string>
     <string name="no_such_module">Module %s does not exist</string>
     <string name="module_unavailable">Module %s is disabled, or pending removal</string>
@@ -609,7 +622,7 @@
     <string name="dynamic_manager_clear_config_summary">Disable the dynamic manager configuration</string>
     <string name="dynamic_manager_fixed_manager_summary">%1$s\nmanaged by %2$s</string>
     <string name="dynamic_manager_source_debug">Debug</string>
-    <string name="dynamic_manager_source_toolkit">KernelSU Toolkit</string>
+    <string name="dynamic_manager_source_toolkit">skirk Toolkit</string>
     <string name="dynamic_manager_source_kernel">Kernel</string>
     <string name="dynamic_manager_grant_confirm_title">Confirm authorization?</string>
     <string name="dynamic_manager_grant_confirm_message">The selected app will become the dynamic manager. If a dynamic manager is already configured, it will be invalidated immediately.\n\nThis grants the highest permission level for this device. If you do not know what this means, cancel.</string>
@@ -639,7 +652,7 @@
     <string name="repo_add_repository">Add repository</string>
     <string name="repo_configure">Repository settings</string>
     <string name="repo_api_type">API style</string>
-    <string name="repo_api_kernel_su">KernelSU Modules API</string>
+    <string name="repo_api_kernel_su">skirk Modules API</string>
     <string name="repo_api_mmrl">MMRL API</string>
     <string name="repo_server_url">Server URL</string>
     <string name="repo_sort">Sort</string>
@@ -673,8 +686,8 @@
     <string name="repo_source_empty">No modules in this repository</string>
     <string name="repo_refresh_failed">Couldn\'t refresh</string>
     <string name="repo_actions">Repository actions</string>
-    <string name="repo_kernel_su">KernelSU Official</string>
-    <string name="repo_kernel_su_description">Official KernelSU module repository</string>
+    <string name="repo_kernel_su">skirk Official</string>
+    <string name="repo_kernel_su_description">Official skirk module repository</string>
     <string name="repo_built_in">Built-in</string>
     <string name="repo_download_url_blocked">The repository download link was blocked.</string>
     <string name="repo_download_verify_failed">Verification failed for %1$s. The file was not installed.</string>
@@ -834,11 +847,11 @@
     <string name="susfs_sus_path_uid_filter_description">Select apps that can see paths hidden by SUSFS. Other ordinary apps cannot see these paths. Only app UIDs 10000–19999 can be selected. Changes take effect immediately and are restored after reboot. Apps sharing a UID are affected together.</string>
     <string name="susfs_uid_filter_search">Search apps</string>
     <string name="susfs_uid_filter_loading">Loading apps…</string>
-    <string name="webksu_token_clip_label">WebKSU token</string>
-    <string name="webksu_token_copied">WebKSU token copied to clipboard</string>
+    <string name="webksu_token_clip_label">skirk token</string>
+    <string name="webksu_token_copied">skirk token copied to clipboard</string>
     <string name="webksu_token_copy_failed">Copy failed: %1$s</string>
     <string name="settings_web_manager">Web manager</string>
-    <string name="settings_web_manager_summary">Browse http://127.0.0.1:18080 to manage root; you can uninstall this app afterwards. Off switches back to plain KSU.</string>
+    <string name="settings_web_manager_summary">Browse http://127.0.0.1:18080 to manage root; you can uninstall this app afterwards. Off switches back to plain skirk.</string>
     <string name="settings_web_manager_enabled">Web manager enabled: http://127.0.0.1:18080</string>
     <string name="settings_web_manager_disabled">Web manager disabled</string>
     <string name="settings_web_manager_failed">Failed (root unavailable?)</string>
