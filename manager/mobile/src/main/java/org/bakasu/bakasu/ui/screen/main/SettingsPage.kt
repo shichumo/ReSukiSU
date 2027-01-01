@@ -407,6 +407,9 @@ fun SettingsPage(bottomPadding: Dp) {
 
                         item {
                             val webCtx = LocalContext.current
+                            val webEnabledMessage = stringResource(R.string.settings_web_manager_enabled)
+                            val webDisabledMessage = stringResource(R.string.settings_web_manager_disabled)
+                            val webFailedMessage = stringResource(R.string.settings_web_manager_failed)
                             val webScope = rememberCoroutineScope()
                             var webLoaded by remember { mutableStateOf(false) }
                             var webOn by remember { mutableStateOf(false) }
@@ -430,20 +433,14 @@ fun SettingsPage(bottomPadding: Dp) {
                                         if (out != null) {
                                             Toast.makeText(
                                                 webCtx,
-                                                webCtx.getString(
-                                                    if (on) {
-                                                        R.string.settings_web_manager_enabled
-                                                    } else {
-                                                        R.string.settings_web_manager_disabled
-                                                    },
-                                                ),
+                                                if (on) webEnabledMessage else webDisabledMessage,
                                                 Toast.LENGTH_LONG,
                                             ).show()
                                         } else {
                                             webOn = !on
                                             Toast.makeText(
                                                 webCtx,
-                                                webCtx.getString(R.string.settings_web_manager_failed),
+                                                webFailedMessage,
                                                 Toast.LENGTH_SHORT,
                                             ).show()
                                         }
