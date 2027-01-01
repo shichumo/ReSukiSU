@@ -25,7 +25,8 @@
  */
 #define SUKISU_KPM_ABI_VERSION 2
 #define SUKISU_KPM_PROBE 0
-#define SUKISU_KPM_OUTPUT_MAX 8192
+/* Must match SUKISU_KPM_OUTPUT_MAX in KernelPatch patch/sukisu/supercall.h. */
+#define SUKISU_KPM_OUTPUT_MAX 4096
 /* Kernel-only config store op.  Named OP_ so it cannot collide with the
  * userspace control code SUKISU_KPM_CONFIG (12) from uapi/extension.h;
  * keep the value in sync with patch/sukisu/supercall.h. */

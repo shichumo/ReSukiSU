@@ -873,6 +873,9 @@
     <string name="kpm_refresh">Refresh</string>
     <string name="kpm_load">Load KPM module</string>
     <string name="kpm_host_label">KernelPatch host: %1$s</string>
+    <string name="kpm_host_boot">Boot image</string>
+    <string name="kpm_host_module">Loadable module</string>
+    <string name="kpm_host_unknown">Unknown</string>
     <string name="kpm_host_none">None</string>
     <string name="kpm_version_label">KPM version: %1$s</string>
     <string name="kpm_count_label">Loaded modules: %1$d</string>

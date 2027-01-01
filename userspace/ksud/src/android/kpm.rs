@@ -10,7 +10,9 @@ use std::ffi::CString;
 use crate::android::ksucalls;
 use crate::android::uapi;
 
-const OUTPUT_BUF_SIZE: usize = 8192;
+// KernelPatch's kernel-only KPM bridge caps output buffers at 4096 bytes;
+// larger buffers are rejected with -EINVAL by the host.
+const OUTPUT_BUF_SIZE: usize = 4096;
 const INFO_BUF_SIZE: usize = 256;
 const TEXT_BUF_SIZE: usize = 1024;
 

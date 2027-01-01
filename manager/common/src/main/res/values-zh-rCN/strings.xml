@@ -836,6 +836,9 @@
     <string name="kpm_refresh">刷新</string>
     <string name="kpm_load">加载 KPM 模块</string>
     <string name="kpm_host_label">KernelPatch 宿主：%1$s</string>
+    <string name="kpm_host_boot">boot 镜像内置</string>
+    <string name="kpm_host_module">可加载模块 (LKM)</string>
+    <string name="kpm_host_unknown">未知</string>
     <string name="kpm_host_none">无</string>
     <string name="kpm_version_label">KPM 版本：%1$s</string>
     <string name="kpm_count_label">已加载模块：%1$d</string>

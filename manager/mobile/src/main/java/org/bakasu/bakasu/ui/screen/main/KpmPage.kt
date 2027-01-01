@@ -199,10 +199,13 @@ private fun KpmContent(
 
 @Composable
 private fun KpmStatusCard(uiState: KpmUiState) {
-    val host = if (uiState.status.host.isBlank()) {
-        stringResource(R.string.kpm_host_none)
-    } else {
-        uiState.status.host
+    val rawHost = uiState.status.host
+    val host = when (rawHost) {
+        "boot" -> stringResource(R.string.kpm_host_boot)
+        "module" -> stringResource(R.string.kpm_host_module)
+        "unknown" -> stringResource(R.string.kpm_host_unknown)
+        "none", "" -> stringResource(R.string.kpm_host_none)
+        else -> rawHost
     }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(
