@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -23,7 +24,11 @@ class CopyTokenActivity : Activity() {
         super.onCreate(savedInstanceState)
         // getLaunchedFromUid() 在不少 ROM 上对 am start 返回 -1（UNKNOWN），
         // 所以未知调用方放行，只拦明确来自普通应用的调用
-        val fromUid = launchedFromUid
+        val fromUid = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            launchedFromUid
+        } else {
+            -1
+        }
         if (fromUid != -1 && fromUid != 0 && fromUid != 2000 && fromUid != applicationInfo.uid) {
             Log.w(TAG, "CopyTokenActivity: rejected caller uid=$fromUid")
             finish()
