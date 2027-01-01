@@ -102,6 +102,7 @@ jobs:
           SUSFS_BASE="https://gitlab.com/simonpunk/susfs4ksu/-/raw/gki-android16-6.12/kernel_patches"
           curl -fL --retry 5 --retry-delay 5 -o fs/susfs.c "$SUSFS_BASE/fs/susfs.c"
           curl -fL --retry 5 --retry-delay 5 -o include/linux/susfs.h "$SUSFS_BASE/include/linux/susfs.h"
+          curl -fL --retry 5 --retry-delay 5 -o include/linux/susfs_def.h "$SUSFS_BASE/include/linux/susfs_def.h"
           curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/susfs50.patch" \
             "$SUSFS_BASE/50_add_susfs_in_gki-android16-6.12.patch"
           patch -p1 --forward --no-backup-if-mismatch --fuzz=5 < "$RUNNER_TEMP/susfs50.patch"
