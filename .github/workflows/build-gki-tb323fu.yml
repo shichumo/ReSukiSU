@@ -79,6 +79,20 @@ jobs:
           ls -l "$GITHUB_WORKSPACE/toolchain/bin/pahole" "$GITHUB_WORKSPACE/toolchain/lib64/libc++.so"
           LD_LIBRARY_PATH="$GITHUB_WORKSPACE/toolchain/lib64" "$GITHUB_WORKSPACE/toolchain/bin/pahole" --version
 
+      - name: Setup Rust for kernel
+        run: |
+          set -eux
+          rustup toolchain install 1.82.0 --profile minimal --component rust-src
+          rustup default 1.82.0
+          if [ ! -x "$HOME/.cargo/bin/bindgen" ]; then
+            cargo install --locked bindgen-cli --version 0.69.5
+          fi
+          echo "LIBCLANG_PATH=$GITHUB_WORKSPACE/toolchain/lib" >> "$GITHUB_ENV"
+          echo "RUSTC=$(rustup which rustc)" >> "$GITHUB_ENV"
+          echo "BINDGEN=$HOME/.cargo/bin/bindgen" >> "$GITHUB_ENV"
+          rustc --version
+          bindgen --version
+
       - name: Clone Android Common Kernel
         run: |
           set -eux
@@ -127,45 +141,38 @@ jobs:
           grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig || printf '\nsource "drivers/kernelsu/Kconfig"\n' >> drivers/Kconfig
           mkdir -p certs
           cp "$GITHUB_WORKSPACE/.github/certs/TB323FU-stock-gki-module-signing.pem" certs/TB323FU-stock-gki-module-signing.pem
-          cat >> arch/arm64/configs/gki_defconfig <<'EOF'
-          CONFIG_KSU=y
-          CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
-          CONFIG_KSU_TRACEPOINT_HOOK=y
-          CONFIG_KSU_SUSFS=y
-          CONFIG_KSU_SUSFS_SUS_PATH=y
-          CONFIG_KSU_SUSFS_SUS_MOUNT=y
-          CONFIG_KSU_SUSFS_SUS_KSTAT=y
-          CONFIG_KSU_SUSFS_SPOOF_UNAME=y
-          CONFIG_KSU_SUSFS_ENABLE_LOG=y
-          CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y
-          CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y
-          CONFIG_KSU_SUSFS_OPEN_REDIRECT=y
-          CONFIG_KSU_SUSFS_SUS_MAP=y
-          CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER=y
-          CONFIG_KPM=y
-          CONFIG_CFI_ICALL_NORMALIZE_INTEGERS=y
-          CONFIG_MODULE_SIG_KEY="certs/signing_key.pem"
-          CONFIG_SYSTEM_TRUSTED_KEYS="certs/TB323FU-stock-gki-module-signing.pem"
-          EOF
           if [ -n "$RELEASE_STRING" ]; then
             printf '#!/bin/sh\necho "%s"\n' "$RELEASE_STRING" > scripts/setlocalversion
             chmod +x scripts/setlocalversion
             cat scripts/setlocalversion
           else
-            echo "RELEASE_STRING empty: keeping the natural GKI release string (6.12.69-4k)"
+            echo "RELEASE_STRING empty: keeping the natural GKI release string"
           fi
           tail -n 3 drivers/Makefile
           tail -n 2 drivers/Kconfig
-          tail -n 16 arch/arm64/configs/gki_defconfig
 
-      - name: Configure kernel
+      - name: Configure kernel (stock 6.12.69 config + skirk)
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          set -eux
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           kernel="$GITHUB_WORKSPACE/kernel-common"
           out="$GITHUB_WORKSPACE/out"
           mkdir -p "$out"
-          make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 gki_defconfig
-          grep -E 'CONFIG_KSU=|CONFIG_KPM=|CONFIG_KSU_SUSFS|CONFIG_PAHOLE_VERSION|CONFIG_PAHOLE_HAS_LANG_EXCLUDE|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_CFI_ICALL_NORMALIZE_INTEGERS|CONFIG_MODVERSIONS|CONFIG_ARM64_4K' "$out/.config" || true
+          cp "$GITHUB_WORKSPACE/.github/configs/tb323fu-61269-stock.config" "$out/.config"
+          "$kernel/scripts/config" --file "$out/.config" \
+            -e KSU -e KSU_MULTI_MANAGER_SUPPORT \
+            -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT -e KSU_SUSFS_SUS_KSTAT \
+            -e KSU_SUSFS_SPOOF_UNAME -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+            -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT -e KSU_SUSFS_SUS_MAP \
+            -e KSU_SUSFS_PRIORITY_UID_FILTER -e KPM -e CFI_ICALL_NORMALIZE_INTEGERS \
+            -d TRIM_UNUSED_KSYMS -d MODULE_SIG_PROTECT \
+            --set-str UNUSED_KSYMS_WHITELIST "" \
+            --set-str MODULE_SIG_PROTECT_LIST "" \
+            --set-str SYSTEM_TRUSTED_KEYS "certs/TB323FU-stock-gki-module-signing.pem" \
+            --set-str MODULE_SIG_KEY "certs/signing_key.pem"
+          make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 olddefconfig
+          grep -E 'CONFIG_KSU=|CONFIG_KPM=|CONFIG_KSU_SUSFS=|CONFIG_RUST=|CONFIG_ANDROID_BINDER_IPC_RUST=|CONFIG_EXTENDED_MODVERSIONS=|CONFIG_MODVERSIONS=|CONFIG_SYSTEM_TRUSTED_KEYS=|CONFIG_MODULE_SIG_KEY=|CONFIG_MODULE_SIG_PROTECT|CONFIG_TRIM_UNUSED_KSYMS|CONFIG_PAHOLE_VERSION|CONFIG_LOCALVERSION=' "$out/.config" || true
+          grep -q '^CONFIG_RUST=y' "$out/.config"
           PAHOLE_VER=$(sed -n 's/^CONFIG_PAHOLE_VERSION=//p' "$out/.config")
           echo "detected pahole version: ${PAHOLE_VER:-none}"
           if [ -z "$PAHOLE_VER" ] || [ "$PAHOLE_VER" -lt 118 ]; then
@@ -177,7 +184,7 @@ jobs:
 
       - name: Prepare tree and SELinux headers
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" prepare
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" security/selinux/
@@ -185,14 +192,14 @@ jobs:
 
       - name: Compile BakaSU driver only (fast fail)
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux -I$GITHUB_WORKSPACE" drivers/kernelsu/
 
       - name: Build Image
         run: |
-          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
           make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux -I$GITHUB_WORKSPACE" Image
