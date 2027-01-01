@@ -832,4 +832,25 @@
     <string name="settings_web_manager_enabled">已开启：浏览器访问 http://127.0.0.1:18080</string>
     <string name="settings_web_manager_disabled">已关闭 Web 管理器</string>
     <string name="settings_web_manager_failed">操作失败（没有 Root？）</string>
+    <string name="kpm">KPM</string>
+    <string name="kpm_refresh">刷新</string>
+    <string name="kpm_load">加载 KPM 模块</string>
+    <string name="kpm_host_label">KernelPatch 宿主：%1$s</string>
+    <string name="kpm_host_none">无</string>
+    <string name="kpm_version_label">KPM 版本：%1$s</string>
+    <string name="kpm_count_label">已加载模块：%1$d</string>
+    <string name="kpm_no_modules">未加载任何 KPM 模块</string>
+    <string name="kpm_unavailable">KPM 不可用：%1$s</string>
+    <string name="kpm_module_version">版本 %1$s</string>
+    <string name="kpm_module_author">作者：%1$s</string>
+    <string name="kpm_run">运行</string>
+    <string name="kpm_unload">卸载</string>
+    <string name="kpm_load_success">KPM 模块已加载</string>
+    <string name="kpm_load_failed">加载 KPM 模块失败</string>
+    <string name="kpm_unload_success">KPM 模块已卸载</string>
+    <string name="kpm_unload_failed">卸载 KPM 模块失败</string>
+    <string name="kpm_run_title">运行 KPM：%1$s</string>
+    <string name="kpm_run_args">控制参数</string>
+    <string name="kpm_run_output_label">输出</string>
+    <string name="kpm_close">关闭</string>
 </resources>

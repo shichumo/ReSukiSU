@@ -869,4 +869,25 @@
     <string name="palette_cmf" translatable="false">CMF</string>
     <string name="color_spec" translatable="false">Spec %1$s</string>
     <string name="telegram_group_url" translatable="false">https://t.me/BakaSU_Grp</string>
+    <string name="kpm">KPM</string>
+    <string name="kpm_refresh">Refresh</string>
+    <string name="kpm_load">Load KPM module</string>
+    <string name="kpm_host_label">KernelPatch host: %1$s</string>
+    <string name="kpm_host_none">None</string>
+    <string name="kpm_version_label">KPM version: %1$s</string>
+    <string name="kpm_count_label">Loaded modules: %1$d</string>
+    <string name="kpm_no_modules">No KPM modules loaded</string>
+    <string name="kpm_unavailable">KPM unavailable: %1$s</string>
+    <string name="kpm_module_version">Version %1$s</string>
+    <string name="kpm_module_author">Author: %1$s</string>
+    <string name="kpm_run">Run</string>
+    <string name="kpm_unload">Unload</string>
+    <string name="kpm_load_success">KPM module loaded</string>
+    <string name="kpm_load_failed">Failed to load KPM module</string>
+    <string name="kpm_unload_success">KPM module unloaded</string>
+    <string name="kpm_unload_failed">Failed to unload KPM module</string>
+    <string name="kpm_run_title">Run KPM: %1$s</string>
+    <string name="kpm_run_args">Control arguments</string>
+    <string name="kpm_run_output_label">Output</string>
+    <string name="kpm_close">Close</string>
 </resources>

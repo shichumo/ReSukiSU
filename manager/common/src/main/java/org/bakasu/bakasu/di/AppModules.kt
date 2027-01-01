@@ -22,6 +22,7 @@ import org.bakasu.bakasu.data.file.ModuleFileRepository
 import org.bakasu.bakasu.data.flash.FlashRepository
 import org.bakasu.bakasu.data.kernel.KernelRepository
 import org.bakasu.bakasu.data.kernel.UmountRepository
+import org.bakasu.bakasu.data.kpm.KpmRepository
 import org.bakasu.bakasu.data.logging.BugreportRepository
 import org.bakasu.bakasu.data.logging.SulogRepository
 import org.bakasu.bakasu.data.module.ModuleActionRepository
@@ -179,6 +180,7 @@ import org.bakasu.bakasu.ui.viewmodel.FlashViewModel
 import org.bakasu.bakasu.ui.viewmodel.HomeViewModel
 import org.bakasu.bakasu.ui.viewmodel.InstallViewModel
 import org.bakasu.bakasu.ui.viewmodel.KernelFlashViewModel
+import org.bakasu.bakasu.ui.viewmodel.KpmViewModel
 import org.bakasu.bakasu.ui.viewmodel.MainIntentViewModel
 import org.bakasu.bakasu.ui.viewmodel.ModuleDetailViewModel
 import org.bakasu.bakasu.ui.viewmodel.ModuleRepoViewModel
@@ -299,6 +301,7 @@ val repositoryModule = module {
     singleOf(::ProfileTemplateRepository)
     singleOf(::SuSFSConfigHelper)
     singleOf(::SuSFSRepository)
+    single { KpmRepository(androidApplication(), get()) }
     single { CompanionBridgeRepository(androidApplication(), get(), get(applicationScopeQualifier), get()) }
     singleOf(::LocaleHelper)
     singleOf(::LocaleRepository)
@@ -448,6 +451,7 @@ val viewModelModule = module {
     viewModelOf(::ModuleViewModel)
     viewModelOf(::SuperUserViewModel)
     viewModelOf(::SuSFSViewModel)
+    viewModelOf(::KpmViewModel)
     viewModel { parameters -> ModuleRepoViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get(), parameters.getOrNull<String>()) }
     viewModel { parameters -> ModuleDetailViewModel(parameters[0], parameters[1], get(), get(), get(), get(), get(), get(), get()) }
     viewModelOf(::RepositorySourcesViewModel)

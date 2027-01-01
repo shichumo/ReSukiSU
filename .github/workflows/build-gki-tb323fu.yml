@@ -21,6 +21,10 @@ env:
   KERNEL_COMMIT: b133545a642b9239e1917b74ff35179c2d91251c
   # Stock release string reported by TB323FU 6.12.69 (override via workflow_dispatch if needed)
   RELEASE_STRING: ${{ inputs.release_string || '6.12.69-android16-6-gb133545a642b-ab15507861-4k' }}
+  # Android 16 / 6.12 GKI uses gendwarfksyms kABI-stable mode for symbol CRCs;
+  # stock vendor modules expect those CRCs (without it every vendor module is
+  # rejected with "disagrees about version of symbol" and boot hangs at logo).
+  KBUILD_GENDWARFKSYMS_STABLE: "1"
   CLANG_ARCHIVE: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz
   PAHOLE_URL: https://android.googlesource.com/kernel/prebuilts/build-tools/+/refs/heads/main-kernel-2025/linux-x86/bin/pahole?format=TEXT
 
@@ -79,19 +83,32 @@ jobs:
           ls -l "$GITHUB_WORKSPACE/toolchain/bin/pahole" "$GITHUB_WORKSPACE/toolchain/lib64/libc++.so"
           LD_LIBRARY_PATH="$GITHUB_WORKSPACE/toolchain/lib64" "$GITHUB_WORKSPACE/toolchain/bin/pahole" --version
 
-      - name: Setup Rust for kernel
+      - name: Setup Android Rust 1.82.0-dev (LLVM 19.0.1) for kernel
         run: |
           set -eux
-          rustup toolchain install 1.82.0 --profile minimal --component rust-src
-          rustup default 1.82.0
-          if [ ! -x "$HOME/.cargo/bin/bindgen" ]; then
-            cargo install --locked bindgen-cli --version 0.69.5
-          fi
+          # GKI 6.12 uses CONFIG_RUST_INLINE_HELPERS (clang-compiled C helpers linked as
+          # LLVM bitcode into Rust), so rustc must use the same LLVM as clang r536225
+          # (19.0.1). The upstream rustc 1.82.0 release uses LLVM 19.1.1 and miscompiles
+          # Rust ashmem (boot panic at __ashmem_init). Use Google's prebuilt Android rustc.
+          archive="$RUNNER_TEMP/rust-1.82.0.tar.gz"
+          base="https://android.googlesource.com/platform/prebuilts/rust/+archive/b9c747ff3d3c30c2014b6f94f8599415010ac37f"
+          curl -fL --retry 5 --retry-delay 5 -o "$archive" "$base/linux-x86/1.82.0.tar.gz"
+          mkdir -p "$GITHUB_WORKSPACE/rust-android"
+          tar -xzf "$archive" -C "$GITHUB_WORKSPACE/rust-android" \
+            --wildcards bin/rustc bin/rustdoc bin/rustfmt bin/cargo lib64 'lib/lib*.so' \
+            lib/rustlib/src lib/rustlib/x86_64-unknown-linux-gnu lib/rustlib/etc
+          rm -f "$archive"
+          "$GITHUB_WORKSPACE/rust-android/bin/rustc" --version
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/bindgen.tar.xz" \
+            "https://github.com/rust-lang/rust-bindgen/releases/download/v0.69.5/bindgen-cli-x86_64-unknown-linux-gnu.tar.xz"
+          mkdir -p "$RUNNER_TEMP/bindgen"
+          tar -xJf "$RUNNER_TEMP/bindgen.tar.xz" -C "$RUNNER_TEMP/bindgen"
+          BIN=$(find "$RUNNER_TEMP/bindgen" -type f -name bindgen | head -n 1)
+          install -m 0755 "$BIN" "$GITHUB_WORKSPACE/rust-android/bin/bindgen"
           echo "LIBCLANG_PATH=$GITHUB_WORKSPACE/toolchain/lib" >> "$GITHUB_ENV"
-          echo "RUSTC=$(rustup which rustc)" >> "$GITHUB_ENV"
-          echo "BINDGEN=$HOME/.cargo/bin/bindgen" >> "$GITHUB_ENV"
-          rustc --version
-          bindgen --version
+          echo "RUSTC=$GITHUB_WORKSPACE/rust-android/bin/rustc" >> "$GITHUB_ENV"
+          echo "BINDGEN=$GITHUB_WORKSPACE/rust-android/bin/bindgen" >> "$GITHUB_ENV"
+          "$GITHUB_WORKSPACE/rust-android/bin/bindgen" --version
 
       - name: Clone Android Common Kernel
         run: |

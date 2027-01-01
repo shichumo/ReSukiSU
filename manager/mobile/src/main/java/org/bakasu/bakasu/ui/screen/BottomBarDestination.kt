@@ -3,6 +3,7 @@ package org.bakasu.bakasu.ui.screen
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.AdminPanelSettings
+import androidx.compose.material.icons.twotone.DeveloperBoard
 import androidx.compose.material.icons.twotone.Extension
 import androidx.compose.material.icons.twotone.Home
 import androidx.compose.material.icons.twotone.Settings
@@ -11,6 +12,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import org.bakasu.bakasu.R
 import org.bakasu.bakasu.ui.screen.main.HomePage
+import org.bakasu.bakasu.ui.screen.main.KpmPage
 import org.bakasu.bakasu.ui.screen.main.ModulePage
 import org.bakasu.bakasu.ui.screen.main.SettingsPage
 import org.bakasu.bakasu.ui.screen.main.SuperUserPage
@@ -42,6 +44,13 @@ enum class BottomBarDestination(
         R.string.module,
         Icons.TwoTone.Extension,
         Icons.TwoTone.Extension,
+        true,
+    ),
+    Kpm(
+        { bottomPadding -> KpmPage(bottomPadding) },
+        R.string.kpm,
+        Icons.TwoTone.DeveloperBoard,
+        Icons.TwoTone.DeveloperBoard,
         true,
     ),
     Settings(
