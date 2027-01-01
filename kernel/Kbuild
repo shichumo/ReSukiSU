@@ -12,6 +12,11 @@ kernelsu-objs += feature/shell_su_adb_only.o
 kernelsu-objs += feature/module_blacklist.o
 kernelsu-objs += hook/setuid_hook.o
 
+ifeq ($(CONFIG_KPM),y)
+ccflags-y += -DCONFIG_KPM=1
+kernelsu-objs += extension/kpm/kpm.o
+endif
+
 ifndef CONFIG_KSU_DISABLE_MANAGER
 ifeq ($(CONFIG_KSU_MULTI_MANAGER_SUPPORT),y)
 kernelsu-objs += feature/dynamic_manager.o

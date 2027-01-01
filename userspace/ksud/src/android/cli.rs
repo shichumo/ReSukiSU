@@ -7,7 +7,7 @@ use log::{LevelFilter, error, info};
 
 use crate::{
     android::{
-        debug, dynamic_manager, feature, init_event, ksucalls,
+        debug, dynamic_manager, feature, init_event, kpm, ksucalls,
         module::{self, module_config, regenerate_preinit},
         profile, sepolicy, su, sulog, susfs, uapi, umount_config, utils,
     },
@@ -174,6 +174,12 @@ enum Commands {
 
     /// Manage susfs component
     Susfs(susfs::cli::SusfsArgs),
+
+    /// Manage Kernel Patch Modules (KPM)
+    Kpm {
+        #[command(subcommand)]
+        command: kpm::KpmOp,
+    },
 
     /// Manage initrc injection
     Initrc {
@@ -637,6 +643,8 @@ pub fn run() -> Result<()> {
     let result = match cli.command {
         Commands::AnyKernel3 { zip, slot } => anykernel3::flash(&zip, slot),
         Commands::Susfs(args) => crate::android::susfs::cli::run_main(args),
+
+        Commands::Kpm { command } => crate::android::kpm::run_command(command),
         Commands::PostFsData => init_event::on_post_fs_data(),
         Commands::BootCompleted => {
             init_event::on_boot_completed();

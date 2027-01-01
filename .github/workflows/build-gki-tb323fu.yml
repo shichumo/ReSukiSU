@@ -1,0 +1,233 @@
+name: Build GKI kernel (skirk/BakaSU + SUSFS + KPM) for TB323FU 6.12.69
+
+on:
+  push:
+    branches:
+      - gki-tb323fu
+  workflow_dispatch:
+    inputs:
+      release_string:
+        description: "Exact stock uname -r (optional, for vendor module vermagic match)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # Android Common Kernel tag for the TB323FU 6.12.69 device kernel
+  KERNEL_REPO: https://android.googlesource.com/kernel/common
+  KERNEL_TAG: android16-6.12.69_r00
+  # Optional: exact stock uname -r; when empty the natural release (6.12.69-4k) is used
+  RELEASE_STRING: ${{ inputs.release_string }}
+  CLANG_ARCHIVE: https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main-kernel-2025/clang-r536225.tar.gz
+  PAHOLE_URL: https://android.googlesource.com/kernel/prebuilts/build-tools/+/refs/heads/main-kernel-2025/linux-x86/bin/pahole?format=TEXT
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache \
+                      /usr/local/share/boost /usr/share/swift /opt/microsoft /usr/local/.ghcup \
+                      /opt/google/chrome /usr/local/share/powershell /usr/lib/jvm
+          sudo apt-get clean
+          df -h /
+
+      - name: Checkout BakaSU driver
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison flex libssl-dev libelf-dev libdw-dev lz4 zstd cpio rsync dwarves \
+            make gcc git curl ca-certificates
+          pahole --version
+
+      - name: Cache AOSP clang r536225
+        id: cache-toolchain
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/toolchain
+          key: aosp-clang-r536225-main-kernel-2025
+
+      - name: Download AOSP clang r536225
+        if: steps.cache-toolchain.outputs.cache-hit != 'true'
+        run: |
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/clang.tar.gz" "$CLANG_ARCHIVE"
+          mkdir -p "$GITHUB_WORKSPACE/toolchain"
+          tar -xzf "$RUNNER_TEMP/clang.tar.gz" -C "$GITHUB_WORKSPACE/toolchain"
+          rm -f "$RUNNER_TEMP/clang.tar.gz"
+          "$GITHUB_WORKSPACE/toolchain/bin/clang" --version
+          df -h /
+
+      - name: Fetch AOSP prebuilt pahole
+        run: |
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/pahole.b64" "$PAHOLE_URL"
+          mkdir -p "$GITHUB_WORKSPACE/toolchain/bin" "$GITHUB_WORKSPACE/toolchain/lib64"
+          base64 -d "$RUNNER_TEMP/pahole.b64" > "$GITHUB_WORKSPACE/toolchain/bin/pahole"
+          chmod +x "$GITHUB_WORKSPACE/toolchain/bin/pahole"
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/libcxx.b64" \
+            "https://android.googlesource.com/kernel/prebuilts/build-tools/+/refs/heads/main-kernel-2025/linux-x86/lib64/libc++.so?format=TEXT"
+          base64 -d "$RUNNER_TEMP/libcxx.b64" > "$GITHUB_WORKSPACE/toolchain/lib64/libc++.so"
+          ls -l "$GITHUB_WORKSPACE/toolchain/bin/pahole" "$GITHUB_WORKSPACE/toolchain/lib64/libc++.so"
+          LD_LIBRARY_PATH="$GITHUB_WORKSPACE/toolchain/lib64" "$GITHUB_WORKSPACE/toolchain/bin/pahole" --version
+
+      - name: Resolve kernel source ref
+        run: |
+          set -eux
+          ref=""
+          for cand in "$KERNEL_TAG" android16-6.12.69_r00 android16-6.12.69_r01 android16-6.12-lts; do
+            if git ls-remote --exit-code "$KERNEL_REPO" "refs/tags/$cand" "refs/heads/$cand" >/dev/null 2>&1; then
+              ref="$cand"
+              break
+            fi
+          done
+          if [ -z "$ref" ]; then
+            echo "::error::no 6.12.69 kernel ref found; available android16-6.12 refs:"
+            git ls-remote "$KERNEL_REPO" "android16-6.12*" | tail -n 20 || true
+            exit 1
+          fi
+          echo "KERNEL_REF=$ref" >> "$GITHUB_ENV"
+          echo "selected kernel ref: $ref"
+
+      - name: Clone Android Common Kernel
+        run: |
+          git clone --depth 1 --branch "$KERNEL_REF" \
+            "$KERNEL_REPO" "$GITHUB_WORKSPACE/kernel-common"
+          rm -rf "$GITHUB_WORKSPACE/kernel-common/.git"
+          head -5 "$GITHUB_WORKSPACE/kernel-common/Makefile"
+          sublevel=$(sed -n 's/^SUBLEVEL = //p' "$GITHUB_WORKSPACE/kernel-common/Makefile")
+          echo "kernel sublevel: $sublevel (expected 69)"
+          test "$sublevel" = "69"
+          df -h /
+
+      - name: Apply SUSFS kernel patch
+        run: |
+          set -eux
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          SUSFS_BASE="https://gitlab.com/simonpunk/susfs4ksu/-/raw/gki-android16-6.12/kernel_patches"
+          curl -fL --retry 5 --retry-delay 5 -o fs/susfs.c "$SUSFS_BASE/fs/susfs.c"
+          curl -fL --retry 5 --retry-delay 5 -o include/linux/susfs.h "$SUSFS_BASE/include/linux/susfs.h"
+          curl -fL --retry 5 --retry-delay 5 -o "$RUNNER_TEMP/susfs50.patch" \
+            "$SUSFS_BASE/50_add_susfs_in_gki-android16-6.12.patch"
+          patch -p1 --forward --no-backup-if-mismatch --fuzz=5 < "$RUNNER_TEMP/susfs50.patch"
+          test -f fs/susfs.c
+          grep -n 'SUSFS_VERSION' include/linux/susfs.h | head -n 2
+
+      - name: Integrate BakaSU driver
+        run: |
+          set -eux
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          ln -sfn "$GITHUB_WORKSPACE/kernel" drivers/kernelsu
+          grep -q 'kernelsu' drivers/Makefile || printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> drivers/Makefile
+          grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig || printf '\nsource "drivers/kernelsu/Kconfig"\n' >> drivers/Kconfig
+          cat >> arch/arm64/configs/gki_defconfig <<'EOF'
+          CONFIG_KSU=y
+          CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
+          CONFIG_KSU_TRACEPOINT_HOOK=y
+          CONFIG_KSU_SUSFS=y
+          CONFIG_KSU_SUSFS_SUS_PATH=y
+          CONFIG_KSU_SUSFS_SUS_MOUNT=y
+          CONFIG_KSU_SUSFS_SUS_KSTAT=y
+          CONFIG_KSU_SUSFS_SPOOF_UNAME=y
+          CONFIG_KSU_SUSFS_ENABLE_LOG=y
+          CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y
+          CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y
+          CONFIG_KSU_SUSFS_OPEN_REDIRECT=y
+          CONFIG_KSU_SUSFS_SUS_MAP=y
+          CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER=y
+          CONFIG_KPM=y
+          CONFIG_CFI_ICALL_NORMALIZE_INTEGERS=y
+          EOF
+          if [ -n "$RELEASE_STRING" ]; then
+            printf '#!/bin/sh\necho "%s"\n' "$RELEASE_STRING" > scripts/setlocalversion
+            chmod +x scripts/setlocalversion
+            cat scripts/setlocalversion
+          else
+            echo "RELEASE_STRING empty: keeping the natural GKI release string (6.12.69-4k)"
+          fi
+          tail -n 3 drivers/Makefile
+          tail -n 2 drivers/Kconfig
+          tail -n 16 arch/arm64/configs/gki_defconfig
+
+      - name: Configure kernel
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          kernel="$GITHUB_WORKSPACE/kernel-common"
+          out="$GITHUB_WORKSPACE/out"
+          mkdir -p "$out"
+          make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 gki_defconfig
+          grep -E 'CONFIG_KSU=|CONFIG_KPM=|CONFIG_KSU_SUSFS|CONFIG_PAHOLE_VERSION|CONFIG_PAHOLE_HAS_LANG_EXCLUDE|CONFIG_LOCALVERSION=|CONFIG_CFI_CLANG|CONFIG_CFI_ICALL_NORMALIZE_INTEGERS|CONFIG_MODVERSIONS|CONFIG_ARM64_4K' "$out/.config" || true
+          PAHOLE_VER=$(sed -n 's/^CONFIG_PAHOLE_VERSION=//p' "$out/.config")
+          echo "detected pahole version: ${PAHOLE_VER:-none}"
+          if [ -z "$PAHOLE_VER" ] || [ "$PAHOLE_VER" -lt 118 ]; then
+            echo "::warning::pahole is too old for 6.12 BTF, disabling CONFIG_DEBUG_INFO_BTF"
+            "$kernel/scripts/config" --file "$out/.config" -d DEBUG_INFO_BTF
+            make -C "$kernel" O="$out" ARCH=arm64 LLVM=1 olddefconfig
+          fi
+          grep -E 'CONFIG_DEBUG_INFO_BTF|CONFIG_PAHOLE' "$out/.config" || true
+
+      - name: Prepare tree and SELinux headers
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" prepare
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" security/selinux/
+          ls -l "$GITHUB_WORKSPACE/out/security/selinux/flask.h"
+
+      - name: Compile BakaSU driver only (fast fail)
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
+            KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux" drivers/kernelsu/
+
+      - name: Build Image
+        run: |
+          export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          cd "$GITHUB_WORKSPACE/kernel-common"
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
+            KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux" Image
+          ls -l "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image"
+          cat "$GITHUB_WORKSPACE/out/include/config/kernel.release"
+          strings "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image" | grep -m1 'Linux version'
+          df -h /
+
+      - name: Build and apply KernelPatch (KPM host)
+        run: |
+          set -eux
+          mkdir -p "$GITHUB_WORKSPACE/kp"
+          cd "$GITHUB_WORKSPACE/kp"
+          for f in kpimg kptools-linux; do
+            curl -fL --retry 5 --retry-delay 5 -o "$f" \
+              "https://github.com/SukiSU-Nova/SukiSU_KernelPatch_patch/releases/download/0.14.0/$f"
+          done
+          chmod +x kpimg kptools-linux
+          ./kptools-linux -l -k kpimg
+          IMG="$GITHUB_WORKSPACE/out/arch/arm64/boot/Image"
+          KEY="$(openssl rand -hex 16)"
+          ./kptools-linux -p -i "$IMG" -k kpimg -s "$KEY" \
+            -o "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image.kpm"
+          ./kptools-linux -l -i "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image.kpm"
+          ls -l "$GITHUB_WORKSPACE/out/arch/arm64/boot/"
+
+      - name: Upload kernel Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: Image-tb323fu
+          path: |
+            out/arch/arm64/boot/Image
+            out/arch/arm64/boot/Image.kpm
+            out/System.map
+            out/.config
+            out/include/config/kernel.release
+          if-no-files-found: error
+          include-hidden-files: true
+

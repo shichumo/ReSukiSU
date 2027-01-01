@@ -43,6 +43,9 @@
 #include "compat/apatch_conflict.h"
 #endif
 #include "sulog/event.h"
+#ifdef CONFIG_KPM
+#include "extension/kpm/kpm.h"
+#endif
 #include "sulog/fd.h"
 #include "supercall/supercall.h"
 #include "infra/symbol_resolver.h"
@@ -1209,6 +1212,14 @@ int ksu_handle_susfs_cmd(unsigned int cmd, void __user **arg)
 // IOCTL handlers mapping table
 // clang-format off
 static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
+#ifdef CONFIG_KPM
+    {
+        .cmd = KSU_IOCTL_KPM,
+        .name = "KPM",
+        .handler = do_kpm,
+        .perm_check = manager_or_root
+    },
+#endif
     { 
         .cmd = KSU_IOCTL_GRANT_ROOT, 
         .name = "GRANT_ROOT", 

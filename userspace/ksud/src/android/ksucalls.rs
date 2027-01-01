@@ -156,6 +156,11 @@ fn ksuctl<T>(request: u32, arg: *mut T) -> Result<i32> {
     }
 }
 
+// KPM control ioctl
+pub fn kpm_io(cmd: &mut uapi::ksu_kpm_cmd) -> Result<i32> {
+    ksuctl(uapi::KSU_IOCTL_KPM_RUST, cmd)
+}
+
 // API implementations
 pub fn get_info() -> uapi::ksu_get_info_cmd {
     *INFO_CACHE.get_or_init(|| {

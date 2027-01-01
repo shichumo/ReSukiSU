@@ -15,6 +15,18 @@ config KSU_DEBUG
 	  help
 		Enable KernelSU debug mode.
 
+config KPM
+	bool "Enable KPM (Kernel Patch Module)"
+	depends on KSU && 64BIT
+	default y
+	select KALLSYMS
+	select KALLSYMS_ALL
+	help
+	  Enable support for Kernel Patch Modules managed through ksud.
+	  Requires a kernel image patched with KernelPatch (kpimg); the
+	  KPM host itself is provided by that patch, this option only
+	  builds the bridge inside KernelSU.
+
 config KSU_FULL_NAME_FORMAT
       string "KernelSU full name format"
       depends on KSU
