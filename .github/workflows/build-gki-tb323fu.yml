@@ -194,15 +194,13 @@ jobs:
         run: |
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
-          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
-            KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux -I$GITHUB_WORKSPACE" drivers/kernelsu/
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" drivers/kernelsu/
 
       - name: Build Image
         run: |
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$HOME/.cargo/bin:$PATH"
           cd "$GITHUB_WORKSPACE/kernel-common"
-          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" \
-            KCFLAGS="-I$GITHUB_WORKSPACE/out/security/selinux -I$GITHUB_WORKSPACE" Image
+          make O="$GITHUB_WORKSPACE/out" ARCH=arm64 LLVM=1 -j"$(nproc)" Image
           ls -l "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image"
           cat "$GITHUB_WORKSPACE/out/include/config/kernel.release"
           strings "$GITHUB_WORKSPACE/out/arch/arm64/boot/Image" | grep -m1 'Linux version'
