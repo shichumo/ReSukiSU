@@ -240,6 +240,9 @@
     <string name="allowlist_restore_failed">Allowlist restore failed: %1$s</string>
     <string name="backup_allowlist">Backup Allowlist</string>
     <string name="restore_allowlist">Restore Allowlist</string>
+    <string name="settings_skirk_wallpapers">Skirk wallpapers</string>
+    <string name="settings_skirk_wallpapers_summary">Pick a Skirk wallpaper as the app background</string>
+    <string name="settings_skirk_wallpaper_item">Skirk wallpaper %1$d</string>
     <string name="settings_custom_background">Custom App Background</string>
     <string name="settings_custom_background_summary">Select an image as background</string>
     <string name="background_crop_method_title">Select crop method</string>

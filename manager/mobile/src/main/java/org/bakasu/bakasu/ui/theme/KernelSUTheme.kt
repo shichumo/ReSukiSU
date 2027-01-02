@@ -247,7 +247,7 @@ private fun ThemeInitializer(
         themeConfig.isEnableBlur = settings.background.value.blur
         themeConfig.bottomBarStyle = BottomBarStyle.fromOrdinal(settings.background.value.bottomBarStyle)
         cardConfig.load()
-        backgroundManager.loadCustomBackground()
+        backgroundManager.loadCustomBackground(context)
     }
 
     MonetCompatInitializer(themeConfig, themeRepository)

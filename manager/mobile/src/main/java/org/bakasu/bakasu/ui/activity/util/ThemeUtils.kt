@@ -1,5 +1,6 @@
 package org.bakasu.bakasu.ui.activity.util
 
+import android.app.Application
 import org.bakasu.bakasu.data.theme.ThemeRepository
 import org.bakasu.bakasu.ui.theme.BackgroundManager
 import org.bakasu.bakasu.ui.theme.CardConfig
@@ -8,6 +9,7 @@ import org.bakasu.bakasu.ui.viewmodel.SettingsUiAction
 import org.bakasu.bakasu.ui.viewmodel.SettingsViewModel
 
 class ThemeUtils(
+    private val application: Application,
     private val themeConfig: ThemeConfig,
     private val themeRepository: ThemeRepository,
     private val cardConfig: CardConfig,
@@ -37,6 +39,6 @@ class ThemeUtils(
             themeConfig.dynamicColorSpec,
         )
         cardConfig.load()
-        backgroundManager.loadCustomBackground()
+        backgroundManager.loadCustomBackground(application)
     }
 }

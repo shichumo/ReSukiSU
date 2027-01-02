@@ -15,6 +15,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -79,6 +82,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -123,9 +127,11 @@ import org.bakasu.bakasu.ui.screen.themeSettings.crop.BackgroundCropActivity
 import org.bakasu.bakasu.ui.theme.BackgroundManager
 import org.bakasu.bakasu.ui.theme.BottomBarStyle
 import org.bakasu.bakasu.ui.theme.CardConfig
+import org.bakasu.bakasu.ui.theme.SkirkWallpaperResources
 import org.bakasu.bakasu.ui.theme.ThemeConfig
 import org.bakasu.bakasu.ui.theme.TopBarBlurRadiusRange
 import org.bakasu.bakasu.ui.theme.blurSource
+import org.bakasu.bakasu.ui.theme.skirkWallpaperUri
 import org.bakasu.bakasu.ui.util.adaptiveScaffoldWindowInsets
 import org.bakasu.bakasu.ui.util.colorSpecLabel
 import org.bakasu.bakasu.ui.util.paletteLabel
@@ -692,7 +698,44 @@ private fun CustomBackgroundSection(
 ) {
     val themeConfig: ThemeConfig = koinInject()
     val backgroundManager: BackgroundManager = koinInject()
+    val context = LocalContext.current
     SegmentedColumn(title = stringResource(R.string.settings_custom_background)) {
+        item {
+            SettingsBaseWidget(
+                icon = Icons.TwoTone.Wallpaper,
+                title = stringResource(R.string.settings_skirk_wallpapers),
+                description = stringResource(R.string.settings_skirk_wallpapers_summary),
+                descriptionColumnContent = {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        SkirkWallpaperResources.forEachIndexed { index, resourceId ->
+                            Image(
+                                painter = painterResource(resourceId),
+                                contentDescription = stringResource(
+                                    R.string.settings_skirk_wallpaper_item,
+                                    index + 1,
+                                ),
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .size(width = 96.dp, height = 54.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable {
+                                        viewModel.dispatch(
+                                            SettingsUiAction.SetCustomBackground(
+                                                skirkWallpaperUri(context, resourceId),
+                                            ),
+                                        )
+                                    },
+                            )
+                        }
+                    }
+                },
+            )
+        }
         expandableItem(
             expanded = state.isCustomBackgroundEnabled,
             topContent = {

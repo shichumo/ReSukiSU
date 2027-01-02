@@ -230,6 +230,9 @@
     <string name="allowlist_restore_failed">应用列表还原失败：%1$s</string>
     <string name="backup_allowlist">备份应用列表</string>
     <string name="restore_allowlist">还原应用列表</string>
+    <string name="settings_skirk_wallpapers">丝柯克壁纸</string>
+    <string name="settings_skirk_wallpapers_summary">选择一张丝柯克壁纸作为应用背景</string>
+    <string name="settings_skirk_wallpaper_item">丝柯克壁纸 %1$d</string>
     <string name="settings_custom_background">自定义背景</string>
     <string name="settings_custom_background_summary">选择一张图片作为应用背景</string>
     <string name="background_crop_method_title">选择裁切方式</string>

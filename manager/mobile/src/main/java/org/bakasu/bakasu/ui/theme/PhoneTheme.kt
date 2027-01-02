@@ -129,6 +129,11 @@ class BackgroundManager(
         const val LEGACY_BACKGROUND_FILE_NAME = "custom_background.jpg"
 
         const val BACKGROUND_FILE_PREFIX = "custom_background_"
+
+        /** Persisted marker for an explicitly removed background (no built-in fallback). */
+        const val NO_BACKGROUND_URI = "none"
+
+        const val DEFAULT_SKIRK_DIM = 0.3f
     }
 
     fun saveBackgroundDim(dim: Float) {
@@ -191,7 +196,7 @@ class BackgroundManager(
                 copyImageToInternalStorage(appContext, uri)
             } ?: return false
 
-            saveBackgroundUri(finalUri)
+            saveBackgroundUri(finalUri.toString())
             config.customBackgroundUri = finalUri
             cardConfig.updateBackground(true)
             withContext(Dispatchers.IO) {
@@ -211,7 +216,7 @@ class BackgroundManager(
 
     fun clearCustomBackground(context: Context) {
         val previousUri = config.customBackgroundUri
-        saveBackgroundUri(null)
+        saveBackgroundUri(NO_BACKGROUND_URI)
         config.customBackgroundUri = null
         cardConfig.updateBackground(false)
         clearBackgroundBlurCache(context)
@@ -219,9 +224,12 @@ class BackgroundManager(
         config.backgroundImageLoaded = false
     }
 
-    fun loadCustomBackground() {
+    fun loadCustomBackground(context: Context) {
+        if (settings.isLoaded && settings.background.value.uri == null) {
+            adoptSkirkDefault(context)
+        }
         val prefs = settings.background.value
-        val uriString = prefs.uri
+        val uriString = prefs.uri?.takeUnless { it == NO_BACKGROUND_URI }
 
         val newUri = uriString?.toUri()
         config.backgroundSeedColor = if (newUri != null) (prefs.cachedSeedColor ?: 0) else 0
@@ -243,9 +251,30 @@ class BackgroundManager(
         config.isHighContrastMode = themeRepository.loadHighContrastMode()
     }
 
-    private fun saveBackgroundUri(uri: Uri?) {
+    /**
+     * First-launch Skirk theme: the bundled wallpaper becomes the persisted background,
+     * frosted cards are enabled and the dark scheme keeps text readable over the artwork.
+     */
+    private fun adoptSkirkDefault(context: Context) {
+        val wallpaperUri = skirkWallpaperUri(context, DefaultSkirkWallpaperResource)
+        settings.background.update {
+            it.copy(
+                uri = wallpaperUri,
+                dim = if (it.dim == 0f) DEFAULT_SKIRK_DIM else it.dim,
+                blur = true,
+                experimentalBlur = true,
+            )
+        }
+        cardConfig.updateBackground(true)
+        cardConfig.setThemeDefaults(true)
+        cardConfig.save()
+        themeRepository.saveThemeMode(true)
+        config.forceDarkMode = true
+    }
+
+    private fun saveBackgroundUri(uri: String?) {
         config.backgroundSeedColor = 0
-        settings.background.update { it.copy(uri = uri?.toString(), cachedSeedColor = null) }
+        settings.background.update { it.copy(uri = uri, cachedSeedColor = null) }
     }
 
     fun clearBackgroundBlurCache(context: Context) {

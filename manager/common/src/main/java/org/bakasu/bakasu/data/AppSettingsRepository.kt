@@ -83,6 +83,8 @@ class AppSettingsRepository(
 
     suspend fun preload() = initialLoad.await()
 
+    val isLoaded: Boolean get() = snapshot != null
+
     internal val app = group("manager_options", AppPreferences.serializer(), AppPreferences(), LegacyPreferences::appPreferences)
     internal val bridge = group("companion_bridge", CompanionBridgeConfig.serializer(), CompanionBridgeConfig(), LegacyPreferences::bridgeConfig)
     internal val modules = group("module_options", ModulePreferences.serializer(), ModulePreferences(), LegacyPreferences::modulePreferences)

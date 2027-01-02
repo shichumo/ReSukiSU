@@ -19,7 +19,7 @@ class MobileCardAppearanceSettings(
     private val cardConfig: CardConfig,
 ) : CardAppearanceSettings {
     override fun load(snapshot: SettingsPlatformSnapshot): SettingsPlatformSnapshot {
-        backgroundManager.loadCustomBackground()
+        backgroundManager.loadCustomBackground(application)
         val customBackground = themeConfig.customBackgroundUri != null
         cardConfig.load()
         cardConfig.updateBackground(customBackground)
@@ -44,6 +44,7 @@ class MobileCardAppearanceSettings(
     override suspend fun update(setting: AppearanceSetting.Card) {
         when (setting) {
             is AppearanceSetting.CustomBackground -> {
+                val builtInWallpaper = setting.uri.startsWith("android.resource://")
                 check(
                     backgroundManager.saveAndApplyCustomBackground(
                         application,
@@ -52,9 +53,14 @@ class MobileCardAppearanceSettings(
                 )
                 backgroundManager.saveBackgroundDim(0.3f)
                 backgroundManager.saveEnableBlur(true)
-                backgroundManager.saveEnableBlurExp(false)
+                backgroundManager.saveEnableBlurExp(builtInWallpaper)
                 backgroundManager.saveUseBackgroundSeedColor(true)
                 backgroundManager.saveEnableHighContrastMode(false)
+                if (builtInWallpaper) {
+                    themeConfig.forceDarkMode = true
+                    settings.theme.update { it.copy(mode = "dark") }
+                    cardConfig.setThemeDefaults(true)
+                }
                 cardConfig.cardElevation = 0.dp
                 cardConfig.updateBackground(true)
                 cardConfig.save()
