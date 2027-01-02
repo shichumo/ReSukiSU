@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import org.bakasu.bakasu.data.AppSettingsRepository
+import org.bakasu.bakasu.data.theme.ThemeRepository
 import org.bakasu.bakasu.domain.model.AppearanceSetting
 import org.bakasu.bakasu.domain.model.SettingsPlatformSnapshot
 import org.bakasu.bakasu.ui.theme.BackgroundManager
@@ -15,6 +16,7 @@ class MobileCardAppearanceSettings(
     private val application: Application,
     private val settings: AppSettingsRepository,
     private val themeConfig: ThemeConfig,
+    private val themeRepository: ThemeRepository,
     private val backgroundManager: BackgroundManager,
     private val cardConfig: CardConfig,
 ) : CardAppearanceSettings {
@@ -57,8 +59,8 @@ class MobileCardAppearanceSettings(
                 backgroundManager.saveUseBackgroundSeedColor(true)
                 backgroundManager.saveEnableHighContrastMode(false)
                 if (builtInWallpaper) {
+                    themeRepository.saveThemeMode(true)
                     themeConfig.forceDarkMode = true
-                    settings.theme.update { it.copy(mode = "dark") }
                     cardConfig.setThemeDefaults(true)
                 }
                 cardConfig.cardElevation = 0.dp
